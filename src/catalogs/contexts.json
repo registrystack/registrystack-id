@@ -11,7 +11,7 @@
       "source": "src/artifacts/sha256/4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce.jsonld",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "commit": "700e8ea240724eb8f0f730d10e1ad7d9d04e2d42",
         "path": "products/registry-record/profile/registry-record-v1.md",
         "sha256": "c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4"
       },
