@@ -106,19 +106,44 @@
           "uniqueItems": true
         },
         "rowBoundaries": {
-          "description": "Every profile must include these exact field, verified-claim, and operator bindings. Omit to demand no row boundary.",
-          "items": {
-            "$ref": "#/$defs/RowBoundarySource"
-          },
-          "minItems": 1,
-          "type": "array"
+          "anyOf": [
+            {
+              "items": {
+                "$ref": "#/$defs/RowBoundarySource"
+              },
+              "minItems": 1,
+              "type": "array"
+            },
+            {
+              "$ref": "#/$defs/RowBoundarySetReference"
+            }
+          ],
+          "description": "Every profile must include these exact field, verified-claim, and operator bindings. Omit to demand no row boundary."
         }
       },
       "type": "object"
     },
+    "ActionConcurrency": {
+      "description": "How an immediate Action guards its patches against a concurrent write.\n`condition-required` asks the caller to prove the revision it saw.\n`current-revision` evaluates the Action's commit guards against the locked\ncurrent row instead, so the caller sends no condition.",
+      "enum": [
+        "condition-required",
+        "current-revision"
+      ],
+      "type": "string"
+    },
     "ActionEffectSource": {
       "additionalProperties": false,
       "properties": {
+        "attachments": {
+          "additionalProperties": {
+            "$ref": "#/$defs/EffectAttachmentSource"
+          },
+          "description": "Record slots the effect fills, keyed by slot id. An immediate create\neffect takes files from the same request. A Proposal create or patch\neffect promotes files from Proposal attachment slots on apply.",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
         "clear": {
           "default": [],
           "items": {
@@ -202,6 +227,9 @@
         {
           "additionalProperties": false,
           "properties": {
+            "concurrency": {
+              "$ref": "#/$defs/ActionConcurrency"
+            },
             "mode": {
               "const": "immediate",
               "type": "string"
@@ -737,6 +765,13 @@
           "minimum": -365000,
           "type": "integer"
         },
+        "currentDateOffsetMonths": {
+          "description": "Whole calendar months added to the registry-local date before applying\n`currentDate`, clamping to the last day of a shorter month (January 31\nplus one month is February 28 or 29). Requires `currentDate`, is\nexclusive with `currentDateOffsetDays`, and zero preserves the\nunshifted comparison.",
+          "format": "int32",
+          "maximum": 12000,
+          "minimum": -12000,
+          "type": "integer"
+        },
         "equals": {
           "$ref": "#/$defs/ScalarLiteral"
         },
@@ -754,6 +789,10 @@
           "const": true,
           "description": "Requires the stored value to be unset. Only `true` is read.",
           "type": "boolean"
+        },
+        "label": {
+          "$ref": "#/$defs/DisplayText",
+          "description": "Authored refusal text, a constant of at most 256 bytes that requires\n`reason`. It is returned as the Problem `detail` and as the availability\n`guardLabel` exactly where `reason` is returned, so it is disclosed only\nwhen every guard and boundary fact is readable. It never replaces the\ngeneric precondition refusal."
         },
         "reason": {
           "$ref": "#/$defs/LocalId",
@@ -817,6 +856,44 @@
         "service"
       ],
       "type": "string"
+    },
+    "AdditionSlotSource": {
+      "additionalProperties": false,
+      "description": "Supporting files added to the current submission while its review is open.",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "contentTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "maximumBytes": {
+          "format": "uint32",
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximumCount": {
+          "format": "uint32",
+          "maximum": 32,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "maximumBytes",
+        "maximumCount",
+        "contentTypes",
+        "classification"
+      ],
+      "type": "object"
     },
     "AttachmentSlotSource": {
       "additionalProperties": false,
@@ -2177,6 +2254,19 @@
       ],
       "type": "string"
     },
+    "EffectAttachmentSource": {
+      "additionalProperties": false,
+      "description": "Where an effect takes one record slot's file from. In an immediate\nAction it names a file in the same request. In a Proposal Action it names\na Proposal attachment slot, and applying the Proposal promotes that file.",
+      "properties": {
+        "fromAttachment": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "fromAttachment"
+      ],
+      "type": "object"
+    },
     "EffectiveTimeSource": {
       "additionalProperties": false,
       "description": "A point or a span of effect. An open end means the effect has no end.",
@@ -2249,6 +2339,14 @@
             "$ref": "#/$defs/ReadPathPermissionSource"
           },
           "type": "array"
+        },
+        "readableAttachments": {
+          "description": "Record attachment slots the profile may download. Requires `get`.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
         },
         "readableFields": {
           "default": [],
@@ -3027,7 +3125,7 @@
         },
         "id": {
           "$ref": "#/$defs/LocalId",
-          "description": "Stable hook contract identifier, sent as `ce-type`. Use a new identifier for a breaking payload change."
+          "description": "Stable hook contract identifier, sent as the envelope `type`. Use a new identifier for a breaking payload change."
         },
         "phase": {
           "$ref": "#/$defs/HookPhase",
@@ -3537,7 +3635,7 @@
           "type": "string"
         },
         "authorities": {
-          "description": "The identified public authorities the Manifest names. The public\nservice names its competent authority from this list by id.",
+          "description": "The identified public authorities the Manifest names. Each public\nservice names its competent authority from this list by id.",
           "items": {
             "$ref": "#/$defs/ManifestProjectionAuthoritySource"
           },
@@ -3574,8 +3672,11 @@
           },
           "type": "array"
         },
-        "publicService": {
-          "$ref": "#/$defs/ManifestProjectionPublicServiceSource"
+        "publicServices": {
+          "items": {
+            "$ref": "#/$defs/ManifestProjectionPublicServiceSource"
+          },
+          "type": "array"
         },
         "vocabularies": {
           "default": [],
@@ -3590,7 +3691,7 @@
         "classificationCeiling",
         "catalog",
         "authorities",
-        "publicService",
+        "publicServices",
         "datasets",
         "dataServices"
       ],
@@ -3965,6 +4066,23 @@
               "$ref": "#/$defs/LocalId"
             },
             "type": {
+              "const": "additions",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "slot"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "slot": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "type": {
               "const": "document",
               "type": "string"
             }
@@ -4041,6 +4159,9 @@
     },
     "ProposalEventTransition": {
       "enum": [
+        "asked",
+        "answered",
+        "added",
         "started",
         "edited",
         "submitted",
@@ -4084,9 +4205,11 @@
     },
     "ProposalOperation": {
       "enum": [
+        "answer",
         "get",
         "list",
         "edit",
+        "add",
         "submit",
         "revise",
         "cancel",
@@ -4185,6 +4308,9 @@
     "ProposalPolicySource": {
       "additionalProperties": false,
       "properties": {
+        "additions": {
+          "$ref": "#/$defs/AdditionSlotSource"
+        },
         "application": {
           "$ref": "#/$defs/ProposalApplicationSource",
           "default": {
@@ -4482,6 +4608,42 @@
           "type": "array"
         }
       },
+      "type": "object"
+    },
+    "RecordAttachmentSlotSource": {
+      "additionalProperties": false,
+      "description": "One file slot on a record type. A file enters it through an immediate\nAction create effect in the same request, or when an applied Proposal\npromotes one of its files. Once written it never changes.",
+      "properties": {
+        "classification": {
+          "$ref": "#/$defs/Classification"
+        },
+        "contentTypes": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "maximumBytes": {
+          "format": "uint32",
+          "maximum": 16777216,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "writeOnce": {
+          "description": "Must be `true`: a record slot holds the first file written to it.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "maximumBytes",
+        "contentTypes",
+        "classification",
+        "writeOnce"
+      ],
       "type": "object"
     },
     "ReferenceDelete": {
@@ -4799,9 +4961,27 @@
           },
           "minItems": 1,
           "type": "array"
+        },
+        {
+          "$ref": "#/$defs/RowBoundarySetReference",
+          "description": "Reach the rows every boundary of a named set binds to the caller's claims."
         }
       ],
-      "description": "The rows a permission reaches: the keyword `unrestricted`, or a list of at\nleast one row boundary."
+      "description": "The rows a permission reaches: the keyword `unrestricted`, a list of at\nleast one row boundary, or a reference to a named list of them."
+    },
+    "RowBoundarySetReference": {
+      "additionalProperties": false,
+      "description": "A reference to a named list of row boundaries the file declares under\n`rowBoundarySets`. The reader expands a reference into the set's boundaries\nbefore the typed model is decoded, so the compiler never holds one.",
+      "properties": {
+        "rowBoundarySet": {
+          "$ref": "#/$defs/LocalId",
+          "description": "The identifier of a set declared under `rowBoundarySets` in the same file."
+        }
+      },
+      "required": [
+        "rowBoundarySet"
+      ],
+      "type": "object"
     },
     "RowBoundarySource": {
       "additionalProperties": false,
@@ -5815,7 +5995,8 @@
         "description": "One access profile as a project writes it.",
         "properties": {
           "actorKind": {
-            "$ref": "#/$defs/ActorKindSource"
+            "$ref": "#/$defs/ActorKindSource",
+            "description": "The caller kind this profile serves. A token whose kind is another one,\nor that states none and has none declared for its issuer or client, is\nrefused. Omit to serve every kind."
           },
           "default": {
             "default": false,
@@ -5840,7 +6021,7 @@
             "type": "string"
           },
           "requesterClients": {
-            "description": "The OAuth clients whose tokens may select this profile. Omit to accept every client.",
+            "description": "The OAuth clients whose tokens may select this profile, with or without\nactorKind. Omit to accept every client an issuer entry of the runtime\nadmits.",
             "items": {
               "type": "string"
             },
@@ -6261,6 +6442,14 @@
                   },
                   "type": "array"
                 },
+                "readableAttachments": {
+                  "description": "Record attachment slots the profile may download. Requires `get`.",
+                  "items": {
+                    "type": "string"
+                  },
+                  "type": "array",
+                  "uniqueItems": true
+                },
                 "readableFields": {
                   "default": [],
                   "items": {
@@ -6362,6 +6551,13 @@
           },
           "apiName": {
             "type": "string"
+          },
+          "attachments": {
+            "description": "Write-once file slots filled by immediate Action create effects.",
+            "items": {
+              "$ref": "#/$defs/RecordAttachmentSlotSource"
+            },
+            "type": "array"
           },
           "batch": {
             "$ref": "#/$defs/BatchSource"
@@ -6465,6 +6661,12 @@
             },
             "type": "array"
           },
+          "lookups": {
+            "items": {
+              "$ref": "#/$defs/SelectorProfileSource"
+            },
+            "type": "array"
+          },
           "mutationMode": {
             "$ref": "#/$defs/MutationMode"
           },
@@ -6482,12 +6684,6 @@
           },
           "route": {
             "type": "string"
-          },
-          "selectorProfiles": {
-            "items": {
-              "$ref": "#/$defs/SelectorProfileSource"
-            },
-            "type": "array"
           },
           "temporal": {
             "$ref": "#/$defs/TemporalSource"
@@ -6546,6 +6742,21 @@
         "$ref": "#/$defs/LocalId"
       },
       "type": "object"
+    },
+    "rowBoundarySets": {
+      "additionalProperties": {
+        "items": {
+          "$ref": "#/$defs/RowBoundarySource"
+        },
+        "minItems": 1,
+        "type": "array"
+      },
+      "description": "Named lists of row boundaries, declared once and referenced as\n`rowBoundaries: {rowBoundarySet: <id>}` wherever a row reach is written\nin this file. A reference expands to the set's boundaries when the file\nis read, so each grant still states its own reach. A set holds at least\none boundary and is never `unrestricted`.",
+      "propertyNames": {
+        "$ref": "#/$defs/LocalId"
+      },
+      "type": "object",
+      "writeOnly": true
     },
     "statisticalDatasets": {
       "additionalProperties": {

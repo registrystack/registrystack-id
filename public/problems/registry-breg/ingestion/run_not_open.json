@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-breg/ingestion/run_not_open",
   "type": "https://id.registrystack.org/problems/registry-breg/ingestion/run_not_open",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-breg",
   "code": "ingestion.run_not_open",

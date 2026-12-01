@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-breg/runtime/field_encryption/unavailable",
   "type": "https://id.registrystack.org/problems/registry-breg/runtime/field_encryption/unavailable",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-breg",
   "code": "runtime.field_encryption.unavailable",

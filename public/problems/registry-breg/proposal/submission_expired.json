@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-breg/proposal/submission_expired",
   "type": "https://id.registrystack.org/problems/registry-breg/proposal/submission_expired",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-breg",
   "code": "proposal.submission_expired",

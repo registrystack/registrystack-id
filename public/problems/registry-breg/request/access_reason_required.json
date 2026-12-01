@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-breg/request/access_reason_required",
   "type": "https://id.registrystack.org/problems/registry-breg/request/access_reason_required",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-breg",
   "code": "request.access_reason_required",

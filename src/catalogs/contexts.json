@@ -8,15 +8,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "registry-record",
-      "source": "src/artifacts/sha256/c336506f4dcd7e266155e8cd1ff9710766bc240f395e27b0480b2e193e74e2ee.jsonld",
+      "source": "src/artifacts/sha256/4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce.jsonld",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/registry-record/profile/registry-record-v1.md",
-        "sha256": "c8685157d8e2982b00657a2a3b2fe729cf54792d76134cf22aa1be1cc7abf4a8"
+        "sha256": "c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4"
       },
-      "artifact_sha256": "c336506f4dcd7e266155e8cd1ff9710766bc240f395e27b0480b2e193e74e2ee",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/c336506f4dcd7e266155e8cd1ff9710766bc240f395e27b0480b2e193e74e2ee.jsonld"
+      "artifact_sha256": "4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce.jsonld"
     },
     {
       "uri": "https://id.registrystack.org/contexts/registry-relay/provenance/v1.jsonld",

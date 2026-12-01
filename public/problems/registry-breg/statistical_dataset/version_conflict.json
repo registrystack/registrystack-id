@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-breg/statistical_dataset/version_conflict",
   "type": "https://id.registrystack.org/problems/registry-breg/statistical_dataset/version_conflict",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-breg",
   "code": "statistical_dataset.version_conflict",

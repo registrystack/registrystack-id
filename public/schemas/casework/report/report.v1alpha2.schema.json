@@ -6,6 +6,10 @@
         "actsAs": {
           "$ref": "#/$defs/CaseworkActsAs"
         },
+        "default": {
+          "description": "When true, this profile wins when several profiles admit a request on a\nroute without an explicit `accessProfile` query parameter. At most one\naccess profile in a project may set `default: true`.",
+          "type": "boolean"
+        },
         "description": {
           "anyOf": [
             {
@@ -90,6 +94,10 @@
         "planKind": {
           "$ref": "#/$defs/PlanKind"
         },
+        "posture": {
+          "description": "The posture the activating process declared.",
+          "type": "string"
+        },
         "predecessorPackageDigest": {
           "anyOf": [
             {
@@ -121,7 +129,8 @@
         "appliedAt",
         "operatorReferenceHash",
         "backupReferences",
-        "roleMode"
+        "roleMode",
+        "posture"
       ],
       "type": "object"
     },
@@ -906,6 +915,9 @@
     "ExplainStage": {
       "additionalProperties": false,
       "properties": {
+        "asks": {
+          "type": "boolean"
+        },
         "decidingProfiles": {
           "items": {
             "type": "string"
@@ -954,6 +966,52 @@
         "negativeDecisions",
         "excludeInitiator",
         "excludePreviousStageReviewers"
+      ],
+      "type": "object"
+    },
+    "ExplicitSettingData": {
+      "additionalProperties": false,
+      "properties": {
+        "code": {
+          "type": "string"
+        },
+        "column": {
+          "format": "uint",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "line": {
+          "format": "uint",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "pointer": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "code",
+        "summary"
       ],
       "type": "object"
     },
@@ -1425,7 +1483,7 @@
       "additionalProperties": false,
       "properties": {
         "destinationId": {
-          "type": "string"
+          "$ref": "#/$defs/LocalId"
         },
         "recipientBinding": {
           "type": "string"
@@ -1741,6 +1799,11 @@
         },
         "profile": {
           "type": "string"
+        },
+        "readsAsks": {
+          "default": false,
+          "description": "Whether this producer reads reviewer asks through the ask feed and\nanswers them. A review policy whose stage declares `asks` needs it\non every producer that submits to the policy.",
+          "type": "boolean"
         },
         "retention": {
           "$ref": "#/$defs/ProducerRetention"
@@ -2535,6 +2598,29 @@
         "ok": {
           "type": "boolean"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "status": {
           "$ref": "#/$defs/ReportStatus"
         },
@@ -2580,6 +2666,11 @@
               {
                 "required": [
                   "databaseAccess"
+                ]
+              },
+              {
+                "required": [
+                  "explicitProductionSettings"
                 ]
               },
               {
@@ -2648,6 +2739,15 @@
           },
           "type": "array"
         },
+        "explicitProductionSettings": {
+          "items": {
+            "$ref": "#/$defs/ExplicitSettingData"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        },
         "filesChecked": {
           "format": "uint",
           "maximum": 18446744073709551615,
@@ -2669,6 +2769,29 @@
             "$ref": "#/$defs/ReviewPolicyIdentity"
           },
           "type": "array"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
         },
         "project": {
           "type": "string"
@@ -2824,6 +2947,29 @@
         "ok": {
           "type": "boolean"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "project": {
           "$ref": "#/$defs/ProjectIdentity"
         },
@@ -2948,6 +3094,29 @@
         "ok": {
           "type": "boolean"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "productionClosure": {
           "type": "boolean"
         },
@@ -3038,6 +3207,29 @@
         },
         "output": {
           "type": "string"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
         },
         "status": {
           "$ref": "#/$defs/ReportStatus"
@@ -3153,6 +3345,29 @@
         },
         "output": {
           "type": "string"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
         },
         "product": {
           "type": "string"
@@ -3391,6 +3606,29 @@
         "policyId": {
           "type": "string"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "project": {
           "type": "string"
         },
@@ -3535,6 +3773,29 @@
         },
         "ok": {
           "type": "boolean"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
         },
         "providerId": {
           "type": "string"
@@ -3750,6 +4011,29 @@
         "packageDigest": {
           "$ref": "#/$defs/Digest"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "revision": {
           "type": [
             "string",
@@ -3859,6 +4143,29 @@
         "packageDigest": {
           "$ref": "#/$defs/Digest"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "runtimeConfig": {
           "type": "string"
         },
@@ -3940,6 +4247,29 @@
         },
         "plan": {
           "$ref": "#/$defs/ActivationPlan"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
         },
         "runtimeConfig": {
           "type": "string"
@@ -4044,6 +4374,29 @@
         "ok": {
           "type": "boolean"
         },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
         "runtimeConfig": {
           "type": "string"
         },
@@ -4146,6 +4499,29 @@
         },
         "ok": {
           "type": "boolean"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
         },
         "runtimeConfig": {
           "type": "string"
