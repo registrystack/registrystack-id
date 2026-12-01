@@ -58,7 +58,7 @@
           "uniqueItems": true
         },
         "userTypes": {
-          "description": "Extension user types (ids of `userTypes`) that may sign in, beside\nthe generated `RegistryPerson`.",
+          "description": "Extension user types (ids of `userTypes`) to list beside `RegistryPerson`\nin the generated application's `allowedUserTypes`. Sign-in is independent\nof this list.",
           "items": {
             "type": "string"
           },
@@ -74,6 +74,27 @@
         "product",
         "tokenAttributes",
         "grants"
+      ],
+      "type": "object"
+    },
+    "ChildUnit": {
+      "additionalProperties": false,
+      "description": "A child of the deployment's organization unit.",
+      "properties": {
+        "handle": {
+          "description": "1 to 64 ASCII letters, digits, `-`, `_` or `.`. Unique across the\nfile, because only this handle reaches a token.",
+          "type": "string"
+        },
+        "name": {
+          "description": "At most 100 bytes. Omitted, the name is the handle.",
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "handle"
       ],
       "type": "object"
     },
@@ -125,6 +146,17 @@
         "publicJwksFile": {
           "description": "A JWKS file holding public keys only, relative to this file.",
           "type": "string"
+        },
+        "side": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Side"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "The side of the trust line the client sits on. Only a `registry`\nclient may be granted an exchange profile; omitted counts as `host`."
         }
       },
       "required": [
@@ -184,6 +216,13 @@
         },
         "name": {
           "type": "string"
+        },
+        "units": {
+          "description": "Child units of this unit. A user or client whose `claims` state\n`ouHandle` is placed in the child unit with that handle, and its\ntokens carry the handle as the `ouHandle` claim.",
+          "items": {
+            "$ref": "#/$defs/ChildUnit"
+          },
+          "type": "array"
         }
       },
       "required": [
@@ -196,6 +235,115 @@
       "description": "An exact secret reference: secret:file/name, resolved under secretProviders.file.root, or secret:env/NAME, resolved only when secretProviders.environment is declared.",
       "pattern": "^(?:secret:env/[A-Z][A-Z0-9_]{0,127}|secret:file/[a-z][a-z0-9._-]{0,127})$",
       "type": "string"
+    },
+    "SessionApp": {
+      "additionalProperties": false,
+      "description": "A session application: the confidential client a session service uses for\none kind of sign-in. It reaches several products, renews with a refresh\ntoken and states its own sign-out return addresses.",
+      "properties": {
+        "clientSecretRef": {
+          "$ref": "#/$defs/SecretReference",
+          "allOf": [
+            {
+              "pattern": "^secret:env/[A-Z][A-Z0-9_]{0,127}$"
+            }
+          ]
+        },
+        "grants": {
+          "items": {
+            "$ref": "#/$defs/Grant"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array"
+        },
+        "id": {
+          "$ref": "#/$defs/LocalId",
+          "description": "The OAuth client id."
+        },
+        "logoUrl": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/Url"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "A public logo URL, shown on the sign-in page; omitted shows none."
+        },
+        "origin": {
+          "type": "string"
+        },
+        "postLogoutRedirectUris": {
+          "description": "Where the issuer may send the browser after sign-out.",
+          "items": {
+            "type": "string"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "products": {
+          "description": "The `product` values whose audiences the application's tokens may\nreach: 1 to 8, each once.",
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "redirectUris": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "tokenAttributes": {
+          "description": "Claims the application's tokens carry from the signed-in user.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "userTypes": {
+          "description": "Extension user types (ids of `userTypes`) to list beside `RegistryPerson`\nin the generated application's `allowedUserTypes`. Sign-in is independent\nof this list.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "clientSecretRef",
+        "origin",
+        "redirectUris",
+        "postLogoutRedirectUris",
+        "products",
+        "tokenAttributes",
+        "grants"
+      ],
+      "type": "object"
+    },
+    "Side": {
+      "description": "Which side of the trust line a machine client sits on.",
+      "oneOf": [
+        {
+          "const": "registry",
+          "description": "A client of the Registry Stack itself: it may be granted an exchange\nprofile.",
+          "type": "string"
+        },
+        {
+          "const": "host",
+          "description": "A client that belongs to the host application. Whoever holds the\ntoken-exchange grant can re-audience any live person token, so a host\nclient never holds it.",
+          "type": "string"
+        }
+      ]
     },
     "Url": {
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
@@ -319,6 +467,25 @@
     },
     "organizationUnit": {
       "$ref": "#/$defs/OrganizationUnit"
+    },
+    "personAudience": {
+      "description": "The audience that the products a person calls from a page may share\n(an absolute URI). Omitted: every product keeps its own audience.",
+      "maxLength": 4096,
+      "not": {
+        "pattern": "^[A-Za-z][A-Za-z0-9+.-]*://[^/?#]*@"
+      },
+      "pattern": "^[A-Za-z][A-Za-z0-9+.-]*:(?:[A-Za-z0-9._~:/?\\[\\]@!$&'()*+,;=-]|%[0-9A-Fa-f]{2})*$",
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "sessionApps": {
+      "items": {
+        "$ref": "#/$defs/SessionApp"
+      },
+      "maxItems": 256,
+      "type": "array"
     },
     "userTypes": {
       "items": {

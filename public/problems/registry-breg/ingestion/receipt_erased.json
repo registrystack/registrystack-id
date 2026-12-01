@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-breg/ingestion/receipt_erased",
   "type": "https://id.registrystack.org/problems/registry-breg/ingestion/receipt_erased",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-breg",
   "code": "ingestion.receipt_erased",

@@ -280,6 +280,7 @@
             "code": {
               "description": "A public problem code, exactly as a caller would receive it.",
               "enum": [
+                "access-profile.ambiguous",
                 "authentication.refused",
                 "booking.duplicate-active",
                 "cancellation.cutoff-passed",
@@ -288,6 +289,7 @@
                 "cursor.expired",
                 "cursor.invalid",
                 "eligibility.unavailable",
+                "grant.lifetime-too-long",
                 "hold.expired",
                 "hold.released",
                 "hook.unavailable",
@@ -297,6 +299,7 @@
                 "location.closed",
                 "operation.not-authorized",
                 "party.capacity-inadequate",
+                "platform.task-grant.development-assertion",
                 "policy.changed",
                 "precondition.failed",
                 "precondition.required",

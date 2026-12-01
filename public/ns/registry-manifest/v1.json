@@ -8,9 +8,9 @@
   "owner": "registry-manifest",
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+    "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
     "path": "crates/registry-manifest-core/src/lib.rs",
-    "sha256": "707b3d0306d9eab8e4f8148310482ceff7912368c50b147931dceafe54dadc74"
+    "sha256": "d160f0348543a570ee8c4c54ecf5d53415a9afeb98851c5eab839e6129a75b8a"
   },
   "id": "https://id.registrystack.org/ns/registry-manifest/v1#",
   "documented_by": [

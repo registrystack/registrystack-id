@@ -8,15 +8,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/7d694df0140e03e1a4c1e6a564e52d69a7d334b9e0063d8aeded24d28b83d182.json",
+      "source": "src/artifacts/sha256/0b68b183c193cd634e7e704051dbd87a4454fa8cc369177303b5faaae994b58e.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg/src/proposal_hooks.rs",
-        "sha256": "02fe083f3d06c107298847923f42c0036ee98d5ba12347e527e886c0cedd2178"
+        "sha256": "8536d155fb4b4007e70122255cbac89bc40ae0aaf42c60366c5c49e0d21caff6"
       },
-      "artifact_sha256": "7d694df0140e03e1a4c1e6a564e52d69a7d334b9e0063d8aeded24d28b83d182",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/7d694df0140e03e1a4c1e6a564e52d69a7d334b9e0063d8aeded24d28b83d182.json",
+      "artifact_sha256": "0b68b183c193cd634e7e704051dbd87a4454fa8cc369177303b5faaae994b58e",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/0b68b183c193cd634e7e704051dbd87a4454fa8cc369177303b5faaae994b58e.json",
       "id": "https://id.registrystack.org/contracts/breg/proposal-event/v1",
       "documented_by": [
         {
@@ -36,7 +36,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/effective-contract/effective-contract.v1alpha1.schema.json",
       "title": "Registry Adapter effective contract",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -44,9 +44,9 @@
       "source": "src/artifacts/sha256/5bfd55b2ccee480035ee9db13b8fb3a99ac5a2e9cd01645fdda8dfeb593eb688.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "5bfd55b2ccee480035ee9db13b8fb3a99ac5a2e9cd01645fdda8dfeb593eb688",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/5bfd55b2ccee480035ee9db13b8fb3a99ac5a2e9cd01645fdda8dfeb593eb688.json",
@@ -69,7 +69,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/fixture/fixture.v1alpha1.schema.json",
       "title": "Registry Adapter fixture suite",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -77,9 +77,9 @@
       "source": "src/artifacts/sha256/a4cb277e435fc08cc42c227dbd4d0060129be95e7cba34019f7399dab17e94c6.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "a4cb277e435fc08cc42c227dbd4d0060129be95e7cba34019f7399dab17e94c6",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a4cb277e435fc08cc42c227dbd4d0060129be95e7cba34019f7399dab17e94c6.json",
@@ -102,20 +102,20 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/job-runtime/job-runtime.v1alpha1.schema.json",
       "title": "Registry Adapter ingestion job runtime configuration",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "adapter",
-      "source": "src/artifacts/sha256/948d893e3e3613e2577ad131ac07eac7440a66fcfd9368f7219636891245bda6.json",
+      "source": "src/artifacts/sha256/0449f7d543ff800396616fe2464f8feefb4288d1e3efc67caf1d97f8e7e93083.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
-      "artifact_sha256": "948d893e3e3613e2577ad131ac07eac7440a66fcfd9368f7219636891245bda6",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/948d893e3e3613e2577ad131ac07eac7440a66fcfd9368f7219636891245bda6.json",
+      "artifact_sha256": "0449f7d543ff800396616fe2464f8feefb4288d1e3efc67caf1d97f8e7e93083",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/0449f7d543ff800396616fe2464f8feefb4288d1e3efc67caf1d97f8e7e93083.json",
       "id": "https://id.registrystack.org/schemas/adapter/job-runtime/job-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -135,7 +135,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/job/job.v1alpha1.schema.json",
       "title": "Registry Adapter ingestion job",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -143,9 +143,9 @@
       "source": "src/artifacts/sha256/a4555f995aa6d63ba633e21b64e04ca3f37da14092d46f163925e3371ad149f2.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "a4555f995aa6d63ba633e21b64e04ca3f37da14092d46f163925e3371ad149f2",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a4555f995aa6d63ba633e21b64e04ca3f37da14092d46f163925e3371ad149f2.json",
@@ -168,7 +168,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/mapping/mapping.v1alpha1.schema.json",
       "title": "Registry Adapter mapping model",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -176,9 +176,9 @@
       "source": "src/artifacts/sha256/1a713af021f69a27c5c7f58b22464cd227972173f9935b2fc3a0a48eda51e6f5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "1a713af021f69a27c5c7f58b22464cd227972173f9935b2fc3a0a48eda51e6f5",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/1a713af021f69a27c5c7f58b22464cd227972173f9935b2fc3a0a48eda51e6f5.json",
@@ -201,7 +201,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/pack/pack.v1alpha1.schema.json",
       "title": "Registry Adapter pack",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -209,9 +209,9 @@
       "source": "src/artifacts/sha256/1a2b6fc1af37461379e31dc93a35237eb5a758de8c0d3520709db57668c2622a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "1a2b6fc1af37461379e31dc93a35237eb5a758de8c0d3520709db57668c2622a",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/1a2b6fc1af37461379e31dc93a35237eb5a758de8c0d3520709db57668c2622a.json",
@@ -232,9 +232,108 @@
       }
     },
     {
+      "uri": "https://id.registrystack.org/schemas/adapter/payment-provider-fixture/payment-provider-fixture.v1alpha1.schema.json",
+      "title": "Registry Adapter payment provider fixture",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "adapter",
+      "source": "src/artifacts/sha256/4d448ef29aed27d9fc2d1ef251fcf66256d6c0f02d55594582105136a732a034.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-adapterctl/src/schemas.rs",
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
+      },
+      "artifact_sha256": "4d448ef29aed27d9fc2d1ef251fcf66256d6c0f02d55594582105136a732a034",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4d448ef29aed27d9fc2d1ef251fcf66256d6c0f02d55594582105136a732a034.json",
+      "id": "https://id.registrystack.org/schemas/adapter/payment-provider-fixture/payment-provider-fixture.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/adapter/payment-provider-pack/payment-provider-pack.v1alpha1.schema.json",
+      "title": "Registry Adapter payment provider pack",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "adapter",
+      "source": "src/artifacts/sha256/b2da0ab508173724798f91e1aab0ffe28348f237d3965595e039cae061e0f0b0.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-adapterctl/src/schemas.rs",
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
+      },
+      "artifact_sha256": "b2da0ab508173724798f91e1aab0ffe28348f237d3965595e039cae061e0f0b0",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/b2da0ab508173724798f91e1aab0ffe28348f237d3965595e039cae061e0f0b0.json",
+      "id": "https://id.registrystack.org/schemas/adapter/payment-provider-pack/payment-provider-pack.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/adapter/payments/payments.v1alpha1.schema.json",
+      "title": "Registry Adapter payment connections",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "adapter",
+      "source": "src/artifacts/sha256/7db3722a3c6498de2b045b972968e13e906a3a52b352db1aaf9812edcb27cbe4.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-adapterctl/src/schemas.rs",
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
+      },
+      "artifact_sha256": "7db3722a3c6498de2b045b972968e13e906a3a52b352db1aaf9812edcb27cbe4",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/7db3722a3c6498de2b045b972968e13e906a3a52b352db1aaf9812edcb27cbe4.json",
+      "id": "https://id.registrystack.org/schemas/adapter/payments/payments.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
       "uri": "https://id.registrystack.org/schemas/adapter/preview-expectations/preview-expectations.v1alpha1.schema.json",
       "title": "Registry Adapter preview expectations",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -242,9 +341,9 @@
       "source": "src/artifacts/sha256/05ca00c30b9126084ea5d52e17db5002f7afb46e9aceac121fe42489afc5caa1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "05ca00c30b9126084ea5d52e17db5002f7afb46e9aceac121fe42489afc5caa1",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/05ca00c30b9126084ea5d52e17db5002f7afb46e9aceac121fe42489afc5caa1.json",
@@ -267,7 +366,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/profile/profile.v1alpha1.schema.json",
       "title": "Registry Adapter facade profile",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -275,9 +374,9 @@
       "source": "src/artifacts/sha256/9e1b0ca3c55149779263471ad8cbcac28f171b34f863eee80864eea3465ba927.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "9e1b0ca3c55149779263471ad8cbcac28f171b34f863eee80864eea3465ba927",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/9e1b0ca3c55149779263471ad8cbcac28f171b34f863eee80864eea3465ba927.json",
@@ -300,7 +399,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/project/project.v1alpha1.schema.json",
       "title": "Registry Adapter project",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -308,9 +407,9 @@
       "source": "src/artifacts/sha256/fbe1dc24cff779884ca86d6530bbdb83dddeec0ba2789bb7b2d116ca2ca2f2a0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
       "artifact_sha256": "fbe1dc24cff779884ca86d6530bbdb83dddeec0ba2789bb7b2d116ca2ca2f2a0",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/fbe1dc24cff779884ca86d6530bbdb83dddeec0ba2789bb7b2d116ca2ca2f2a0.json",
@@ -333,20 +432,20 @@
     {
       "uri": "https://id.registrystack.org/schemas/adapter/runtime/runtime.v1alpha1.schema.json",
       "title": "Registry Adapter runtime configuration",
-      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, ingestion job, job runtime configuration, and effective contract JSON Schema.",
+      "description": "Registry Adapter project, profile, pack, fixture, runtime configuration, payment connections, ingestion job, job runtime configuration, and effective contract JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "adapter",
-      "source": "src/artifacts/sha256/e488b0c50b714031f9505241b6a5c9cb15b9f50e823ef68e6a18fb343353380c.json",
+      "source": "src/artifacts/sha256/c50ad7d98f4b14b07c89614872d9fe3963cd68590014e6a995dba4ef0d4229ff.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-adapterctl/src/schemas.rs",
-        "sha256": "f922ce5b87701c57598a05db64d3a905bcaabe7e186b7437c90d64134b1a7279"
+        "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
-      "artifact_sha256": "e488b0c50b714031f9505241b6a5c9cb15b9f50e823ef68e6a18fb343353380c",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/e488b0c50b714031f9505241b6a5c9cb15b9f50e823ef68e6a18fb343353380c.json",
+      "artifact_sha256": "c50ad7d98f4b14b07c89614872d9fe3963cd68590014e6a995dba4ef0d4229ff",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/c50ad7d98f4b14b07c89614872d9fe3963cd68590014e6a995dba4ef0d4229ff.json",
       "id": "https://id.registrystack.org/schemas/adapter/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -539,7 +638,7 @@
       "source": "src/artifacts/sha256/7c8c696f2da9b62b8043cdc4b3584c479374a6c31b29899de4a07a1ce278bdc3.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/AccessExplanation.schema.json",
         "sha256": "7c8c696f2da9b62b8043cdc4b3584c479374a6c31b29899de4a07a1ce278bdc3"
       },
@@ -572,7 +671,7 @@
       "source": "src/artifacts/sha256/d0586bc69cdae86ca28f0a84851e098e089286533c3a8878331b1efc359cd524.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/AccessPreview.schema.json",
         "sha256": "d0586bc69cdae86ca28f0a84851e098e089286533c3a8878331b1efc359cd524"
       },
@@ -605,9 +704,9 @@
       "source": "src/artifacts/sha256/5e2e840d023549e7184ace57e19928c29c90e5601a84ed1bf86b1a03f0f08948.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg/src/artifacts.rs",
-        "sha256": "4eafda1e96537072f79750d43737221c315a4efd39c0cf5b0c1d83ca78bcb0f3"
+        "sha256": "c520ecb0fa494f0d49d63d34b8cc45f6ec4744f77285401b884cece3320690c6"
       },
       "artifact_sha256": "5e2e840d023549e7184ace57e19928c29c90e5601a84ed1bf86b1a03f0f08948",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/5e2e840d023549e7184ace57e19928c29c90e5601a84ed1bf86b1a03f0f08948.json",
@@ -734,15 +833,15 @@
       "status": "active",
       "compatibility_line": "v1alpha7",
       "owner": "breg",
-      "source": "src/artifacts/sha256/d0263a9335d657c23078e5190210f580db884a0608bd6591daebfcb2447a7bbd.json",
+      "source": "src/artifacts/sha256/37bb80468191278addfb3e107ec55b4db49c7ea8c6e991947612597c7e1c2b11.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/ActionsExplanation.schema.json",
-        "sha256": "d0263a9335d657c23078e5190210f580db884a0608bd6591daebfcb2447a7bbd"
+        "sha256": "37bb80468191278addfb3e107ec55b4db49c7ea8c6e991947612597c7e1c2b11"
       },
-      "artifact_sha256": "d0263a9335d657c23078e5190210f580db884a0608bd6591daebfcb2447a7bbd",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/d0263a9335d657c23078e5190210f580db884a0608bd6591daebfcb2447a7bbd.json",
+      "artifact_sha256": "37bb80468191278addfb3e107ec55b4db49c7ea8c6e991947612597c7e1c2b11",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/37bb80468191278addfb3e107ec55b4db49c7ea8c6e991947612597c7e1c2b11.json",
       "id": "https://id.registrystack.org/schemas/breg/actions-explanation/actions-explanation.v1alpha7.schema.json",
       "documented_by": [
         {
@@ -836,9 +935,9 @@
       "source": "src/artifacts/sha256/f52ad0028a6479717062d38de052df5c1d8e1b0c8b63c478980a3897cc2675cd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
-        "sha256": "7b4cee96f3149fc660933051e881429c9665565dd825d9b1f8307292a1ae8afa"
+        "sha256": "7b301a42961b96b2ba696f0c6a412275ed7dc21fb03e18d42e66a57e7c05440a"
       },
       "artifact_sha256": "f52ad0028a6479717062d38de052df5c1d8e1b0c8b63c478980a3897cc2675cd",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/f52ad0028a6479717062d38de052df5c1d8e1b0c8b63c478980a3897cc2675cd.json",
@@ -896,7 +995,7 @@
       "title": "Base Registry Engine development clients",
       "description": "Base Registry Engine tool-file JSON Schemas at version v1alpha1.",
       "kind": "schema",
-      "status": "active",
+      "status": "deprecated",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
       "source": "src/artifacts/sha256/5020d8c8d12191760b03bfd268a0f11a8a88b7bc06982063573b7e48c9950fae.json",
@@ -935,7 +1034,7 @@
       "source": "src/artifacts/sha256/52b076a8325b63e0bcaffb71d348e0239cea4d48be094100a018ef8a819fdab5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/event-record-view/EventRecordView.schema.json",
         "sha256": "52b076a8325b63e0bcaffb71d348e0239cea4d48be094100a018ef8a819fdab5"
       },
@@ -998,15 +1097,15 @@
       "status": "active",
       "compatibility_line": "v1alpha6",
       "owner": "breg",
-      "source": "src/artifacts/sha256/13bb8f2e95d3244f368dccb5ea2c9779ad14a7b3f4661f61487cf56f983b2d45.json",
+      "source": "src/artifacts/sha256/5aa42feda951f66b823a7d5ec44901864089313704790f571231352ab9a4a89b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/EventsExplanation.schema.json",
-        "sha256": "13bb8f2e95d3244f368dccb5ea2c9779ad14a7b3f4661f61487cf56f983b2d45"
+        "sha256": "5aa42feda951f66b823a7d5ec44901864089313704790f571231352ab9a4a89b"
       },
-      "artifact_sha256": "13bb8f2e95d3244f368dccb5ea2c9779ad14a7b3f4661f61487cf56f983b2d45",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/13bb8f2e95d3244f368dccb5ea2c9779ad14a7b3f4661f61487cf56f983b2d45.json",
+      "artifact_sha256": "5aa42feda951f66b823a7d5ec44901864089313704790f571231352ab9a4a89b",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/5aa42feda951f66b823a7d5ec44901864089313704790f571231352ab9a4a89b.json",
       "id": "https://id.registrystack.org/schemas/breg/events-explanation/events-explanation.v1alpha6.schema.json",
       "documented_by": [
         {
@@ -1034,9 +1133,9 @@
       "source": "src/artifacts/sha256/ea3e859161f961767bc44b463a025feefc17662dd31fa7ba4c67f71b0188f1bc.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
-        "sha256": "7b4cee96f3149fc660933051e881429c9665565dd825d9b1f8307292a1ae8afa"
+        "sha256": "7b301a42961b96b2ba696f0c6a412275ed7dc21fb03e18d42e66a57e7c05440a"
       },
       "artifact_sha256": "ea3e859161f961767bc44b463a025feefc17662dd31fa7ba4c67f71b0188f1bc",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/ea3e859161f961767bc44b463a025feefc17662dd31fa7ba4c67f71b0188f1bc.json",
@@ -1067,9 +1166,9 @@
       "source": "src/artifacts/sha256/10006d4e4cd3b8ef2d9e742793967293c7bbdca89a8c11676310a7c4f4c1adc8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
-        "sha256": "7b4cee96f3149fc660933051e881429c9665565dd825d9b1f8307292a1ae8afa"
+        "sha256": "7b301a42961b96b2ba696f0c6a412275ed7dc21fb03e18d42e66a57e7c05440a"
       },
       "artifact_sha256": "10006d4e4cd3b8ef2d9e742793967293c7bbdca89a8c11676310a7c4f4c1adc8",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/10006d4e4cd3b8ef2d9e742793967293c7bbdca89a8c11676310a7c4f4c1adc8.json",
@@ -1193,7 +1292,7 @@
       "title": "LifecycleExplanation",
       "description": "Base Registry Engine bregctl explain output JSON Schemas, written by hand and held to bregctl's output by its contract test.",
       "kind": "schema",
-      "status": "active",
+      "status": "deprecated",
       "compatibility_line": "v1alpha8",
       "owner": "breg",
       "source": "src/artifacts/sha256/738c5151b6085ee5a5da8d60334f70b179e740bc1af9cb2888325436c338d546.json",
@@ -1222,6 +1321,39 @@
       }
     },
     {
+      "uri": "https://id.registrystack.org/schemas/breg/lifecycle-explanation/lifecycle-explanation.v1alpha9.schema.json",
+      "title": "LifecycleExplanation",
+      "description": "Base Registry Engine bregctl explain output JSON Schemas, written by hand and held to bregctl's output by its contract test.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha9",
+      "owner": "breg",
+      "source": "src/artifacts/sha256/56f3cb89b5feaa96796bcd575dc25776cd4251d58f4f6621e11676907838f952.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "products/breg/contracts/explain/LifecycleExplanation.schema.json",
+        "sha256": "56f3cb89b5feaa96796bcd575dc25776cd4251d58f4f6621e11676907838f952"
+      },
+      "artifact_sha256": "56f3cb89b5feaa96796bcd575dc25776cd4251d58f4f6621e11676907838f952",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/56f3cb89b5feaa96796bcd575dc25776cd4251d58f4f6621e11676907838f952.json",
+      "id": "https://id.registrystack.org/schemas/breg/lifecycle-explanation/lifecycle-explanation.v1alpha9.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
       "uri": "https://id.registrystack.org/schemas/breg/mcp-runtime/mcp-runtime.v1alpha1.schema.json",
       "title": "Base Registry Engine MCP gateway runtime configuration",
       "description": "Base Registry Engine citizen MCP gateway runtime configuration JSON Schema.",
@@ -1229,15 +1361,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/f760f95858307c972c65cda16b659021c608afefff75854c25bafdb975d9505b.json",
+      "source": "src/artifacts/sha256/2e625db395d51c21d1c3c5f02d4373ccc585c5c16ffceb247e3af61b2c3de808.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg-mcp/src/schema.rs",
-        "sha256": "3e23892d238d9ae9f0fe5b88af8ff394e07891dec5d9c60fb04026c08edce6c2"
+        "sha256": "02721c0057d05bac2693da934606637fb04d684f39663e63436279e97de2021b"
       },
-      "artifact_sha256": "f760f95858307c972c65cda16b659021c608afefff75854c25bafdb975d9505b",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/f760f95858307c972c65cda16b659021c608afefff75854c25bafdb975d9505b.json",
+      "artifact_sha256": "2e625db395d51c21d1c3c5f02d4373ccc585c5c16ffceb247e3af61b2c3de808",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/2e625db395d51c21d1c3c5f02d4373ccc585c5c16ffceb247e3af61b2c3de808.json",
       "id": "https://id.registrystack.org/schemas/breg/mcp-runtime/mcp-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -1262,15 +1394,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/1f9fb0ab8696b817e755116bcd629c06018729ecf64c538ab60ed04c54a9726c.json",
+      "source": "src/artifacts/sha256/b7268d94873cd2879900201b8febbb93f51839e0f2b82cbc745c12f2003199d8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
-        "sha256": "7b4cee96f3149fc660933051e881429c9665565dd825d9b1f8307292a1ae8afa"
+        "sha256": "7b301a42961b96b2ba696f0c6a412275ed7dc21fb03e18d42e66a57e7c05440a"
       },
-      "artifact_sha256": "1f9fb0ab8696b817e755116bcd629c06018729ecf64c538ab60ed04c54a9726c",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/1f9fb0ab8696b817e755116bcd629c06018729ecf64c538ab60ed04c54a9726c.json",
+      "artifact_sha256": "b7268d94873cd2879900201b8febbb93f51839e0f2b82cbc745c12f2003199d8",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/b7268d94873cd2879900201b8febbb93f51839e0f2b82cbc745c12f2003199d8.json",
       "id": "https://id.registrystack.org/schemas/breg/migration-descriptor/migration-descriptor.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -1427,15 +1559,15 @@
       "status": "active",
       "compatibility_line": "v1alpha8",
       "owner": "breg",
-      "source": "src/artifacts/sha256/fc193894849e0308794ae49ad1e59562a0b35ed27041cf6ae1326c956e952930.json",
+      "source": "src/artifacts/sha256/a8f4a74292aeaec2dc2f43f29b5f7cd128eaa7d76125e9a54612925d9042e936.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/ModelExplanation.schema.json",
-        "sha256": "fc193894849e0308794ae49ad1e59562a0b35ed27041cf6ae1326c956e952930"
+        "sha256": "a8f4a74292aeaec2dc2f43f29b5f7cd128eaa7d76125e9a54612925d9042e936"
       },
-      "artifact_sha256": "fc193894849e0308794ae49ad1e59562a0b35ed27041cf6ae1326c956e952930",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/fc193894849e0308794ae49ad1e59562a0b35ed27041cf6ae1326c956e952930.json",
+      "artifact_sha256": "a8f4a74292aeaec2dc2f43f29b5f7cd128eaa7d76125e9a54612925d9042e936",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a8f4a74292aeaec2dc2f43f29b5f7cd128eaa7d76125e9a54612925d9042e936.json",
       "id": "https://id.registrystack.org/schemas/breg/model-explanation/model-explanation.v1alpha8.schema.json",
       "documented_by": [
         {
@@ -1463,9 +1595,9 @@
       "source": "src/artifacts/sha256/975478df7cdc216115fcf370f1478ffc3309c6ac6ae47f79be1c8b358c90dd7e.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
-        "sha256": "7b4cee96f3149fc660933051e881429c9665565dd825d9b1f8307292a1ae8afa"
+        "sha256": "7b301a42961b96b2ba696f0c6a412275ed7dc21fb03e18d42e66a57e7c05440a"
       },
       "artifact_sha256": "975478df7cdc216115fcf370f1478ffc3309c6ac6ae47f79be1c8b358c90dd7e",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/975478df7cdc216115fcf370f1478ffc3309c6ac6ae47f79be1c8b358c90dd7e.json",
@@ -1493,15 +1625,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/296e314b1b1e0c9f92d8d7c7feb7c22ed1b1969b2f66de84a65f4bf1fecb7ed2.json",
+      "source": "src/artifacts/sha256/543316774c84e783eda4a79f87a037ecc2c94d2df14a906feaacdd9552cfc7e0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg/src/schema.rs",
-        "sha256": "9613b60594f36416613ce3f1d551eea7953360ff09f64aa36a1e273efa7047d3"
+        "sha256": "63ddf6b2a70688d5de86641522b11bdf091a36be6f7ed0829f07125bd1ca6f5c"
       },
-      "artifact_sha256": "296e314b1b1e0c9f92d8d7c7feb7c22ed1b1969b2f66de84a65f4bf1fecb7ed2",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/296e314b1b1e0c9f92d8d7c7feb7c22ed1b1969b2f66de84a65f4bf1fecb7ed2.json",
+      "artifact_sha256": "543316774c84e783eda4a79f87a037ecc2c94d2df14a906feaacdd9552cfc7e0",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/543316774c84e783eda4a79f87a037ecc2c94d2df14a906feaacdd9552cfc7e0.json",
       "id": "https://id.registrystack.org/schemas/breg/module/module.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -1559,15 +1691,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/e578f773c5161eadd82dadb0c3ec45a69d8f15bdc4095af8299a612d5eeeaf6d.json",
+      "source": "src/artifacts/sha256/940c6e30dadf260f209ad059d9bc21239f43fe7d3b58fdbc9f941bf91aa28822.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg/src/schema.rs",
-        "sha256": "9613b60594f36416613ce3f1d551eea7953360ff09f64aa36a1e273efa7047d3"
+        "sha256": "63ddf6b2a70688d5de86641522b11bdf091a36be6f7ed0829f07125bd1ca6f5c"
       },
-      "artifact_sha256": "e578f773c5161eadd82dadb0c3ec45a69d8f15bdc4095af8299a612d5eeeaf6d",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/e578f773c5161eadd82dadb0c3ec45a69d8f15bdc4095af8299a612d5eeeaf6d.json",
+      "artifact_sha256": "940c6e30dadf260f209ad059d9bc21239f43fe7d3b58fdbc9f941bf91aa28822",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/940c6e30dadf260f209ad059d9bc21239f43fe7d3b58fdbc9f941bf91aa28822.json",
       "id": "https://id.registrystack.org/schemas/breg/project/project.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -1658,15 +1790,15 @@
       "status": "active",
       "compatibility_line": "v1alpha3",
       "owner": "breg",
-      "source": "src/artifacts/sha256/809cf2a9a47ab9ba73dd108671963982724f8c9852f5c3ff904496704d0c8357.json",
+      "source": "src/artifacts/sha256/66a3237b675edbc300df9526a9abe2420c4d34d594736960539234473cd051b5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/ProposalsExplanation.schema.json",
-        "sha256": "809cf2a9a47ab9ba73dd108671963982724f8c9852f5c3ff904496704d0c8357"
+        "sha256": "66a3237b675edbc300df9526a9abe2420c4d34d594736960539234473cd051b5"
       },
-      "artifact_sha256": "809cf2a9a47ab9ba73dd108671963982724f8c9852f5c3ff904496704d0c8357",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/809cf2a9a47ab9ba73dd108671963982724f8c9852f5c3ff904496704d0c8357.json",
+      "artifact_sha256": "66a3237b675edbc300df9526a9abe2420c4d34d594736960539234473cd051b5",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/66a3237b675edbc300df9526a9abe2420c4d34d594736960539234473cd051b5.json",
       "id": "https://id.registrystack.org/schemas/breg/proposals-explanation/proposals-explanation.v1alpha3.schema.json",
       "documented_by": [
         {
@@ -1727,7 +1859,7 @@
       "source": "src/artifacts/sha256/c30a70ce60b1946e6eb3cd0ebf1267841c97be81115f61e0bbf713262bfd59a3.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/QueriesExplanation.schema.json",
         "sha256": "c30a70ce60b1946e6eb3cd0ebf1267841c97be81115f61e0bbf713262bfd59a3"
       },
@@ -1757,15 +1889,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/1c547522ee09c598590eaa302615aaabb5e5628516f85f2f5558989af25210b1.json",
+      "source": "src/artifacts/sha256/28f0d22758368cef7718da05186ba475e4051308f3df1ab9452b5bec39b53112.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg-review/src/schema.rs",
-        "sha256": "88a916f23e3a50eb7f392a708ce6b089ffbb51b98e5cf102eccfc2e753da8814"
+        "sha256": "3e09371f8fea57dbf2579279d282beb76f18772a6cc9e5fc9fbfa3030e9c1b7f"
       },
-      "artifact_sha256": "1c547522ee09c598590eaa302615aaabb5e5628516f85f2f5558989af25210b1",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/1c547522ee09c598590eaa302615aaabb5e5628516f85f2f5558989af25210b1.json",
+      "artifact_sha256": "28f0d22758368cef7718da05186ba475e4051308f3df1ab9452b5bec39b53112",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/28f0d22758368cef7718da05186ba475e4051308f3df1ab9452b5bec39b53112.json",
       "id": "https://id.registrystack.org/schemas/breg/review-runtime/review-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -1826,7 +1958,7 @@
       "source": "src/artifacts/sha256/1d26b2aee434f0e83ef227e9a502912e72f4ce60510852db5b9d6be1554a6f83.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/explain/RoutesExplanation.schema.json",
         "sha256": "1d26b2aee434f0e83ef227e9a502912e72f4ce60510852db5b9d6be1554a6f83"
       },
@@ -1856,15 +1988,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "breg",
-      "source": "src/artifacts/sha256/4a02526d00324efad59aca20e47c48401af4e281930d651e10c22ae570d63b96.json",
+      "source": "src/artifacts/sha256/6a2681e545da5d44a2d2bc2912797cc481dc39089eafd712acf738c478a5a7b0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-breg/src/schema.rs",
-        "sha256": "9613b60594f36416613ce3f1d551eea7953360ff09f64aa36a1e273efa7047d3"
+        "sha256": "63ddf6b2a70688d5de86641522b11bdf091a36be6f7ed0829f07125bd1ca6f5c"
       },
-      "artifact_sha256": "4a02526d00324efad59aca20e47c48401af4e281930d651e10c22ae570d63b96",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4a02526d00324efad59aca20e47c48401af4e281930d651e10c22ae570d63b96.json",
+      "artifact_sha256": "6a2681e545da5d44a2d2bc2912797cc481dc39089eafd712acf738c478a5a7b0",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/6a2681e545da5d44a2d2bc2912797cc481dc39089eafd712acf738c478a5a7b0.json",
       "id": "https://id.registrystack.org/schemas/breg/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -1892,9 +2024,9 @@
       "source": "src/artifacts/sha256/598f916ebbe176797484afdd5d55165e6567d39bd0094b6876e5419908e0b78c.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
-        "sha256": "7b4cee96f3149fc660933051e881429c9665565dd825d9b1f8307292a1ae8afa"
+        "sha256": "7b301a42961b96b2ba696f0c6a412275ed7dc21fb03e18d42e66a57e7c05440a"
       },
       "artifact_sha256": "598f916ebbe176797484afdd5d55165e6567d39bd0094b6876e5419908e0b78c",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/598f916ebbe176797484afdd5d55165e6567d39bd0094b6876e5419908e0b78c.json",
@@ -2321,9 +2453,9 @@
       "source": "src/artifacts/sha256/b9158ab194325cbd1a807922d07d35f4616eff823d9b1c76892e73f330443cdd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-casework-core/src/schema.rs",
-        "sha256": "aae3e2891d651ad99989ae4720c08991d954c0f3232e194ec68d18e30642a711"
+        "sha256": "3be573681da7e36874d1b7689fdcd89f78603c4700866708442b3efef825bc9e"
       },
       "artifact_sha256": "b9158ab194325cbd1a807922d07d35f4616eff823d9b1c76892e73f330443cdd",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/b9158ab194325cbd1a807922d07d35f4616eff823d9b1c76892e73f330443cdd.json",
@@ -2354,9 +2486,9 @@
       "source": "src/artifacts/sha256/3fef758cd53950ea9cef953dca6c2364188eddff2978695c70fd88237d451ece.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-casework-core/src/schema.rs",
-        "sha256": "aae3e2891d651ad99989ae4720c08991d954c0f3232e194ec68d18e30642a711"
+        "sha256": "3be573681da7e36874d1b7689fdcd89f78603c4700866708442b3efef825bc9e"
       },
       "artifact_sha256": "3fef758cd53950ea9cef953dca6c2364188eddff2978695c70fd88237d451ece",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/3fef758cd53950ea9cef953dca6c2364188eddff2978695c70fd88237d451ece.json",
@@ -2516,15 +2648,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "casework",
-      "source": "src/artifacts/sha256/81ecfa33b288cab822fa9286b908e54fb641a297ee09a78e14bf3790c0b64b75.json",
+      "source": "src/artifacts/sha256/046d67a79c31a867499c61e681913002dcd1ac50c3e1cad2585feb5f1f1619af.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-casework-core/src/schema.rs",
-        "sha256": "aae3e2891d651ad99989ae4720c08991d954c0f3232e194ec68d18e30642a711"
+        "sha256": "3be573681da7e36874d1b7689fdcd89f78603c4700866708442b3efef825bc9e"
       },
-      "artifact_sha256": "81ecfa33b288cab822fa9286b908e54fb641a297ee09a78e14bf3790c0b64b75",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/81ecfa33b288cab822fa9286b908e54fb641a297ee09a78e14bf3790c0b64b75.json",
+      "artifact_sha256": "046d67a79c31a867499c61e681913002dcd1ac50c3e1cad2585feb5f1f1619af",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/046d67a79c31a867499c61e681913002dcd1ac50c3e1cad2585feb5f1f1619af.json",
       "id": "https://id.registrystack.org/schemas/casework/project/project.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -2582,15 +2714,15 @@
       "status": "active",
       "compatibility_line": "v1alpha2",
       "owner": "casework",
-      "source": "src/artifacts/sha256/b80fb562dbef1c9bdee11eb9466f5408ab7ba53ff925344e8ace47edd0ce537e.json",
+      "source": "src/artifacts/sha256/10a09de6b586e2b9797e693799104927c6aba199acc2ed5bc26fcc0c46c2a43a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/casework/scripts/generate_cli_schemas.py",
         "sha256": "1af0958150a6476245c5019f6bc55ae2b3fbe87e88b43900bb75cac4786f0674"
       },
-      "artifact_sha256": "b80fb562dbef1c9bdee11eb9466f5408ab7ba53ff925344e8ace47edd0ce537e",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/b80fb562dbef1c9bdee11eb9466f5408ab7ba53ff925344e8ace47edd0ce537e.json",
+      "artifact_sha256": "10a09de6b586e2b9797e693799104927c6aba199acc2ed5bc26fcc0c46c2a43a",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/10a09de6b586e2b9797e693799104927c6aba199acc2ed5bc26fcc0c46c2a43a.json",
       "id": "https://id.registrystack.org/schemas/casework/report/report.v1alpha2.schema.json",
       "documented_by": [
         {
@@ -2648,15 +2780,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "casework",
-      "source": "src/artifacts/sha256/ac880ee5cadd7b3bf63acb087fba76bd2bf83136a468e05036470e6e08ed529f.json",
+      "source": "src/artifacts/sha256/f24571d637629b2d913ec6efb88944306c84dcd2b00ea8e03848049fd7574201.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-casework/src/schema.rs",
-        "sha256": "4ad15d5473df87d0dfd1e0b2fa0f9f74fd610fd9ba1d304be5711eab6403b005"
+        "sha256": "c536e109feffb4ba0bd4cf3fe4fde8a3fc413b25fbcc09932cd43df2d31b0810"
       },
-      "artifact_sha256": "ac880ee5cadd7b3bf63acb087fba76bd2bf83136a468e05036470e6e08ed529f",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/ac880ee5cadd7b3bf63acb087fba76bd2bf83136a468e05036470e6e08ed529f.json",
+      "artifact_sha256": "f24571d637629b2d913ec6efb88944306c84dcd2b00ea8e03848049fd7574201",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/f24571d637629b2d913ec6efb88944306c84dcd2b00ea8e03848049fd7574201.json",
       "id": "https://id.registrystack.org/schemas/casework/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -2872,6 +3004,39 @@
       }
     },
     {
+      "uri": "https://id.registrystack.org/schemas/coordinator/fixture/fixture.v1alpha1.schema.json",
+      "title": "CoordinatorFixture",
+      "description": "Registry Coordinator deterministic fixture authoring JSON Schema.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "coordinator",
+      "source": "src/artifacts/sha256/1802438e02edad82557153c88818bbe2ffa8e243679f6d0306b811edc1adedb3.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-coordinator/src/scenarios.rs",
+        "sha256": "a3b78b3da6f9fcec6f5e40416295ae5ad481cdcdfb770c6bb1715e0fd7dfc3c9"
+      },
+      "artifact_sha256": "1802438e02edad82557153c88818bbe2ffa8e243679f6d0306b811edc1adedb3",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/1802438e02edad82557153c88818bbe2ffa8e243679f6d0306b811edc1adedb3.json",
+      "id": "https://id.registrystack.org/schemas/coordinator/fixture/fixture.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
       "uri": "https://id.registrystack.org/schemas/coordinator/project/project.v1alpha1.schema.json",
       "title": "CoordinatorProject",
       "description": "Registry Coordinator portable project authoring JSON Schema.",
@@ -2879,15 +3044,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "coordinator",
-      "source": "src/artifacts/sha256/be3682d24686b500e6421946dc2de94dd5aea293f1dd42fa447098ac71740204.json",
+      "source": "src/artifacts/sha256/69e53bda51ef36c2540769d13af80eaa09f6768b44d8379b79fe0886c7a53555.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-coordinator/src/authoring.rs",
-        "sha256": "d9bc331b223ade980f9b54ff2b29eecd285108d468ab86f23d73ff47d443aa20"
+        "sha256": "233ac8ce1b8f2a7c52bc39a2b48f55ba9ffc1c00be6dea1821089c9736ed8122"
       },
-      "artifact_sha256": "be3682d24686b500e6421946dc2de94dd5aea293f1dd42fa447098ac71740204",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/be3682d24686b500e6421946dc2de94dd5aea293f1dd42fa447098ac71740204.json",
+      "artifact_sha256": "69e53bda51ef36c2540769d13af80eaa09f6768b44d8379b79fe0886c7a53555",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/69e53bda51ef36c2540769d13af80eaa09f6768b44d8379b79fe0886c7a53555.json",
       "id": "https://id.registrystack.org/schemas/coordinator/project/project.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -2912,15 +3077,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "coordinator",
-      "source": "src/artifacts/sha256/8752417782957e2be39377ce0932c23b1b9b5027a69a81585752805a66e18bdf.json",
+      "source": "src/artifacts/sha256/131466a7fe178d178cd7121eddd15a7bd9229c36a570ad378cd2bff5658c7e7f.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-coordinator/src/runtime.rs",
-        "sha256": "a0424a3812eb8fbe1398214ab6ee15f888f9a92da21143ea08e0a9f1df3d47d1"
+        "sha256": "c0d0267ec81eac40b0f73dcc331f174d526ae32658a2be1609682f1d136e30cf"
       },
-      "artifact_sha256": "8752417782957e2be39377ce0932c23b1b9b5027a69a81585752805a66e18bdf",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/8752417782957e2be39377ce0932c23b1b9b5027a69a81585752805a66e18bdf.json",
+      "artifact_sha256": "131466a7fe178d178cd7121eddd15a7bd9229c36a570ad378cd2bff5658c7e7f",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/131466a7fe178d178cd7121eddd15a7bd9229c36a570ad378cd2bff5658c7e7f.json",
       "id": "https://id.registrystack.org/schemas/coordinator/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -2942,7 +3107,7 @@
       "title": "CoordinatorScenarios",
       "description": "Registry Coordinator deterministic scenario authoring JSON Schema.",
       "kind": "schema",
-      "status": "active",
+      "status": "deprecated",
       "compatibility_line": "v1alpha1",
       "owner": "coordinator",
       "source": "src/artifacts/sha256/7a91cc37393fabc0bd05d3ea22708a382a7ef11f4b7c63cdeedba5b939cf12fa.json",
@@ -2981,7 +3146,7 @@
       "source": "src/artifacts/sha256/47cbeecaaa07a52b0af259faff736b4e32e6a0c1ed674634b4cc6815cb369fd4.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/discovery/schemas/evidence-mapping.schema.json",
         "sha256": "47cbeecaaa07a52b0af259faff736b4e32e6a0c1ed674634b4cc6815cb369fd4"
       },
@@ -3014,7 +3179,7 @@
       "source": "src/artifacts/sha256/97014247dcc83bc148d355a5e56ffaf8ab0a522cd0f462c93a97fda19bcb6ffc.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/discovery/schemas/index.schema.json",
         "sha256": "97014247dcc83bc148d355a5e56ffaf8ab0a522cd0f462c93a97fda19bcb6ffc"
       },
@@ -3044,15 +3209,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "discovery",
-      "source": "src/artifacts/sha256/ead04bda4fa2561a2c6be0e56e259a68c1e09adc1745ae1a0e8dfe5c97058bd6.json",
+      "source": "src/artifacts/sha256/bb79849482c9d7b1e49e96682233ed47119ffa2d422e3f275809ca88971051c1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/discovery/schemas/origins.schema.json",
-        "sha256": "ead04bda4fa2561a2c6be0e56e259a68c1e09adc1745ae1a0e8dfe5c97058bd6"
+        "sha256": "bb79849482c9d7b1e49e96682233ed47119ffa2d422e3f275809ca88971051c1"
       },
-      "artifact_sha256": "ead04bda4fa2561a2c6be0e56e259a68c1e09adc1745ae1a0e8dfe5c97058bd6",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/ead04bda4fa2561a2c6be0e56e259a68c1e09adc1745ae1a0e8dfe5c97058bd6.json",
+      "artifact_sha256": "bb79849482c9d7b1e49e96682233ed47119ffa2d422e3f275809ca88971051c1",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/bb79849482c9d7b1e49e96682233ed47119ffa2d422e3f275809ca88971051c1.json",
       "id": "https://id.registrystack.org/schemas/discovery/origins/origins.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3080,7 +3245,7 @@
       "source": "src/artifacts/sha256/d4c5894f466ce1683e7d0b3db2b86413fa71cb7cea81843d12dc1ccbafd5cff8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/discovery/schemas/runtime.schema.json",
         "sha256": "d4c5894f466ce1683e7d0b3db2b86413fa71cb7cea81843d12dc1ccbafd5cff8"
       },
@@ -3113,9 +3278,9 @@
       "source": "src/artifacts/sha256/dc7d339a46f7450b1c158e7c5bce237f3c1c5ea54a03c1b3fa3e53cb54a1c4a1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-documents/src/schema.rs",
-        "sha256": "819d4b5c92e5a318e75e3d89c0e38d65bb53632c6ff1dbcc7f2fa1cd627c310a"
+        "sha256": "639160259116646ee57f1193bab60be8e0c35843eecd62b4c767e55edf44dca4"
       },
       "artifact_sha256": "dc7d339a46f7450b1c158e7c5bce237f3c1c5ea54a03c1b3fa3e53cb54a1c4a1",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/dc7d339a46f7450b1c158e7c5bce237f3c1c5ea54a03c1b3fa3e53cb54a1c4a1.json",
@@ -3146,9 +3311,9 @@
       "source": "src/artifacts/sha256/d341927b2bb9a139cebe16a2edff9acaf6b069c9863b6f6f12108be6e4cd0731.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-documents/src/schema.rs",
-        "sha256": "819d4b5c92e5a318e75e3d89c0e38d65bb53632c6ff1dbcc7f2fa1cd627c310a"
+        "sha256": "639160259116646ee57f1193bab60be8e0c35843eecd62b4c767e55edf44dca4"
       },
       "artifact_sha256": "d341927b2bb9a139cebe16a2edff9acaf6b069c9863b6f6f12108be6e4cd0731",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/d341927b2bb9a139cebe16a2edff9acaf6b069c9863b6f6f12108be6e4cd0731.json",
@@ -3179,9 +3344,9 @@
       "source": "src/artifacts/sha256/02988cabcddaa2560bc4efae9d8ad45bbc800fb2be14abfbb59533112e1c892a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-documents/src/schema.rs",
-        "sha256": "819d4b5c92e5a318e75e3d89c0e38d65bb53632c6ff1dbcc7f2fa1cd627c310a"
+        "sha256": "639160259116646ee57f1193bab60be8e0c35843eecd62b4c767e55edf44dca4"
       },
       "artifact_sha256": "02988cabcddaa2560bc4efae9d8ad45bbc800fb2be14abfbb59533112e1c892a",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/02988cabcddaa2560bc4efae9d8ad45bbc800fb2be14abfbb59533112e1c892a.json",
@@ -3212,9 +3377,9 @@
       "source": "src/artifacts/sha256/2e63a41bad5eeaba48694f601aaa40378fde6e25d8c181f7690227c5d7ad7d93.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-documents/src/schema.rs",
-        "sha256": "819d4b5c92e5a318e75e3d89c0e38d65bb53632c6ff1dbcc7f2fa1cd627c310a"
+        "sha256": "639160259116646ee57f1193bab60be8e0c35843eecd62b4c767e55edf44dca4"
       },
       "artifact_sha256": "2e63a41bad5eeaba48694f601aaa40378fde6e25d8c181f7690227c5d7ad7d93",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/2e63a41bad5eeaba48694f601aaa40378fde6e25d8c181f7690227c5d7ad7d93.json",
@@ -3242,15 +3407,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "documents",
-      "source": "src/artifacts/sha256/93ad66566ca8cd15468565ae01f966a85ce5b8f6f00588babde370d155190402.json",
+      "source": "src/artifacts/sha256/fdf6aa6c21a03c67c7cd656c55155f052d904637d14eadab49434dfd6b28cd8f.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-documents/src/schema.rs",
-        "sha256": "819d4b5c92e5a318e75e3d89c0e38d65bb53632c6ff1dbcc7f2fa1cd627c310a"
+        "sha256": "639160259116646ee57f1193bab60be8e0c35843eecd62b4c767e55edf44dca4"
       },
-      "artifact_sha256": "93ad66566ca8cd15468565ae01f966a85ce5b8f6f00588babde370d155190402",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/93ad66566ca8cd15468565ae01f966a85ce5b8f6f00588babde370d155190402.json",
+      "artifact_sha256": "fdf6aa6c21a03c67c7cd656c55155f052d904637d14eadab49434dfd6b28cd8f",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/fdf6aa6c21a03c67c7cd656c55155f052d904637d14eadab49434dfd6b28cd8f.json",
       "id": "https://id.registrystack.org/schemas/documents/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3278,7 +3443,7 @@
       "source": "src/artifacts/sha256/5fd729f00c7942e6422b726a75b02d931218c416a1caffdfb7b129fd8ff22c4c.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -3374,16 +3539,16 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/53758ed115099de8f41b2060f7c3eb9442f0bdb8e89c5f1f6b3612702171c7b3.yaml",
+      "source": "src/artifacts/sha256/07ae79b3c5ec88a3c320e4d1f39aedfe83c868897da58ff9b53960cb6e0915cb.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/evidence/contracts/bundle.schema.yaml",
-        "sha256": "53758ed115099de8f41b2060f7c3eb9442f0bdb8e89c5f1f6b3612702171c7b3"
+        "sha256": "07ae79b3c5ec88a3c320e4d1f39aedfe83c868897da58ff9b53960cb6e0915cb"
       },
-      "artifact_sha256": "53758ed115099de8f41b2060f7c3eb9442f0bdb8e89c5f1f6b3612702171c7b3",
+      "artifact_sha256": "07ae79b3c5ec88a3c320e4d1f39aedfe83c868897da58ff9b53960cb6e0915cb",
       "artifact_media_type": "application/yaml",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/53758ed115099de8f41b2060f7c3eb9442f0bdb8e89c5f1f6b3612702171c7b3.yaml",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/07ae79b3c5ec88a3c320e4d1f39aedfe83c868897da58ff9b53960cb6e0915cb.yaml",
       "id": "https://id.registrystack.org/schemas/evidence/bundle/bundle.v1.schema.json",
       "documented_by": [
         {
@@ -3411,7 +3576,7 @@
       "source": "src/artifacts/sha256/777f3b0aaf8129b9beacba85c188dce0b7aa841fe459c9ee517253eb49c7dc53.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-client/src/schema.rs",
         "sha256": "98fb9a75e176849d41c4545940fcc06e2e4911e89decba0ba1c685d88de5a341"
       },
@@ -3444,7 +3609,7 @@
       "source": "src/artifacts/sha256/fdad2c2932c02034b4597e34a705114f8850bb1ff8f8d25922b3af5cb936c142.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-client/src/schema.rs",
         "sha256": "98fb9a75e176849d41c4545940fcc06e2e4911e89decba0ba1c685d88de5a341"
       },
@@ -3477,7 +3642,7 @@
       "source": "src/artifacts/sha256/b131ade304b8fa1e4afbf5ab8be445d72f8117d75cf996a00d9d20d774575ea1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence/src/schema.rs",
         "sha256": "0bee443cca46038f06a5c0298500b6d8ba8d06b35a40fce742d1a5666521413e"
       },
@@ -3510,7 +3675,7 @@
       "source": "src/artifacts/sha256/0f8f2332533c8577677e7a53f62a0ac400c08233f13ced03e168331d8058c2c8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence/src/schema.rs",
         "sha256": "0bee443cca46038f06a5c0298500b6d8ba8d06b35a40fce742d1a5666521413e"
       },
@@ -3543,7 +3708,7 @@
       "source": "src/artifacts/sha256/c731a74bea9e4d649dd2e0d074e20a10e617c6ef844ec6f8223fae78b3f0b28d.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/evidence/contracts/holder-bound-verification-policy.schema.yaml",
         "sha256": "c731a74bea9e4d649dd2e0d074e20a10e617c6ef844ec6f8223fae78b3f0b28d"
       },
@@ -3577,7 +3742,7 @@
       "source": "src/artifacts/sha256/761a6a1300c328344666ebacdb7c811deefd80ed293e9bc4c0adea3cd435b9c5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -3607,15 +3772,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/4412d9e39955ffbb3d89e1c5fba790b5519ffb57861a1292ef14e95500808e04.json",
+      "source": "src/artifacts/sha256/d0b24a5fd3be64a975e6132022e74e95e7258af054466b8b068c78e85e64e870.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-oid4vci/src/schema.rs",
-        "sha256": "125b016b53f655674e43bf478018ef753f985a7dca26a935d6be62e8b45ee429"
+        "sha256": "a68d455ad4aae15031875f71af0047197cac6224aaa5f62f5c4a8cc936527224"
       },
-      "artifact_sha256": "4412d9e39955ffbb3d89e1c5fba790b5519ffb57861a1292ef14e95500808e04",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4412d9e39955ffbb3d89e1c5fba790b5519ffb57861a1292ef14e95500808e04.json",
+      "artifact_sha256": "d0b24a5fd3be64a975e6132022e74e95e7258af054466b8b068c78e85e64e870",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/d0b24a5fd3be64a975e6132022e74e95e7258af054466b8b068c78e85e64e870.json",
       "id": "https://id.registrystack.org/schemas/evidence/oid4vci-runtime/oid4vci-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3640,15 +3805,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/933ad51331aaf9586f238fbc8bb5f0171ea09fa0f61052e71c36e685e5b521a9.json",
+      "source": "src/artifacts/sha256/a299d83c097229892bc82765782e86b7852bad3fddd4124d33b8b84ec0d66ca0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-oid4vp/src/schema.rs",
-        "sha256": "fc708ba2bd46becf9082fc979e77c970c47a96061f1ede3abf2fdd93346531d9"
+        "sha256": "dce7ef9451a6324883cc24cab52f6107603fd4089976abe56d0952d14f0d2bf2"
       },
-      "artifact_sha256": "933ad51331aaf9586f238fbc8bb5f0171ea09fa0f61052e71c36e685e5b521a9",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/933ad51331aaf9586f238fbc8bb5f0171ea09fa0f61052e71c36e685e5b521a9.json",
+      "artifact_sha256": "a299d83c097229892bc82765782e86b7852bad3fddd4124d33b8b84ec0d66ca0",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a299d83c097229892bc82765782e86b7852bad3fddd4124d33b8b84ec0d66ca0.json",
       "id": "https://id.registrystack.org/schemas/evidence/oid4vp-runtime/oid4vp-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3673,15 +3838,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/370766110be921eea02fe1e17aa195e1f63352bf8b5c93aa5b078de3a4b214c8.json",
+      "source": "src/artifacts/sha256/e5ad46aace0be445b0a89f19eb3a36a4e178db8bce8b25bdd89e1f3c697cd558.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
-      "artifact_sha256": "370766110be921eea02fe1e17aa195e1f63352bf8b5c93aa5b078de3a4b214c8",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/370766110be921eea02fe1e17aa195e1f63352bf8b5c93aa5b078de3a4b214c8.json",
+      "artifact_sha256": "e5ad46aace0be445b0a89f19eb3a36a4e178db8bce8b25bdd89e1f3c697cd558",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/e5ad46aace0be445b0a89f19eb3a36a4e178db8bce8b25bdd89e1f3c697cd558.json",
       "id": "https://id.registrystack.org/schemas/evidence/project/project.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3739,16 +3904,16 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/2352d68a2f7d78aeb2365d398e74796e5a84e157fca05295c5ab620560f9f7aa.yaml",
+      "source": "src/artifacts/sha256/61ba2ec6e53806cbccf92a28222800e8a62ce685203f88b028c22d8502438a6a.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/evidence/contracts/runtime.schema.yaml",
-        "sha256": "2352d68a2f7d78aeb2365d398e74796e5a84e157fca05295c5ab620560f9f7aa"
+        "sha256": "61ba2ec6e53806cbccf92a28222800e8a62ce685203f88b028c22d8502438a6a"
       },
-      "artifact_sha256": "2352d68a2f7d78aeb2365d398e74796e5a84e157fca05295c5ab620560f9f7aa",
+      "artifact_sha256": "61ba2ec6e53806cbccf92a28222800e8a62ce685203f88b028c22d8502438a6a",
       "artifact_media_type": "application/yaml",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/2352d68a2f7d78aeb2365d398e74796e5a84e157fca05295c5ab620560f9f7aa.yaml",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/61ba2ec6e53806cbccf92a28222800e8a62ce685203f88b028c22d8502438a6a.yaml",
       "id": "https://id.registrystack.org/schemas/evidence/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3809,7 +3974,7 @@
       "source": "src/artifacts/sha256/8ebfd8d54b92be742595c6bc1d4a71a570ae04ab80e85d0d276522f0967ab7bf.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -3872,15 +4037,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/4a4b93a4cca9568c089166b2d7f2ee13306b4abcba7289f4b5290d55ef44d644.json",
+      "source": "src/artifacts/sha256/68f5b04941f700dd39922cdbe2c547713b4d22a1cb882c9d50303f38a3ec4e9f.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
-      "artifact_sha256": "4a4b93a4cca9568c089166b2d7f2ee13306b4abcba7289f4b5290d55ef44d644",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4a4b93a4cca9568c089166b2d7f2ee13306b4abcba7289f4b5290d55ef44d644.json",
+      "artifact_sha256": "68f5b04941f700dd39922cdbe2c547713b4d22a1cb882c9d50303f38a3ec4e9f",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/68f5b04941f700dd39922cdbe2c547713b4d22a1cb882c9d50303f38a3ec4e9f.json",
       "id": "https://id.registrystack.org/schemas/evidence/target-authority/target-authority.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -3971,15 +4136,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "evidence",
-      "source": "src/artifacts/sha256/4a7eda2beb3dda9cb10d7abc34d36b9ee4de798259ecbdf01c783be0374df1f4.json",
+      "source": "src/artifacts/sha256/d5f019890eabf12061f2700df8925743f71ee7bf6d8127d5c2ed121fb14e0583.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
-      "artifact_sha256": "4a7eda2beb3dda9cb10d7abc34d36b9ee4de798259ecbdf01c783be0374df1f4",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4a7eda2beb3dda9cb10d7abc34d36b9ee4de798259ecbdf01c783be0374df1f4.json",
+      "artifact_sha256": "d5f019890eabf12061f2700df8925743f71ee7bf6d8127d5c2ed121fb14e0583",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/d5f019890eabf12061f2700df8925743f71ee7bf6d8127d5c2ed121fb14e0583.json",
       "id": "https://id.registrystack.org/schemas/evidence/target/target.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -4007,7 +4172,7 @@
       "source": "src/artifacts/sha256/d54c2e60d478680238197bd57d5d5baf83975cf6f30a359d0d331d31f333495f.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/evidence/contracts/verification-policy.schema.yaml",
         "sha256": "d54c2e60d478680238197bd57d5d5baf83975cf6f30a359d0d331d31f333495f"
       },
@@ -4041,7 +4206,7 @@
       "source": "src/artifacts/sha256/e45632976b2436dc468805b78e6ac35d4cb05340b260370d011eee68fcf28c5d.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/identifiers/contracts/catalog.v1.schema.json",
         "sha256": "e45632976b2436dc468805b78e6ac35d4cb05340b260370d011eee68fcf28c5d"
       },
@@ -4071,15 +4236,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "registry-manifest",
-      "source": "src/artifacts/sha256/b68362a53e0abd42941a79dc6bd280538a5510c9046dc8fb53cbdd29be3d898e.json",
+      "source": "src/artifacts/sha256/9342b3be6c4d7f8cbade9adb0e23c5ccef7fcd783e7a5a071e2c4d539c8ffcb6.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-manifest-cli/src/schema.rs",
-        "sha256": "19d037ee50b143b70576b4ce50808883e0ccb831373f72d42beed770a67d8eae"
+        "sha256": "e45bdf4ca0bd37e855daea721e83040321d8bc03f4280cd4e77d0e33eeaff807"
       },
-      "artifact_sha256": "b68362a53e0abd42941a79dc6bd280538a5510c9046dc8fb53cbdd29be3d898e",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/b68362a53e0abd42941a79dc6bd280538a5510c9046dc8fb53cbdd29be3d898e.json",
+      "artifact_sha256": "9342b3be6c4d7f8cbade9adb0e23c5ccef7fcd783e7a5a071e2c4d539c8ffcb6",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/9342b3be6c4d7f8cbade9adb0e23c5ccef7fcd783e7a5a071e2c4d539c8ffcb6.json",
       "id": "https://id.registrystack.org/schemas/manifest/metadata/metadata.v1.schema.json",
       "documented_by": [
         {
@@ -4104,15 +4269,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "registry-manifest",
-      "source": "src/artifacts/sha256/f8e367082254b713f8347ccb9055d7ac527ddef43b06b33239f8d81d0ed11012.json",
+      "source": "src/artifacts/sha256/553d09e827b831d23fe712b6dd21cc5b92cdeca8d80a03a88ae68a6ca695a8c0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-manifest-cli/src/schema.rs",
-        "sha256": "19d037ee50b143b70576b4ce50808883e0ccb831373f72d42beed770a67d8eae"
+        "sha256": "e45bdf4ca0bd37e855daea721e83040321d8bc03f4280cd4e77d0e33eeaff807"
       },
-      "artifact_sha256": "f8e367082254b713f8347ccb9055d7ac527ddef43b06b33239f8d81d0ed11012",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/f8e367082254b713f8347ccb9055d7ac527ddef43b06b33239f8d81d0ed11012.json",
+      "artifact_sha256": "553d09e827b831d23fe712b6dd21cc5b92cdeca8d80a03a88ae68a6ca695a8c0",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/553d09e827b831d23fe712b6dd21cc5b92cdeca8d80a03a88ae68a6ca695a8c0.json",
       "id": "https://id.registrystack.org/schemas/manifest/profile/profile.v1.schema.json",
       "documented_by": [
         {
@@ -4140,9 +4305,9 @@
       "source": "src/artifacts/sha256/b60536fb11b4167cffabbe49770dce00321b9b5d4a9f9461ff5a2bd1926adf35.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-messaging/src/schema.rs",
-        "sha256": "c9ac98430ca6c4b4cf404688dda544d196aa624cc9dfb56cf737a3e2c8b8b359"
+        "sha256": "3655690b7a2ed2f28fb3314568193a6b5328f7030a418618770d219f78e0d494"
       },
       "artifact_sha256": "b60536fb11b4167cffabbe49770dce00321b9b5d4a9f9461ff5a2bd1926adf35",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/b60536fb11b4167cffabbe49770dce00321b9b5d4a9f9461ff5a2bd1926adf35.json",
@@ -4173,9 +4338,9 @@
       "source": "src/artifacts/sha256/06439b2e8b23831f90676f4103605a1fc7e79e34f9e8935023cf173e122934de.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-messaging/src/schema.rs",
-        "sha256": "c9ac98430ca6c4b4cf404688dda544d196aa624cc9dfb56cf737a3e2c8b8b359"
+        "sha256": "3655690b7a2ed2f28fb3314568193a6b5328f7030a418618770d219f78e0d494"
       },
       "artifact_sha256": "06439b2e8b23831f90676f4103605a1fc7e79e34f9e8935023cf173e122934de",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/06439b2e8b23831f90676f4103605a1fc7e79e34f9e8935023cf173e122934de.json",
@@ -4203,15 +4368,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "messaging",
-      "source": "src/artifacts/sha256/3c5429e7eedfcaf3ff2d79b7979f8996fafbfc93edc454e98acf09715810fb18.json",
+      "source": "src/artifacts/sha256/a455dc4f8c409aa72b599b905b92270cbc0940d465ce57ad86c302b1c5e2974d.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-messaging/src/schema.rs",
-        "sha256": "c9ac98430ca6c4b4cf404688dda544d196aa624cc9dfb56cf737a3e2c8b8b359"
+        "sha256": "3655690b7a2ed2f28fb3314568193a6b5328f7030a418618770d219f78e0d494"
       },
-      "artifact_sha256": "3c5429e7eedfcaf3ff2d79b7979f8996fafbfc93edc454e98acf09715810fb18",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/3c5429e7eedfcaf3ff2d79b7979f8996fafbfc93edc454e98acf09715810fb18.json",
+      "artifact_sha256": "a455dc4f8c409aa72b599b905b92270cbc0940d465ce57ad86c302b1c5e2974d",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a455dc4f8c409aa72b599b905b92270cbc0940d465ce57ad86c302b1c5e2974d.json",
       "id": "https://id.registrystack.org/schemas/messaging/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -4239,9 +4404,9 @@
       "source": "src/artifacts/sha256/5d99a71fc7fb00d3d4f6f4ffc4f6399570e60497e53a080cd571fc0ef3bd0d42.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-messaging/src/schema.rs",
-        "sha256": "c9ac98430ca6c4b4cf404688dda544d196aa624cc9dfb56cf737a3e2c8b8b359"
+        "sha256": "3655690b7a2ed2f28fb3314568193a6b5328f7030a418618770d219f78e0d494"
       },
       "artifact_sha256": "5d99a71fc7fb00d3d4f6f4ffc4f6399570e60497e53a080cd571fc0ef3bd0d42",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/5d99a71fc7fb00d3d4f6f4ffc4f6399570e60497e53a080cd571fc0ef3bd0d42.json",
@@ -4272,7 +4437,7 @@
       "source": "src/artifacts/sha256/3fa0953ce1c3effc0a35c61e5c93d484d5b948e5f64478999c6ea671e588b3d1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-platform-yaml/src/check_acceptances.rs",
         "sha256": "9f01dd394d730e590710e430baf1928ee3e02bb52c1d3ab53b41e447ac692fd2"
       },
@@ -4305,7 +4470,7 @@
       "source": "src/artifacts/sha256/c0ceb9cbec8393e03e125d10b4d512107bc120c7b5d31398cfd9256c78a49aee.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-cli-api/src/schema.rs",
         "sha256": "78e2cceb547c9691ee7636d8d3527aebde5a54570fa69c2fbced8b3583f561b1"
       },
@@ -4335,16 +4500,49 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "platform",
-      "source": "src/artifacts/sha256/259fec0a491aad88d6055aa0251b6a6baf7d7fdddab1429a04daa73feada8c2e.json",
+      "source": "src/artifacts/sha256/8885a96cae62ec9a421f6327ec7b9d165991b6d7996763d20d018c3d7d249f39.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-cli-api/src/schema.rs",
         "sha256": "78e2cceb547c9691ee7636d8d3527aebde5a54570fa69c2fbced8b3583f561b1"
       },
-      "artifact_sha256": "259fec0a491aad88d6055aa0251b6a6baf7d7fdddab1429a04daa73feada8c2e",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/259fec0a491aad88d6055aa0251b6a6baf7d7fdddab1429a04daa73feada8c2e.json",
+      "artifact_sha256": "8885a96cae62ec9a421f6327ec7b9d165991b6d7996763d20d018c3d7d249f39",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/8885a96cae62ec9a421f6327ec7b9d165991b6d7996763d20d018c3d7d249f39.json",
       "id": "https://id.registrystack.org/schemas/platform/cli-connections/cli-connections.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/platform/cli-database-provision-report/cli-database-provision-report.v1alpha1.schema.json",
+      "title": "Registry Stack CLI database provision report",
+      "description": "Report of the shared `provision` command that creates a product's PostgreSQL roles, database, schemas and extensions.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "platform",
+      "source": "src/artifacts/sha256/45e4716d1ffffd3f749678db54a36c2a82be817c19e8b8271c0e460f896e7064.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-platform-provision/src/cli.rs",
+        "sha256": "29625dd439514b1351a0d36cba1102895a13416aa65a5675a10435d71bb4549b"
+      },
+      "artifact_sha256": "45e4716d1ffffd3f749678db54a36c2a82be817c19e8b8271c0e460f896e7064",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/45e4716d1ffffd3f749678db54a36c2a82be817c19e8b8271c0e460f896e7064.json",
+      "id": "https://id.registrystack.org/schemas/platform/cli-database-provision-report/cli-database-provision-report.v1alpha1.schema.json",
       "documented_by": [
         {
           "title": "Contracts and machine identifiers",
@@ -4368,15 +4566,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "platform",
-      "source": "src/artifacts/sha256/20b5224ee58a88324552ba4eef77132273ac2b6609e178db001dc57dd1d63077.json",
+      "source": "src/artifacts/sha256/352e091d96564ff7b0a373f925803f45bcf0eef5dae115b798de6003ca429254.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
-        "sha256": "3c54de0035540767520565700458e3bb8cf74eb4394ca6c67b908f045a76211b"
+        "sha256": "20b561a8cbc383e477a4dbd4e68030aaedb7a107cd938ce44069bce1463182d6"
       },
-      "artifact_sha256": "20b5224ee58a88324552ba4eef77132273ac2b6609e178db001dc57dd1d63077",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/20b5224ee58a88324552ba4eef77132273ac2b6609e178db001dc57dd1d63077.json",
+      "artifact_sha256": "352e091d96564ff7b0a373f925803f45bcf0eef5dae115b798de6003ca429254",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/352e091d96564ff7b0a373f925803f45bcf0eef5dae115b798de6003ca429254.json",
       "id": "https://id.registrystack.org/schemas/platform/identity-deployment/identity-deployment.v1.schema.json",
       "documented_by": [
         {
@@ -4404,9 +4602,9 @@
       "source": "src/artifacts/sha256/c347ed37907da3fbef25720354b8042c3ce8477437c4a38b81ce2aa718c0b96c.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
-        "sha256": "3c54de0035540767520565700458e3bb8cf74eb4394ca6c67b908f045a76211b"
+        "sha256": "20b561a8cbc383e477a4dbd4e68030aaedb7a107cd938ce44069bce1463182d6"
       },
       "artifact_sha256": "c347ed37907da3fbef25720354b8042c3ce8477437c4a38b81ce2aa718c0b96c",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/c347ed37907da3fbef25720354b8042c3ce8477437c4a38b81ce2aa718c0b96c.json",
@@ -4434,15 +4632,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "platform",
-      "source": "src/artifacts/sha256/663f3c356b9df64ae410244797eac2abb488fa3ca87454f21c9618aab4fc0817.json",
+      "source": "src/artifacts/sha256/f8e707b47f804f8c8fb44589dda071ab0eab14593185ec9c9376bfc88455f9f7.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-mcp/src/schema.rs",
-        "sha256": "ec292c540bcc51f2cd9a332fe067b4d6a0496aa8927375ba17047685d09b64b3"
+        "sha256": "4fa0f77b79f64c26959d72167d0f7393eb164a826cfa0af7d6b166bf0fa58b1e"
       },
-      "artifact_sha256": "663f3c356b9df64ae410244797eac2abb488fa3ca87454f21c9618aab4fc0817",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/663f3c356b9df64ae410244797eac2abb488fa3ca87454f21c9618aab4fc0817.json",
+      "artifact_sha256": "f8e707b47f804f8c8fb44589dda071ab0eab14593185ec9c9376bfc88455f9f7",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/f8e707b47f804f8c8fb44589dda071ab0eab14593185ec9c9376bfc88455f9f7.json",
       "id": "https://id.registrystack.org/schemas/platform/mcp-runtime/mcp-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -4470,13 +4668,46 @@
       "source": "src/artifacts/sha256/a0d0429e5fbd348f029607c9f6ef6c945a04001ff1d6dc2e86eea237d74674b7.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-rstack/src/cli.rs",
-        "sha256": "182b516039961207301c3e135ff1de2ae8ab4d6f0a0b6f098953d302b97ec125"
+        "sha256": "0209f48a97b06ad7c2a75ef86788b17d56b170db41d3a70a1a1ceb6298972b8c"
       },
       "artifact_sha256": "a0d0429e5fbd348f029607c9f6ef6c945a04001ff1d6dc2e86eea237d74674b7",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a0d0429e5fbd348f029607c9f6ef6c945a04001ff1d6dc2e86eea237d74674b7.json",
       "id": "https://id.registrystack.org/schemas/platform/rstack-dev-error/rstack-dev-error.v1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/platform/session-runtime/session-runtime.v1alpha1.schema.json",
+      "title": "Registry Stack session service runtime configuration",
+      "description": "Registry Stack session service runtime configuration JSON Schema.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "platform",
+      "source": "src/artifacts/sha256/65afffcd321fa818de14a7f568ee36ee8f42ac621d686a0c58bc0bba163ddf8c.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-session/src/schema.rs",
+        "sha256": "280ac4ba91fc96ef4421ccc9deac1bab492036b8e48f48c197ff4c2bbf817091"
+      },
+      "artifact_sha256": "65afffcd321fa818de14a7f568ee36ee8f42ac621d686a0c58bc0bba163ddf8c",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/65afffcd321fa818de14a7f568ee36ee8f42ac621d686a0c58bc0bba163ddf8c.json",
+      "id": "https://id.registrystack.org/schemas/platform/session-runtime/session-runtime.v1alpha1.schema.json",
       "documented_by": [
         {
           "title": "Contracts and machine identifiers",
@@ -4500,15 +4731,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "platform",
-      "source": "src/artifacts/sha256/aa5644178df3a358a1bf2a8c4db0e8e489dcdb142c68ff1d0286e39501729ddf.json",
+      "source": "src/artifacts/sha256/aa6f4dded82d3614a2ce83916b0e916c63b12def7678a9eab9eb8aa67e55a7dd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
-        "sha256": "3c54de0035540767520565700458e3bb8cf74eb4394ca6c67b908f045a76211b"
+        "sha256": "20b561a8cbc383e477a4dbd4e68030aaedb7a107cd938ce44069bce1463182d6"
       },
-      "artifact_sha256": "aa5644178df3a358a1bf2a8c4db0e8e489dcdb142c68ff1d0286e39501729ddf",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/aa5644178df3a358a1bf2a8c4db0e8e489dcdb142c68ff1d0286e39501729ddf.json",
+      "artifact_sha256": "aa6f4dded82d3614a2ce83916b0e916c63b12def7678a9eab9eb8aa67e55a7dd",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/aa6f4dded82d3614a2ce83916b0e916c63b12def7678a9eab9eb8aa67e55a7dd.json",
       "id": "https://id.registrystack.org/schemas/platform/task-connection/task-connection.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -4533,15 +4764,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "registry-record",
-      "source": "src/artifacts/sha256/e9ddb96d7b521da29b033353ffa854e2e003b1c952f9aad847b30ed1e3b8cf2a.json",
+      "source": "src/artifacts/sha256/549d515d31b2b193a6860c8e31f2bab54276721a407696fa14f38ee2f6716dba.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/registry-record/schema/registry-record-v1.schema.json",
-        "sha256": "e9ddb96d7b521da29b033353ffa854e2e003b1c952f9aad847b30ed1e3b8cf2a"
+        "sha256": "549d515d31b2b193a6860c8e31f2bab54276721a407696fa14f38ee2f6716dba"
       },
-      "artifact_sha256": "e9ddb96d7b521da29b033353ffa854e2e003b1c952f9aad847b30ed1e3b8cf2a",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/e9ddb96d7b521da29b033353ffa854e2e003b1c952f9aad847b30ed1e3b8cf2a.json",
+      "artifact_sha256": "549d515d31b2b193a6860c8e31f2bab54276721a407696fa14f38ee2f6716dba",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/549d515d31b2b193a6860c8e31f2bab54276721a407696fa14f38ee2f6716dba.json",
       "id": "https://id.registrystack.org/schemas/registry-record/v1",
       "documented_by": [
         {
@@ -4809,7 +5040,7 @@
       "title": "Registry Render bundle manifest",
       "description": "Registry Render bundle manifest, label table, and runtime configuration JSON Schema.",
       "kind": "schema",
-      "status": "active",
+      "status": "deprecated",
       "compatibility_line": "v1alpha1",
       "owner": "render",
       "source": "src/artifacts/sha256/cdc74748bb3e149abc012ed32d5f3518867e70465a51a88628df99903bd9df5f.json",
@@ -4840,7 +5071,7 @@
     {
       "uri": "https://id.registrystack.org/schemas/render/labels/labels.v1alpha1.schema.json",
       "title": "Registry Render label table",
-      "description": "Registry Render bundle manifest, label table, and runtime configuration JSON Schema.",
+      "description": "Registry Render project, label table, and runtime configuration JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
@@ -4848,9 +5079,9 @@
       "source": "src/artifacts/sha256/f511f546980251198954678790b986a5aa2cb4f037bd463f20531b8c9736d28b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-render/src/schema.rs",
-        "sha256": "18d499196c2ba75334c7a63f42cba0129d8f6dbed0759d1bd231a6265ed2112d"
+        "sha256": "1ecb5e7d842e79f05a2419c3c8ee772d30ec8d6b75b510cb1f5e4dc263c04fd3"
       },
       "artifact_sha256": "f511f546980251198954678790b986a5aa2cb4f037bd463f20531b8c9736d28b",
       "immutable_uri": "https://id.registrystack.org/artifacts/sha256/f511f546980251198954678790b986a5aa2cb4f037bd463f20531b8c9736d28b.json",
@@ -4871,22 +5102,55 @@
       }
     },
     {
-      "uri": "https://id.registrystack.org/schemas/render/runtime/runtime.v1alpha1.schema.json",
-      "title": "Registry Render runtime configuration",
-      "description": "Registry Render bundle manifest, label table, and runtime configuration JSON Schema.",
+      "uri": "https://id.registrystack.org/schemas/render/project/project.v1alpha1.schema.json",
+      "title": "Registry Render project",
+      "description": "Registry Render project, label table, and runtime configuration JSON Schema.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "render",
-      "source": "src/artifacts/sha256/8db0c75502d68d1a6ecfffdf1ffce77136df2f87a832d5829b2bf14afa65ead3.json",
+      "source": "src/artifacts/sha256/4fa267291f742eab477f9874ec79ce4f8a9cf2cb7455fc5f1cdafc3f169e782b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-render/src/schema.rs",
-        "sha256": "18d499196c2ba75334c7a63f42cba0129d8f6dbed0759d1bd231a6265ed2112d"
+        "sha256": "1ecb5e7d842e79f05a2419c3c8ee772d30ec8d6b75b510cb1f5e4dc263c04fd3"
       },
-      "artifact_sha256": "8db0c75502d68d1a6ecfffdf1ffce77136df2f87a832d5829b2bf14afa65ead3",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/8db0c75502d68d1a6ecfffdf1ffce77136df2f87a832d5829b2bf14afa65ead3.json",
+      "artifact_sha256": "4fa267291f742eab477f9874ec79ce4f8a9cf2cb7455fc5f1cdafc3f169e782b",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4fa267291f742eab477f9874ec79ce4f8a9cf2cb7455fc5f1cdafc3f169e782b.json",
+      "id": "https://id.registrystack.org/schemas/render/project/project.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/render/runtime/runtime.v1alpha1.schema.json",
+      "title": "Registry Render runtime configuration",
+      "description": "Registry Render project, label table, and runtime configuration JSON Schema.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "render",
+      "source": "src/artifacts/sha256/056770ac3ae7f273b82d4593ec2403c3706763e61c432d0615d8e6437c796d46.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-render/src/schema.rs",
+        "sha256": "1ecb5e7d842e79f05a2419c3c8ee772d30ec8d6b75b510cb1f5e4dc263c04fd3"
+      },
+      "artifact_sha256": "056770ac3ae7f273b82d4593ec2403c3706763e61c432d0615d8e6437c796d46",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/056770ac3ae7f273b82d4593ec2403c3706763e61c432d0615d8e6437c796d46.json",
       "id": "https://id.registrystack.org/schemas/render/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -4906,21 +5170,54 @@
     {
       "uri": "https://id.registrystack.org/schemas/rstack/dev/dev.v1alpha1.schema.json",
       "title": "Registry Stack development plan",
-      "description": "Development plan and scenario JSON Schemas that `rstack dev` reads.",
+      "description": "Development plan and journey JSON Schemas that `rstack dev` reads.",
       "kind": "schema",
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "platform",
-      "source": "src/artifacts/sha256/fa65292e60d11cf31a5da38d2ad554acd4d19e31c514aa8f775f7f3b782418fe.json",
+      "source": "src/artifacts/sha256/a9427f461bda71fd6c3db9d04b850b3dfb70e51d6fcfa78cc98bf6129e46904f.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-rstack-dev/src/schema.rs",
-        "sha256": "d48c047ab665b9d09373c7db98ff8ef1b4001aa4af8c3f48bf4613cd9315cd12"
+        "sha256": "2b8dead3b9689d1735e14da2aa1ad012b29538fff6150a6622c56f3e80cc4266"
       },
-      "artifact_sha256": "fa65292e60d11cf31a5da38d2ad554acd4d19e31c514aa8f775f7f3b782418fe",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/fa65292e60d11cf31a5da38d2ad554acd4d19e31c514aa8f775f7f3b782418fe.json",
+      "artifact_sha256": "a9427f461bda71fd6c3db9d04b850b3dfb70e51d6fcfa78cc98bf6129e46904f",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/a9427f461bda71fd6c3db9d04b850b3dfb70e51d6fcfa78cc98bf6129e46904f.json",
       "id": "https://id.registrystack.org/schemas/rstack/dev/dev.v1alpha1.schema.json",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/rstack/journeys/journeys.v1alpha1.schema.json",
+      "title": "Registry Stack authored development journeys",
+      "description": "Development plan and journey JSON Schemas that `rstack dev` reads.",
+      "kind": "schema",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "platform",
+      "source": "src/artifacts/sha256/4e933255a3d9e913972661164f86dafda9aad635d1da2f76c93175bbe0506416.json",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
+        "path": "crates/registry-rstack-dev/src/schema.rs",
+        "sha256": "2b8dead3b9689d1735e14da2aa1ad012b29538fff6150a6622c56f3e80cc4266"
+      },
+      "artifact_sha256": "4e933255a3d9e913972661164f86dafda9aad635d1da2f76c93175bbe0506416",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/4e933255a3d9e913972661164f86dafda9aad635d1da2f76c93175bbe0506416.json",
+      "id": "https://id.registrystack.org/schemas/rstack/journeys/journeys.v1alpha1.schema.json",
       "documented_by": [
         {
           "title": "Contracts and machine identifiers",
@@ -4941,7 +5238,7 @@
       "title": "Registry Stack authored development scenarios",
       "description": "Development plan and scenario JSON Schemas that `rstack dev` reads.",
       "kind": "schema",
-      "status": "active",
+      "status": "deprecated",
       "compatibility_line": "v1alpha1",
       "owner": "platform",
       "source": "src/artifacts/sha256/bb4dbf1bd7aeb6ab6f87512a8919aa6138b3715666e2736541f2bbd4e0ca5a95.json",
@@ -4977,15 +5274,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "scheduling",
-      "source": "src/artifacts/sha256/dbb4bea390c11e37fee5840aef5eab34e39a4f5d34bb72354fcf38f041bbb974.json",
+      "source": "src/artifacts/sha256/8b7da475c7231609f485d747244eb0e289fbab1edd15b5e7cb64451ad55c94ae.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-scheduling-core/src/schema.rs",
         "sha256": "7b0439b0479c783a02f1a2b4bd0633fe8440b8b015ca7c8978668f5a988ca1cc"
       },
-      "artifact_sha256": "dbb4bea390c11e37fee5840aef5eab34e39a4f5d34bb72354fcf38f041bbb974",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/dbb4bea390c11e37fee5840aef5eab34e39a4f5d34bb72354fcf38f041bbb974.json",
+      "artifact_sha256": "8b7da475c7231609f485d747244eb0e289fbab1edd15b5e7cb64451ad55c94ae",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/8b7da475c7231609f485d747244eb0e289fbab1edd15b5e7cb64451ad55c94ae.json",
       "id": "https://id.registrystack.org/schemas/scheduling/fixture/fixture.v1alpha1.schema.json",
       "documented_by": [
         {
@@ -5013,7 +5310,7 @@
       "source": "src/artifacts/sha256/5d8042c2ca29ac275c541248e4c34246c9add5a457af726db560ce232da7b69b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-scheduling-core/src/schema.rs",
         "sha256": "7b0439b0479c783a02f1a2b4bd0633fe8440b8b015ca7c8978668f5a988ca1cc"
       },
@@ -5046,7 +5343,7 @@
       "source": "src/artifacts/sha256/77ab388672f3d58275b278a94ebdddcf24828565af707f6720646cf1e09608e8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-scheduling-core/src/schema.rs",
         "sha256": "7b0439b0479c783a02f1a2b4bd0633fe8440b8b015ca7c8978668f5a988ca1cc"
       },
@@ -5076,15 +5373,15 @@
       "status": "active",
       "compatibility_line": "v1alpha1",
       "owner": "scheduling",
-      "source": "src/artifacts/sha256/9f7a0846f8fb02c785b0663f3d96cc473b32a2c47d2fbc6dd21f6354faa9d58a.json",
+      "source": "src/artifacts/sha256/3994ba81be800176372d33491965eb6f756d0426d3262135bf500cce1d6a6949.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "crates/registry-scheduling/src/schema.rs",
-        "sha256": "9f6f12cdf82d0d7fbe30b1876893a4483a4d753d195f882a12da44a5b66450cf"
+        "sha256": "d4bf75699e0ca96ec574975f10d6794f4e05c0a9cfca4fdcd7915dd1d7921c2d"
       },
-      "artifact_sha256": "9f7a0846f8fb02c785b0663f3d96cc473b32a2c47d2fbc6dd21f6354faa9d58a",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/9f7a0846f8fb02c785b0663f3d96cc473b32a2c47d2fbc6dd21f6354faa9d58a.json",
+      "artifact_sha256": "3994ba81be800176372d33491965eb6f756d0426d3262135bf500cce1d6a6949",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/3994ba81be800176372d33491965eb6f756d0426d3262135bf500cce1d6a6949.json",
       "id": "https://id.registrystack.org/schemas/scheduling/runtime/runtime.v1alpha1.schema.json",
       "documented_by": [
         {

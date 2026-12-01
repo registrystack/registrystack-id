@@ -11,7 +11,7 @@
       "source": "src/artifacts/sha256/24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc.jsonld",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/breg/contracts/odrl-profile.jsonld",
         "sha256": "24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc"
       },
@@ -27,15 +27,15 @@
       "status": "active",
       "compatibility_line": "v1",
       "owner": "registry-record",
-      "source": "src/artifacts/sha256/c8685157d8e2982b00657a2a3b2fe729cf54792d76134cf22aa1be1cc7abf4a8.md",
+      "source": "src/artifacts/sha256/c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4.md",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "0d4f292653d5b72547262a7b23c83a4feb3341ec",
+        "commit": "4d1ac9ee7ae93c689102f2f8441ea3d028eeb387",
         "path": "products/registry-record/profile/registry-record-v1.md",
-        "sha256": "c8685157d8e2982b00657a2a3b2fe729cf54792d76134cf22aa1be1cc7abf4a8"
+        "sha256": "c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4"
       },
-      "artifact_sha256": "c8685157d8e2982b00657a2a3b2fe729cf54792d76134cf22aa1be1cc7abf4a8",
-      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/c8685157d8e2982b00657a2a3b2fe729cf54792d76134cf22aa1be1cc7abf4a8.md"
+      "artifact_sha256": "c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4",
+      "immutable_uri": "https://id.registrystack.org/artifacts/sha256/c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4.md"
     }
   ]
 }
