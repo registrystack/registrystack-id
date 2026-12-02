@@ -37,7 +37,7 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "700e8ea240724eb8f0f730d10e1ad7d9d04e2d42",
+    "commit": "98e3f2e6fbd7582d66707a2b0b4af4fa7477c043",
     "path": "crates/registry-scheduling-core/src/problem.rs",
     "sha256": "36f4a7fb7d13ebc64bb2825eb83c7101d818557cbccc91873cf9f232b51cf404"
   }
