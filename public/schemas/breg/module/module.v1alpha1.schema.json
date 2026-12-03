@@ -634,6 +634,32 @@
         }
       ]
     },
+    "ActionPlanCapabilitySource": {
+      "enum": [
+        "evidence"
+      ],
+      "type": "string"
+    },
+    "ActionPlanLimitsSource": {
+      "additionalProperties": false,
+      "properties": {
+        "maximumOperations": {
+          "default": 10000,
+          "format": "uint64",
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximumOutputBytes": {
+          "default": 8192,
+          "format": "uint32",
+          "maximum": 2097152,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
     "ActionPlanSource": {
       "oneOf": [
         {
@@ -659,7 +685,7 @@
         {
           "additionalProperties": false,
           "properties": {
-            "function": {
+            "actionPlan": {
               "type": "string"
             },
             "inputs": {
@@ -676,7 +702,7 @@
               "type": "array"
             },
             "type": {
-              "const": "function",
+              "const": "scripted",
               "type": "string"
             },
             "writes": {
@@ -688,7 +714,7 @@
           },
           "required": [
             "type",
-            "function",
+            "actionPlan",
             "inputs",
             "writes"
           ],
@@ -2590,32 +2616,6 @@
         }
       ]
     },
-    "FunctionCapabilitySource": {
-      "enum": [
-        "evidence"
-      ],
-      "type": "string"
-    },
-    "FunctionLimitsSource": {
-      "additionalProperties": false,
-      "properties": {
-        "maximumOperations": {
-          "default": 10000,
-          "format": "uint64",
-          "maximum": 100000,
-          "minimum": 1,
-          "type": "integer"
-        },
-        "maximumOutputBytes": {
-          "default": 8192,
-          "format": "uint32",
-          "maximum": 2097152,
-          "minimum": 1,
-          "type": "integer"
-        }
-      },
-      "type": "object"
-    },
     "GeoJsonSource": {
       "additionalProperties": false,
       "properties": {
@@ -3421,12 +3421,8 @@
           "type": "string"
         },
         "readableFields": {
-          "default": [],
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "uniqueItems": true
+          "$ref": "#/$defs/ReadableFields",
+          "default": []
         },
         "sortableFields": {
           "default": [],
@@ -3463,6 +3459,34 @@
         "through",
         "to",
         "route"
+      ],
+      "type": "object"
+    },
+    "ReadableFields": {
+      "anyOf": [
+        {
+          "items": {
+            "type": "string"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        {
+          "$ref": "#/$defs/ReadableFieldsCeiling"
+        }
+      ],
+      "description": "An explicit field list or an inclusive ceiling on stored field classification."
+    },
+    "ReadableFieldsCeiling": {
+      "additionalProperties": false,
+      "description": "Include stored fields classified at or below this level.",
+      "properties": {
+        "upToClassification": {
+          "$ref": "#/$defs/Classification"
+        }
+      },
+      "required": [
+        "upToClassification"
       ],
       "type": "object"
     },
@@ -4395,6 +4419,54 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "properties": {
+    "actionPlans": {
+      "additionalProperties": {
+        "additionalProperties": false,
+        "properties": {
+          "abi": {
+            "const": "registry.action-plan/v1",
+            "type": "string"
+          },
+          "capabilities": {
+            "default": [],
+            "items": {
+              "$ref": "#/$defs/ActionPlanCapabilitySource"
+            },
+            "type": "array",
+            "uniqueItems": true
+          },
+          "entrypoint": {
+            "type": "string"
+          },
+          "limits": {
+            "$ref": "#/$defs/ActionPlanLimitsSource",
+            "default": {
+              "maximumOperations": 10000,
+              "maximumOutputBytes": 8192
+            }
+          },
+          "runtime": {
+            "$ref": "#/$defs/ActionHandlerKindSource"
+          },
+          "source": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "runtime",
+          "source",
+          "entrypoint",
+          "abi"
+        ],
+        "type": "object"
+      },
+      "default": {},
+      "description": "Written as a mapping from each Action Plan id to the rest of the plan\n(CFG-ID-5) and held sorted by id.",
+      "propertyNames": {
+        "$ref": "#/$defs/LocalId"
+      },
+      "type": "object"
+    },
     "actions": {
       "additionalProperties": {
         "additionalProperties": false,
@@ -4538,12 +4610,8 @@
                   "uniqueItems": true
                 },
                 "readableFields": {
-                  "default": [],
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array",
-                  "uniqueItems": true
+                  "$ref": "#/$defs/ReadableFields",
+                  "default": []
                 },
                 "requesterClients": {
                   "description": "The OAuth clients whose tokens may select this profile. Omit to accept every client.",
@@ -4706,54 +4774,6 @@
       },
       "type": "object"
     },
-    "functions": {
-      "additionalProperties": {
-        "additionalProperties": false,
-        "properties": {
-          "abi": {
-            "const": "registry.action-plan/v1",
-            "type": "string"
-          },
-          "capabilities": {
-            "default": [],
-            "items": {
-              "$ref": "#/$defs/FunctionCapabilitySource"
-            },
-            "type": "array",
-            "uniqueItems": true
-          },
-          "entrypoint": {
-            "type": "string"
-          },
-          "limits": {
-            "$ref": "#/$defs/FunctionLimitsSource",
-            "default": {
-              "maximumOperations": 10000,
-              "maximumOutputBytes": 8192
-            }
-          },
-          "runtime": {
-            "$ref": "#/$defs/ActionHandlerKindSource"
-          },
-          "source": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "runtime",
-          "source",
-          "entrypoint",
-          "abi"
-        ],
-        "type": "object"
-      },
-      "default": {},
-      "description": "Written as a mapping from each function id to the rest of the function\n(CFG-ID-5) and held sorted by id.",
-      "propertyNames": {
-        "$ref": "#/$defs/LocalId"
-      },
-      "type": "object"
-    },
     "id": {
       "$ref": "#/$defs/LocalId",
       "description": "Stable module identifier, referenced by the project's module lock."
@@ -4844,12 +4864,8 @@
                   "uniqueItems": true
                 },
                 "readableFields": {
-                  "default": [],
-                  "items": {
-                    "type": "string"
-                  },
-                  "type": "array",
-                  "uniqueItems": true
+                  "$ref": "#/$defs/ReadableFields",
+                  "default": []
                 },
                 "requesterClients": {
                   "description": "The OAuth clients whose tokens may select this profile. Omit to accept every client.",

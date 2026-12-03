@@ -473,6 +473,62 @@
         },
         {
           "additionalProperties": false,
+          "description": "One service function, bound by the deployment to its function host and to a\ncredential for that host alone. `rstack dev` checks the name against the\nservice's `service.yaml`; an operator recipe binds a name it has checked.\nThe workflow names the function; it never supplies the destination or the\ncredential. The function host serves the function at `functions/<id>`\nunder the base URL.",
+          "properties": {
+            "attemptTimeoutMilliseconds": {
+              "default": 2000,
+              "format": "uint64",
+              "maximum": 2000,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "authorization": {
+              "$ref": "#/$defs/AuthorizationConfig",
+              "description": "An OAuth client credential for the function host. Its client, key and\nresource must differ from every product, external and evaluation\ncredential this runtime file declares. Exactly one of `authorization`\nand `hostKeyRef` is required.",
+              "not": {
+                "required": [
+                  "taskAuthority"
+                ]
+              }
+            },
+            "baseUrl": {
+              "$ref": "#/$defs/Url",
+              "pattern": "^[^\\s\\\\]+$"
+            },
+            "function": {
+              "$ref": "#/$defs/LocalId",
+              "description": "The one function this connection binds."
+            },
+            "hostKeyRef": {
+              "$ref": "#/$defs/SecretReference",
+              "description": "A static key only the function host accepts, sent as the bearer token.\n`rstack dev` generates one for each run; an operator recipe supplies\nits own. Exactly one of `authorization` and `hostKeyRef` is required."
+            },
+            "maximumResponseBytes": {
+              "default": 65536,
+              "format": "uint64",
+              "maximum": 65536,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "responseSchema": {
+              "description": "Local JSON Schema for the complete {status, body} response.",
+              "x-registry-foreign": "json-schema-2020-12"
+            },
+            "type": {
+              "const": "service-function",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "baseUrl",
+            "function",
+            "responseSchema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
           "properties": {
             "attemptTimeoutMilliseconds": {
               "default": 8000,
@@ -779,8 +835,15 @@
       "additionalProperties": false,
       "description": "The file secret provider.",
       "properties": {
+        "mountPolicy": {
+          "$ref": "#/$defs/SecretMountPolicy",
+          "description": "`compose-native` also accepts a root-owned regular file with one hard\nlink and mode exactly 0444, the shape of a Docker Compose secret mount.\nEvery user in the container can read such a file. Startup and `check`\nreport this explicit production setting. Without it, only the file\nshapes `root` describes are accepted.",
+          "x-registry-explicit-production": [
+            "platform.posture.compose-native-secret-mount"
+          ]
+        },
         "root": {
-          "description": "Absolute directory holding one file per secret. A name may be a\nrelative link that stays below this directory, through at most 8 links.\nThe file it reaches must be a regular file with one hard link, owned by\nthe runtime user with mode 0400 or 0600, or owned by root with no\naccess beyond group read (0440 or 0640) when the runtime is not root.\nA process that declared development loads a file with looser read or\nmode bits and logs a warning.",
+          "description": "Absolute directory holding one file per secret. A name may be a\nrelative link that stays below this directory, through at most 8 links.\nThe file it reaches must be a regular file with one hard link, owned by\nthe runtime user with mode 0400 or 0600, or owned by root with no\naccess beyond group read (0440 or 0640) when the runtime is not root.\nA process that declared development loads a file with looser read or\nmode bits and logs a warning. A public document, such as a static JWKS\nor a CA bundle, may also be readable by group and others.",
           "pattern": "^/",
           "type": "string"
         }
@@ -1087,6 +1150,12 @@
     "ScopeClaimName": {
       "$ref": "#/$defs/ExternalId",
       "description": "The name of the claim that carries scopes."
+    },
+    "SecretMountPolicy": {
+      "enum": [
+        "compose-native"
+      ],
+      "type": "string"
     },
     "SecretProvidersConfig": {
       "additionalProperties": false,

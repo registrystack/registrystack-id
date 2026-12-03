@@ -1,0 +1,795 @@
+{
+  "$defs": {
+    "AccessTokenAlgorithm": {
+      "description": "The signature algorithms an offer token may be signed with.\n\nThe same closed vocabulary Evidence accepts on its own resource-server\nprofile. Mixing families is refused when the configuration loads rather than\nwhen the first token arrives.",
+      "enum": [
+        "EdDSA",
+        "ES256",
+        "RS256"
+      ],
+      "type": "string"
+    },
+    "AccessTokenType": {
+      "description": "The access-token type an issuer entry admits.",
+      "oneOf": [
+        {
+          "const": "at+jwt",
+          "description": "RFC 9068 access tokens, typed `at+jwt` or `application/at+jwt`.",
+          "type": "string"
+        },
+        {
+          "const": "JWT",
+          "description": "Access tokens typed `JWT`, from a provider that does not type them\n`at+jwt`. An ID token stays refused.",
+          "type": "string"
+        }
+      ]
+    },
+    "AuditDestinationKind": {
+      "description": "The configured audit destination kind, as written in product configuration.",
+      "oneOf": [
+        {
+          "const": "file",
+          "description": "Durable, rotated JSON Lines file.",
+          "type": "string"
+        },
+        {
+          "const": "stdout",
+          "description": "One JSON line per entry on standard output, flushed per entry.",
+          "type": "string"
+        }
+      ]
+    },
+    "AuditDocument": {
+      "additionalProperties": false,
+      "description": "The process-local audit destination and keyed-pseudonym secret.",
+      "properties": {
+        "destination": {
+          "$ref": "#/$defs/AuditDestinationKind",
+          "default": "file"
+        },
+        "hashKeyCustody": {
+          "$ref": "#/$defs/AuditKeyCustody",
+          "description": "Who provisioned the key. Absent means `operator-provisioned`.\n`development-generated` marks a key a development tool made.",
+          "x-registry-development-only": [
+            "platform.posture.generated-audit-key"
+          ]
+        },
+        "hashKeyRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the audit hash key."
+        },
+        "path": {
+          "pattern": "^/",
+          "type": "string"
+        },
+        "retentionDays": {
+          "format": "uint32",
+          "maximum": 36500,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rotateBytes": {
+          "format": "uint64",
+          "maximum": 4294967295,
+          "minimum": 1048576,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hashKeyRef"
+      ],
+      "type": "object"
+    },
+    "AuditKeyCustody": {
+      "description": "Who provisioned the audit hash key.",
+      "oneOf": [
+        {
+          "const": "operator-provisioned",
+          "description": "The operator provisioned the key.",
+          "type": "string"
+        },
+        {
+          "const": "development-generated",
+          "description": "A development tool generated the key.",
+          "type": "string"
+        }
+      ]
+    },
+    "ClaimNamesDocument": {
+      "additionalProperties": false,
+      "description": "The contextual claim names an offer-token issuer uses. Each is distinct,\nand none is a registered or authentication claim.",
+      "properties": {
+        "actorKind": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_actor_kind"
+        },
+        "approver": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_approver"
+        },
+        "grantBounds": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_grant_bounds"
+        },
+        "grantClient": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_grant_client"
+        },
+        "grantExp": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_grant_exp"
+        },
+        "grantId": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_grant_id"
+        },
+        "grantResource": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_grant_resource"
+        },
+        "grantSourceIssuer": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_grant_source_issuer"
+        },
+        "purpose": {
+          "$ref": "#/$defs/ExternalId",
+          "default": "registry_purpose"
+        }
+      },
+      "type": "object"
+    },
+    "DeclaredActorKind": {
+      "description": "An actor kind an operator declares for a caller.",
+      "enum": [
+        "human",
+        "agent",
+        "service"
+      ],
+      "type": "string"
+    },
+    "Draft13ProfileDocument": {
+      "additionalProperties": false,
+      "description": "The Draft 13 compatibility profile switch. It takes no settings.",
+      "type": "object"
+    },
+    "EnvironmentSecretProviderConfig": {
+      "additionalProperties": false,
+      "description": "The environment secret provider. It takes no settings.",
+      "type": "object"
+    },
+    "EvidenceDocument": {
+      "additionalProperties": false,
+      "description": "The Evidence deployment this service requests credentials from.",
+      "properties": {
+        "baseUrl": {
+          "$ref": "#/$defs/Url",
+          "description": "The Evidence base URL, using HTTPS or loopback HTTP, with no query or fragment."
+        }
+      },
+      "required": [
+        "baseUrl"
+      ],
+      "type": "object"
+    },
+    "ExternalId": {
+      "description": "An identifier another system issues, written exactly as its issuer gives it.",
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "type": "string"
+    },
+    "IdentifierRestriction": {
+      "anyOf": [
+        {
+          "const": "unrestricted",
+          "description": "Admit any value.",
+          "type": "string"
+        },
+        {
+          "description": "Admit exactly these values.",
+          "items": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      ],
+      "description": "Which values a gate admits: the keyword `unrestricted`, or a nonempty list\nof the admitted values. An empty list is refused, because it reads as both\n\"nothing\" and \"anything\"."
+    },
+    "IssuerActorKind": {
+      "$ref": "#/$defs/DeclaredActorKind",
+      "description": "The kind every token from one issuer is treated as."
+    },
+    "JwksSource": {
+      "description": "Where a runtime obtains the OIDC issuer's signing keys.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Read `jwks_uri` from the issuer's OpenID Connect discovery document.",
+          "properties": {
+            "type": {
+              "const": "discovery",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Fetch the key set from this absolute `https` URI, skipping discovery.\nA plain `http` URI is accepted on loopback for supervised local\ndevelopment, and beyond loopback only when the issuer block sets\n`allowInsecureHttp`.",
+          "properties": {
+            "type": {
+              "const": "uri",
+              "type": "string"
+            },
+            "uri": {
+              "$ref": "#/$defs/Url"
+            }
+          },
+          "required": [
+            "type",
+            "uri"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Read the key set from a secret, for deployments without network access\nto the issuer.",
+          "properties": {
+            "documentRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "type": {
+              "const": "static",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "documentRef"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Read the key set from a secret, as `static` does, for a test issuer a\ndevelopment run supervises. Development only: production refuses it.",
+          "properties": {
+            "documentRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "type": {
+              "const": "test-issuer",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "documentRef"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ListenerBind": {
+      "description": "Socket address the runtime listens on, written host:port with an IP address host ([addr]:port for IPv6).",
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ListenerDocument": {
+      "additionalProperties": false,
+      "description": "The listener a wallet and an adopter reach.",
+      "properties": {
+        "bind": {
+          "$ref": "#/$defs/ListenerBind"
+        },
+        "maximumRequestBytes": {
+          "default": 16384,
+          "description": "The largest request body accepted, in bytes. A limit no wallet request\ncan survive leaves the service reporting itself ready while every\nrequest fails.",
+          "format": "uint32",
+          "maximum": 1048576,
+          "minimum": 1024,
+          "type": "integer"
+        },
+        "requestTimeoutMilliseconds": {
+          "default": 5000,
+          "description": "How long one request may take, in milliseconds.",
+          "format": "uint64",
+          "maximum": 30000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "bind"
+      ],
+      "type": "object"
+    },
+    "ListenerNetworkExposure": {
+      "description": "The operator-declared private network placement of an HTTP listener.",
+      "enum": [
+        "private-address",
+        "container-private"
+      ],
+      "type": "string"
+    },
+    "LocalId": {
+      "description": "A local identifier: a lowercase letter, then up to 63 lowercase letters, digits, `_`, or `-`.",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "type": "string"
+    },
+    "MetricsListenerConfig": {
+      "additionalProperties": false,
+      "description": "The operator-private metrics listener of a runtime. `networkExposure`\nhas the meaning it has on the serving listener: `private-address` (the\ndefault) requires a loopback or private address, and `container-private`\nalso permits the unspecified address inside a private container network.",
+      "properties": {
+        "bind": {
+          "$ref": "#/$defs/ListenerBind"
+        },
+        "networkExposure": {
+          "$ref": "#/$defs/ListenerNetworkExposure",
+          "default": "private-address"
+        }
+      },
+      "required": [
+        "bind"
+      ],
+      "type": "object"
+    },
+    "OfferClients": {
+      "$ref": "#/$defs/IdentifierRestriction",
+      "x-registry-development-only": [
+        "evidence.posture.unrestricted-offer-gate"
+      ]
+    },
+    "OfferIssuer": {
+      "additionalProperties": false,
+      "description": "One issuer whose access tokens authorize offers.",
+      "properties": {
+        "accessTokenType": {
+          "$ref": "#/$defs/AccessTokenType",
+          "default": "at+jwt",
+          "description": "The access-token type the entry admits. Absent reads `at+jwt`.",
+          "x-registry-explicit-production": [
+            "platform.posture.jwt-access-token"
+          ]
+        },
+        "actorKind": {
+          "$ref": "#/$defs/IssuerActorKind",
+          "description": "The kind every token from this issuer is treated as. Absent declares\nnone.",
+          "x-registry-explicit-production": [
+            "platform.posture.issuer-actor-kind"
+          ]
+        },
+        "algorithms": {
+          "default": [
+            "EdDSA"
+          ],
+          "description": "The one signature algorithm an offer token may use.",
+          "items": {
+            "$ref": "#/$defs/AccessTokenAlgorithm"
+          },
+          "maxItems": 1,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "allowInsecureHttp": {
+          "default": false,
+          "description": "Permit plain HTTP beyond loopback to the configured issuer and to a\nJWKS URI declared in configuration. Loopback needs no setting. The\nvalue `true` is a development-only setting: the loader records it, and\nproduction refuses it.",
+          "type": "boolean",
+          "x-registry-development-only": [
+            "platform.posture.insecure-issuer-http"
+          ]
+        },
+        "allowedClients": {
+          "$ref": "#/$defs/OfferClients",
+          "description": "The clients whose tokens the entry admits."
+        },
+        "audience": {
+          "description": "The audience every accepted access token must carry in `aud`.",
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        "clientActorKinds": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DeclaredActorKind"
+          },
+          "description": "The kind tokens from each named client are treated as. Absent declares\nnone. Not combined with `actorKind`.",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object",
+          "x-registry-explicit-production": [
+            "platform.posture.client-actor-kinds"
+          ]
+        },
+        "issuer": {
+          "$ref": "#/$defs/Url",
+          "description": "Exact issuer accepted in access-token `iss` claims, an absolute\n`https` URL, or a plain `http` URL when `allowInsecureHttp` is set."
+        },
+        "jwksSource": {
+          "$ref": "#/$defs/JwksSource",
+          "default": {
+            "type": "discovery"
+          },
+          "description": "Where the issuer's signing keys come from. Absent reads the issuer's\nOpenID Connect discovery document.",
+          "x-registry-development-only": [
+            "platform.posture.test-issuer"
+          ]
+        },
+        "maximumTokenLifetimeSeconds": {
+          "default": 900,
+          "description": "The longest lifetime an offer token may carry, in seconds.",
+          "format": "uint64",
+          "maximum": 3600,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "scopeClaim": {
+          "$ref": "#/$defs/ScopeClaimName",
+          "default": "scope",
+          "description": "The claim that carries scopes. Absent reads `scope`.",
+          "x-registry-explicit-production": [
+            "platform.posture.scope-claim"
+          ]
+        }
+      },
+      "required": [
+        "issuer",
+        "audience",
+        "allowedClients"
+      ],
+      "type": "object"
+    },
+    "OffersDocument": {
+      "additionalProperties": false,
+      "description": "The authorization boundary of the adopter-facing offer endpoint.",
+      "properties": {
+        "claims": {
+          "$ref": "#/$defs/ClaimNamesDocument",
+          "default": {
+            "actorKind": "registry_actor_kind",
+            "approver": "registry_approver",
+            "grantBounds": "registry_grant_bounds",
+            "grantClient": "registry_grant_client",
+            "grantExp": "registry_grant_exp",
+            "grantId": "registry_grant_id",
+            "grantResource": "registry_grant_resource",
+            "grantSourceIssuer": "registry_grant_source_issuer",
+            "purpose": "registry_purpose"
+          },
+          "description": "Contextual claim names for offer tokens. Align these with Evidence\nwhen both services verify tokens from the same deployment."
+        },
+        "issuers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/OfferIssuer"
+          },
+          "description": "The issuers a token may come from, by issuer id.",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
+        "requiredScopes": {
+          "$ref": "#/$defs/IdentifierRestriction",
+          "description": "Scopes every offer token must carry, as RFC 6749 scope tokens of\nat most 256 bytes each. In development, `unrestricted` disables this\ngate. Generated configurations state `oid4vci:offer`.",
+          "x-registry-development-only": [
+            "evidence.posture.unrestricted-offer-gate"
+          ]
+        }
+      },
+      "required": [
+        "issuers",
+        "requiredScopes"
+      ],
+      "type": "object"
+    },
+    "RateLimitsDocument": {
+      "additionalProperties": false,
+      "description": "Request budgets. A request over its budget is answered 429 with a\n`Retry-After` header.",
+      "properties": {
+        "offerBurst": {
+          "default": 60,
+          "description": "The most offers one authorized principal may create in a burst.",
+          "format": "uint32",
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "offersPerPrincipalPerMinute": {
+          "default": 600,
+          "description": "Offers one authorized principal may create per minute.",
+          "format": "uint32",
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "walletRequestBurst": {
+          "default": 300,
+          "description": "The most requests each wallet endpoint admits in a burst.",
+          "format": "uint32",
+          "maximum": 100000,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "walletRequestsPerMinute": {
+          "default": 3000,
+          "description": "Requests per minute each of the token, nonce and credential endpoints\ntakes from all wallets together.",
+          "format": "uint32",
+          "maximum": 1000000,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ScopeClaimName": {
+      "$ref": "#/$defs/ExternalId",
+      "description": "The name of the claim that carries scopes."
+    },
+    "SecretReference": {
+      "description": "An exact secret reference: secret:file/name, resolved under secretProviders.file.root, or secret:env/NAME, resolved only when secretProviders.environment is declared.",
+      "pattern": "^(?:secret:env/[A-Z][A-Z0-9_]{0,127}|secret:file/[a-z][a-z0-9._-]{0,127})$",
+      "type": "string"
+    },
+    "StoreDocument": {
+      "additionalProperties": false,
+      "description": "The bounds of the in-memory store.",
+      "properties": {
+        "accessTokenLifetimeSeconds": {
+          "default": 300,
+          "description": "How long an access token lives, in seconds.",
+          "format": "uint64",
+          "maximum": 900,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "maximumOffers": {
+          "default": 4096,
+          "description": "How many offers the store holds. A store too small to hold a\ndeployment's live offers refuses new ones rather than forgetting old\nones.",
+          "format": "uint32",
+          "maximum": 1048576,
+          "minimum": 256,
+          "type": "integer"
+        },
+        "maximumTransactionCodeAttempts": {
+          "default": 3,
+          "description": "How many wrong transaction codes an offer survives.",
+          "format": "uint32",
+          "maximum": 10,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "nonceLifetimeSeconds": {
+          "default": 120,
+          "description": "How long a nonce lives, in seconds; at most the access token lifetime.",
+          "format": "uint64",
+          "maximum": 900,
+          "minimum": 30,
+          "type": "integer"
+        },
+        "offerLifetimeSeconds": {
+          "default": 300,
+          "description": "How long an offer lives, in seconds. Minutes, in both directions:\nshorter than a person can scan a code and read a message, and the flow\ncannot complete; longer, and a stolen offer stays useful.",
+          "format": "uint64",
+          "maximum": 900,
+          "minimum": 60,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "StrictFileSecretProviderConfig": {
+      "additionalProperties": false,
+      "description": "The file secret provider without the Compose mount policy.",
+      "properties": {
+        "root": {
+          "description": "Absolute directory holding one file per secret. A name may be a\nrelative link that stays below this directory, through at most 8 links.\nThe file it reaches must be a regular file with one hard link, owned by\nthe user running the process with mode 0400 or 0600, or owned by root\nwith no access beyond group read (0440 or 0640) when that user is not\nroot. A process that declared development loads a file with looser read\nor mode bits and logs a warning. A public document, such as a static\nJWKS or a CA bundle, may also be readable by group and others.",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root"
+      ],
+      "type": "object"
+    },
+    "StrictSecretProvidersConfig": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/StrictFileSecretProviderConfig"
+            }
+          },
+          "required": [
+            "file"
+          ]
+        },
+        {
+          "properties": {
+            "environment": {
+              "$ref": "#/$defs/EnvironmentSecretProviderConfig"
+            }
+          },
+          "required": [
+            "environment"
+          ]
+        }
+      ],
+      "description": "The secret providers without the Compose mount policy, so the strict file\nrule always applies. An operator-local file read outside any runtime, such\nas a saved CLI connection or a task connection, uses it because nothing\nreports an explicit production setting for that file. A runtime whose keys\nkeep the strict rule publishes it as the shape of its `secretProviders`.",
+      "properties": {
+        "environment": {
+          "$ref": "#/$defs/EnvironmentSecretProviderConfig",
+          "description": "Enables `secret:env/NAME` references, read from the process\nenvironment. Declared as an empty mapping: `environment: {}`."
+        },
+        "file": {
+          "$ref": "#/$defs/StrictFileSecretProviderConfig",
+          "description": "Enables `secret:file/name` references, read from files under `root`."
+        }
+      },
+      "type": "object"
+    },
+    "TokenClientDocument": {
+      "additionalProperties": false,
+      "description": "The identity this service authenticates to its token issuer with.",
+      "properties": {
+        "clientAssertionAudience": {
+          "$ref": "#/$defs/Url",
+          "description": "The authorization server's issuer identifier, exactly as its metadata\npublishes it: the client assertion's sole audience. It has no default.\nStrict validation requires HTTPS. Supervised local development also\naccepts HTTP on 127.0.0.1 with an explicit port."
+        },
+        "clientId": {
+          "$ref": "#/$defs/ExternalId",
+          "description": "The client identifier registered with the token issuer, at most 128\nbytes."
+        },
+        "privateKeyRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "The client's own private JWK, as `secret:file/<name>` under\n`secretProviders.file.root` or `secret:env/<NAME>`. Resolved when the\noutbound client is built, never logged and never rendered."
+        },
+        "resource": {
+          "$ref": "#/$defs/ExternalId",
+          "description": "The fixed RFC 8707 resource identifier of the Evidence API: an\nabsolute URI with no fragment or user information."
+        },
+        "scopes": {
+          "description": "The exact scopes requested from the issuer for Evidence access: 1 to\n32 distinct RFC 6749 scope tokens. Absent requests no scope.",
+          "items": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "maxItems": 32,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "tokenEndpoint": {
+          "$ref": "#/$defs/Url",
+          "description": "The token endpoint, using HTTPS or loopback HTTP, with no query or fragment."
+        }
+      },
+      "required": [
+        "tokenEndpoint",
+        "clientId",
+        "privateKeyRef",
+        "clientAssertionAudience"
+      ],
+      "type": "object"
+    },
+    "Url": {
+      "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "type": "string"
+    },
+    "ValidationMode": {
+      "description": "The transport validation boundary selected for this process.\n\nA two-axis transport vocabulary with deliberately no third assurance\nconcept: a delivery front end that graded itself on its own scale would\ninvent a security property nothing else in the stack recognizes.",
+      "oneOf": [
+        {
+          "const": "strict",
+          "description": "The published credential issuer uses HTTPS.",
+          "type": "string"
+        },
+        {
+          "const": "supervised-local-development",
+          "description": "One supervised process group on loopback. An HTTP credential issuer\nuses a loopback origin with an explicit port matching the listener.\nRequires the development posture.",
+          "type": "string"
+        }
+      ]
+    }
+  },
+  "$id": "https://id.registrystack.org/schemas/evidence/oid4vci-runtime/oid4vci-runtime.v1alpha1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "The wallet-delivery runtime file: one deployment of the OID4VCI delivery\nfront end for Evidence credentials.",
+  "properties": {
+    "apiVersion": {
+      "const": "id.registrystack.org/formats/evidence/oid4vci-runtime/v1alpha1",
+      "description": "The format version of this file.",
+      "type": "string"
+    },
+    "audit": {
+      "$ref": "#/$defs/AuditDocument",
+      "description": "The required durable audit journal for offer attribution and delivery\noutcomes. `stdout` is available for a collector-managed deployment;\nonly a file destination supplies durability itself."
+    },
+    "credentialIssuer": {
+      "$ref": "#/$defs/Url",
+      "description": "The `credential_issuer` identifier this service publishes, and the\nvalue a wallet proof must carry as its `aud`: a bare origin with no\npath, query, or fragment. https in strict mode. A trailing slash is\nremoved, so what is published and what is compared are the same bytes."
+    },
+    "draft13Profile": {
+      "$ref": "#/$defs/Draft13ProfileDocument",
+      "description": "Serves the OpenID4VCI Draft 13 compatibility profile beside the 1.0\nFinal profile, at its own issuer identifier: the `credentialIssuer`\nfollowed by `/protocol/oid4vci/draft-13`. Written as an empty mapping,\n`draft13Profile: {}`; absent means the profile is not served and none of\nits routes exist. It shares the offer store and the offer authorization\nwith the 1.0 profile, and an offer made for one profile cannot be\nredeemed through the other."
+    },
+    "evidence": {
+      "$ref": "#/$defs/EvidenceDocument",
+      "description": "The Evidence deployment this service requests credentials from."
+    },
+    "kind": {
+      "const": "EvidenceOid4vciRuntimeConfig",
+      "description": "The document kind.",
+      "type": "string"
+    },
+    "listener": {
+      "$ref": "#/$defs/ListenerDocument",
+      "description": "The listener a wallet and an adopter reach."
+    },
+    "metricsListener": {
+      "$ref": "#/$defs/MetricsListenerConfig",
+      "description": "The optional operator-only metrics listener: a loopback or private\naddress the delivery listener does not use. Absent means no metrics\nendpoint exists."
+    },
+    "offers": {
+      "$ref": "#/$defs/OffersDocument",
+      "description": "The authorization boundary of the adopter-facing offer endpoint."
+    },
+    "rateLimits": {
+      "$ref": "#/$defs/RateLimitsDocument",
+      "description": "Request budgets. Absent means the defaults of each member."
+    },
+    "secretProviders": {
+      "$ref": "#/$defs/StrictSecretProvidersConfig",
+      "description": "The secret providers `tokenClient.privateKeyRef` may name. The file provider takes no\n`mountPolicy`: these keys keep the strict file rule."
+    },
+    "store": {
+      "$ref": "#/$defs/StoreDocument",
+      "default": {
+        "accessTokenLifetimeSeconds": 300,
+        "maximumOffers": 4096,
+        "maximumTransactionCodeAttempts": 3,
+        "nonceLifetimeSeconds": 120,
+        "offerLifetimeSeconds": 300
+      },
+      "description": "The bounds of the in-memory store."
+    },
+    "tokenClient": {
+      "$ref": "#/$defs/TokenClientDocument",
+      "description": "The identity this service authenticates to its token issuer with."
+    },
+    "validationMode": {
+      "$ref": "#/$defs/ValidationMode",
+      "default": "strict",
+      "description": "The transport validation boundary. Absent means strict.",
+      "x-registry-development-only": [
+        "evidence.posture.supervised-validation"
+      ]
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "credentialIssuer",
+    "listener",
+    "secretProviders",
+    "audit",
+    "evidence",
+    "tokenClient",
+    "offers"
+  ],
+  "title": "Evidence OID4VCI delivery runtime configuration",
+  "type": "object"
+}
