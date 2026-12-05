@@ -1,0 +1,183 @@
+{
+  "$defs": {
+    "Digest": {
+      "description": "A SHA-256 digest: `sha256:` followed by 64 lowercase hex digits.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "LocalId": {
+      "description": "A local identifier: a lowercase letter, then up to 63 lowercase letters, digits, `_`, or `-`.",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "type": "string"
+    },
+    "ModuleProduct": {
+      "description": "Maintained products a module can declare, independent of the module's id.",
+      "enum": [
+        "adapter",
+        "breg",
+        "casework",
+        "coordinator",
+        "documents",
+        "evidence",
+        "messaging",
+        "render",
+        "scheduling"
+      ],
+      "type": "string"
+    },
+    "RewritePrefix": {
+      "maxLength": 256,
+      "minLength": 1,
+      "pattern": "^/(?!.*[%\\\\?#])[!-~]*$",
+      "type": "string"
+    },
+    "Url": {
+      "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "type": "string"
+    }
+  },
+  "$id": "https://id.registrystack.org/schemas/platform/session-route-inventory/session-route-inventory.v1alpha1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "description": "Every configured module and page in a verified Envoy assembly, with one selected Base Registry Engine browser binding, and the calls the session service sends itself for a Casework source pair. Routes use the longest matching prefix at a path segment boundary.",
+  "properties": {
+    "apiVersion": {
+      "const": "id.registrystack.org/formats/platform/session-route-inventory/v1alpha1",
+      "type": "string"
+    },
+    "gatewayDigest": {
+      "$ref": "#/$defs/Digest"
+    },
+    "kind": {
+      "const": "PlatformSessionRouteInventory",
+      "type": "string"
+    },
+    "modules": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "prefix": {
+            "maxLength": 256,
+            "pattern": "^/(?:(?!\\.\\.?(?:/|$))[A-Za-z0-9._:~-]+(?:/|$))+$",
+            "type": "string"
+          },
+          "prefixRewrite": {
+            "$ref": "#/$defs/RewritePrefix"
+          },
+          "product": {
+            "$ref": "#/$defs/ModuleProduct"
+          },
+          "signIns": {
+            "items": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "maxItems": 64,
+            "type": "array",
+            "uniqueItems": true
+          }
+        },
+        "required": [
+          "id",
+          "prefix",
+          "signIns"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "pages": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "prefix": {
+            "maxLength": 256,
+            "pattern": "^/(?:(?!\\.\\.?(?:/|$))[A-Za-z0-9._:~-]+(?:/|$))+$",
+            "type": "string"
+          },
+          "signIn": {
+            "$ref": "#/$defs/LocalId"
+          }
+        },
+        "required": [
+          "prefix",
+          "signIn"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "publicOrigin": {
+      "$ref": "#/$defs/Url",
+      "pattern": "^https://127(?:\\.[0-9]{1,3}){3}(?::[0-9]{1,5})?$"
+    },
+    "selectedModule": {
+      "$ref": "#/$defs/LocalId"
+    },
+    "senderRoutes": {
+      "description": "Present only with a source pair: each Casework call the session service sends itself, with the source pair, instead of the module's upstream. The path is Casework's template under the module prefix; an identifier is a lower-case hyphenated UUID.",
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "method": {
+            "enum": [
+              "GET",
+              "POST",
+              "PUT",
+              "DELETE"
+            ],
+            "type": "string"
+          },
+          "module": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "operation": {
+            "pattern": "^[a-z][A-Za-z0-9]{0,63}$",
+            "type": "string"
+          },
+          "path": {
+            "maxLength": 512,
+            "pattern": "^(?:/(?:[A-Za-z0-9._:~-]+|\\{[a-z][A-Za-z0-9]{0,63}\\}))+$",
+            "type": "string"
+          }
+        },
+        "required": [
+          "module",
+          "operation",
+          "method",
+          "path"
+        ],
+        "type": "object"
+      },
+      "maxItems": 64,
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "signInDigest": {
+      "$ref": "#/$defs/Digest"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "publicOrigin",
+    "gatewayDigest",
+    "signInDigest",
+    "selectedModule",
+    "modules",
+    "pages"
+  ],
+  "title": "Checked Registry Session route inventory",
+  "type": "object"
+}

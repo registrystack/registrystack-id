@@ -154,6 +154,11 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
 
+/schemas/evidence/codelist/codelist.v1.schema.json
+  Content-Type: application/schema+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
 /schemas/evidence/codelist/codelist.v1alpha1.schema.json
   Content-Type: application/schema+json; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -191,6 +196,11 @@
 
 /schemas/evidence/question/question.v1alpha1.schema.json
   Content-Type: application/schema+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/schemas/evidence/runtime/runtime.v1.schema.json
+  Content-Type: application/yaml; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
 
