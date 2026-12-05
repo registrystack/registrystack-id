@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-platform/session/request-timeout",
+  "type": "https://id.registrystack.org/problems/registry-platform/session/request-timeout",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-platform",
+  "code": "session.request-timeout",
+  "title": "Request timeout",
+  "summary": "The request body did not arrive in time.",
+  "description": "The request body did not arrive in time.",
+  "category": null,
+  "http_statuses": [
+    408
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "e88309073d2e341085c4b9fcded8390940c7ee48",
+    "path": "crates/registry-session/src/wire.rs",
+    "sha256": "b6352ea98891f94b99237521bb4ed02b5a222462102d348d5bf2c5caf70c4b35"
+  }
+}
