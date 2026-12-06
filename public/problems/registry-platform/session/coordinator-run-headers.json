@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-platform/session/coordinator-run-headers",
+  "type": "https://id.registrystack.org/problems/registry-platform/session/coordinator-run-headers",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-platform",
+  "code": "session.coordinator-run-headers",
+  "title": "Invalid Coordinator run headers",
+  "summary": "Coordinator must send one valid registry-run-id, registry-run-step, registry-run-attempt and registry-run-timeout header.",
+  "description": "Coordinator must send one valid registry-run-id, registry-run-step, registry-run-attempt and registry-run-timeout header.",
+  "category": null,
+  "http_statuses": [
+    400
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "7d0c07ba4b8aae710456a51fe95dec1be391088f",
+    "path": "crates/registry-session/src/wire.rs",
+    "sha256": "a4524ed0ec626fb9928817b54cb68ff894ee41977c7589879b90aa24fa331796"
+  }
+}
