@@ -8,7 +8,7 @@
   "owner": "registry-manifest",
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "add568525ba5a2f4e624dafc27eae59397e662f7",
+    "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
     "path": "crates/registry-manifest-core/src/lib.rs",
     "sha256": "d160f0348543a570ee8c4c54ecf5d53415a9afeb98851c5eab839e6129a75b8a"
   },

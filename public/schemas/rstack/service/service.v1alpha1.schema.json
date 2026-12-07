@@ -345,9 +345,43 @@
       ],
       "type": "object"
     },
+    "UiDev": {
+      "additionalProperties": false,
+      "properties": {
+        "command": {
+          "description": "Executable followed by its arguments, run from the UI project.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "url": {
+          "$ref": "#/$defs/Url",
+          "description": "HTTP URL on loopback without credentials, a query or a fragment. A port, if specified, must be nonzero. Its path may name the frontend's base path."
+        }
+      },
+      "required": [
+        "command",
+        "url"
+      ],
+      "type": "object"
+    },
     "UiReference": {
       "additionalProperties": false,
       "properties": {
+        "build": {
+          "description": "Optional executable and arguments for building the UI in its project directory.",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "type": "array"
+        },
+        "dev": {
+          "$ref": "#/$defs/UiDev",
+          "description": "An optional development-only frontend server."
+        },
         "output": {
           "description": "Build output directory relative to the frontend project, such as `dist`.",
           "type": "string"
@@ -362,6 +396,13 @@
         "output"
       ],
       "type": "object"
+    },
+    "Url": {
+      "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "type": "string"
     }
   },
   "$id": "https://id.registrystack.org/schemas/rstack/service/service.v1alpha1.schema.json",
