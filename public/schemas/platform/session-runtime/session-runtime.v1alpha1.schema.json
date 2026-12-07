@@ -674,11 +674,10 @@
           "description": "The maintained product this route reaches. Required for person-audience\nmembers."
         },
         "signIns": {
-          "description": "The kinds that may call the module. Omitted, every kind may.",
+          "description": "The kinds that may call the module. Omitted, every kind may.\nA generated development preview uses an empty list for a module\nreached only through a function's service authority.",
           "items": {
             "$ref": "#/$defs/LocalId"
           },
-          "minItems": 1,
           "type": "array",
           "uniqueItems": true
         },
@@ -868,6 +867,19 @@
       ],
       "type": "object"
     },
+    "ProductSigningKey": {
+      "additionalProperties": false,
+      "description": "A signing key reserved by the run for one authored product.",
+      "properties": {
+        "signingKeyRef": {
+          "$ref": "#/$defs/SecretReference"
+        }
+      },
+      "required": [
+        "signingKeyRef"
+      ],
+      "type": "object"
+    },
     "ProductTokensConfig": {
       "additionalProperties": false,
       "properties": {
@@ -1034,6 +1046,37 @@
       "properties": {
         "clientId": {
           "$ref": "#/$defs/ExternalId"
+        },
+        "productSigningKeys": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ProductSigningKey"
+          },
+          "description": "Generated development preview credentials by exact authored product.\nThe deployed form uses the role's signing key for its products.",
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
+        "requiredScopes": {
+          "additionalProperties": {
+            "items": {
+              "maxLength": 256,
+              "minLength": 1,
+              "pattern": "^[!#-\\[\\]-~]+(?![\\s\\S])",
+              "type": "string"
+            },
+            "maxItems": 32,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "description": "Scopes requested for a product, keyed by its exact authored name in\nthe role's service authority. Omit a product to request no scopes.",
+          "maxProperties": 64,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
         },
         "role": {
           "$ref": "#/$defs/LocalId"
@@ -1215,6 +1258,53 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "additionalProperties": false,
   "allOf": [
+    {
+      "else": {
+        "properties": {
+          "functions": {
+            "properties": {
+              "serviceIdentities": {
+                "items": {
+                  "properties": {
+                    "productSigningKeys": {
+                      "maxProperties": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "modules": {
+            "items": {
+              "properties": {
+                "signIns": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "not": {
+          "required": [
+            "gateway"
+          ]
+        },
+        "properties": {
+          "listener": {
+            "properties": {
+              "tlsTermination": {
+                "const": "development-loopback"
+              }
+            }
+          }
+        },
+        "required": [
+          "cookieNamespace"
+        ]
+      }
+    },
     {
       "else": {
         "not": {
@@ -1442,6 +1532,11 @@
     "checkListener": {
       "$ref": "#/$defs/ListenerBind",
       "description": "The address the gateway's authorization check calls. It takes the\npublic listener's `tlsTermination` and `networkExposure` and must\ndiffer from `listener.bind`."
+    },
+    "cookieNamespace": {
+      "description": "The run ID for development-loopback browser cookies.",
+      "pattern": "^[0-9a-f]{32}$",
+      "type": "string"
     },
     "functions": {
       "$ref": "#/$defs/FunctionsConfig",
