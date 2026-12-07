@@ -11,7 +11,7 @@
       "source": "src/artifacts/sha256/05a417817cfe9dda870c20fb9b0eb8392c1d3b3e7d1f4895d0520d3bac14f85a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg/src/proposal_hooks.rs",
         "sha256": "1d9216f1bcd35554f3d4e879b75ca9e12738793acedc729413429f3cf465d0cc"
       },
@@ -29,7 +29,7 @@
       "source": "src/artifacts/sha256/5bfd55b2ccee480035ee9db13b8fb3a99ac5a2e9cd01645fdda8dfeb593eb688.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -47,7 +47,7 @@
       "source": "src/artifacts/sha256/a4cb277e435fc08cc42c227dbd4d0060129be95e7cba34019f7399dab17e94c6.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -65,7 +65,7 @@
       "source": "src/artifacts/sha256/fd12314109d5ecacf116c9489f928fdb22dc7a5459c79096005b0d887f34d2d2.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -83,7 +83,7 @@
       "source": "src/artifacts/sha256/a4555f995aa6d63ba633e21b64e04ca3f37da14092d46f163925e3371ad149f2.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -101,7 +101,7 @@
       "source": "src/artifacts/sha256/1a713af021f69a27c5c7f58b22464cd227972173f9935b2fc3a0a48eda51e6f5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -119,7 +119,7 @@
       "source": "src/artifacts/sha256/1a2b6fc1af37461379e31dc93a35237eb5a758de8c0d3520709db57668c2622a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -137,7 +137,7 @@
       "source": "src/artifacts/sha256/4d448ef29aed27d9fc2d1ef251fcf66256d6c0f02d55594582105136a732a034.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -155,7 +155,7 @@
       "source": "src/artifacts/sha256/b2da0ab508173724798f91e1aab0ffe28348f237d3965595e039cae061e0f0b0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -173,7 +173,7 @@
       "source": "src/artifacts/sha256/7db3722a3c6498de2b045b972968e13e906a3a52b352db1aaf9812edcb27cbe4.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -191,7 +191,7 @@
       "source": "src/artifacts/sha256/05ca00c30b9126084ea5d52e17db5002f7afb46e9aceac121fe42489afc5caa1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -209,7 +209,7 @@
       "source": "src/artifacts/sha256/9e1b0ca3c55149779263471ad8cbcac28f171b34f863eee80864eea3465ba927.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -227,7 +227,7 @@
       "source": "src/artifacts/sha256/fbe1dc24cff779884ca86d6530bbdb83dddeec0ba2789bb7b2d116ca2ca2f2a0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -245,7 +245,7 @@
       "source": "src/artifacts/sha256/114aa69242ef4bda35c5ebdf71530fd9551b5b365890ef8a440d1df23db7028e.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-adapterctl/src/schemas.rs",
         "sha256": "a7a0782065cce722e5dad9033d09d4d64219f54a9f253f415cc613581a276c64"
       },
@@ -263,7 +263,7 @@
       "source": "src/artifacts/sha256/2558fd68e3c0e8b21eb27c6bd8eed31618e5706673b1a78473bca1f441acb646.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/AccessExplanation.schema.json",
         "sha256": "2558fd68e3c0e8b21eb27c6bd8eed31618e5706673b1a78473bca1f441acb646"
       },
@@ -389,7 +389,7 @@
       "source": "src/artifacts/sha256/b8b65120704a62ca9b68132e4e4ab045289a39193158151151f396760d358944.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/AccessPreview.schema.json",
         "sha256": "b8b65120704a62ca9b68132e4e4ab045289a39193158151151f396760d358944"
       },
@@ -425,7 +425,7 @@
       "source": "src/artifacts/sha256/9655a73f34f4eb60c9e4bc1d419be83a9aacba00d25945b54caeeff576d1a506.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg/src/artifacts.rs",
         "sha256": "d24c34080fbf65f3902ff56674c7257a5c95a55aaff14985aded3a285d63f4f7"
       },
@@ -443,7 +443,7 @@
       "source": "src/artifacts/sha256/b38b2a1f508e567d2025610e930a8afb8dcc0321832f1a6c267cb0f328c73065.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/ActionsExplanation.schema.json",
         "sha256": "b38b2a1f508e567d2025610e930a8afb8dcc0321832f1a6c267cb0f328c73065"
       },
@@ -569,7 +569,7 @@
       "source": "src/artifacts/sha256/f52ad0028a6479717062d38de052df5c1d8e1b0c8b63c478980a3897cc2675cd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -605,7 +605,7 @@
       "source": "src/artifacts/sha256/6513298c7020104c036804abd150c61f28d18b7b38113a489b84f67335dc40ef.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -641,7 +641,7 @@
       "source": "src/artifacts/sha256/94fa3b33d14e0b61a16ebefe54b16c4df055eac5bdb67120cce1061e4f0f205b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/event-record-view/EventRecordView.schema.json",
         "sha256": "94fa3b33d14e0b61a16ebefe54b16c4df055eac5bdb67120cce1061e4f0f205b"
       },
@@ -677,7 +677,7 @@
       "source": "src/artifacts/sha256/e7bb87af12249ab009d55d32f995c41ca6d3ac3aec152a8e8fffe520dbbca0e8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/EventsExplanation.schema.json",
         "sha256": "e7bb87af12249ab009d55d32f995c41ca6d3ac3aec152a8e8fffe520dbbca0e8"
       },
@@ -731,7 +731,7 @@
       "source": "src/artifacts/sha256/ea3e859161f961767bc44b463a025feefc17662dd31fa7ba4c67f71b0188f1bc.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -749,7 +749,7 @@
       "source": "src/artifacts/sha256/2558b4e570b95f18d79f2f0fe45830b05a49ceba0ccd2fc18d5722b83fd1f4fb.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -767,7 +767,7 @@
       "source": "src/artifacts/sha256/5a462c0d71a2ad2341ad27aff5fda01e39f2539376a797a8668e4108d120cfb3.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/LifecycleExplanation.schema.json",
         "sha256": "5a462c0d71a2ad2341ad27aff5fda01e39f2539376a797a8668e4108d120cfb3"
       },
@@ -893,7 +893,7 @@
       "source": "src/artifacts/sha256/8b759e11301ca05eadb951aff39dfbb31b05481e68d222b4237c66661edc06f1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg-mcp/src/schema.rs",
         "sha256": "02721c0057d05bac2693da934606637fb04d684f39663e63436279e97de2021b"
       },
@@ -911,7 +911,7 @@
       "source": "src/artifacts/sha256/b7268d94873cd2879900201b8febbb93f51839e0f2b82cbc745c12f2003199d8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -929,7 +929,7 @@
       "source": "src/artifacts/sha256/ed6f93c223567aaa02f713c7a547704923525409bfb4a8bc5aac28b1c8bbaebb.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/ModelExplanation.schema.json",
         "sha256": "ed6f93c223567aaa02f713c7a547704923525409bfb4a8bc5aac28b1c8bbaebb"
       },
@@ -1037,7 +1037,7 @@
       "source": "src/artifacts/sha256/cb8340be99aeaaf8579e4ca424a16793eb49c248b5a0f843ac4d8b5a2a7f0fca.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -1073,7 +1073,7 @@
       "source": "src/artifacts/sha256/ab7f57a35e76143a672c74a22f08fc956a4acde627202577168be06715ae5b42.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg/src/schema.rs",
         "sha256": "b5be3c0e0c43e05179fa216aaa03239cd3d9fbdabc4614c2cb1300e5b0995079"
       },
@@ -1127,7 +1127,7 @@
       "source": "src/artifacts/sha256/9eb3c63a0ac64856aceb6c6ecfdc45f696cb65ecec824f1c67a1c8f3aabbdefb.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg/src/schema.rs",
         "sha256": "b5be3c0e0c43e05179fa216aaa03239cd3d9fbdabc4614c2cb1300e5b0995079"
       },
@@ -1163,7 +1163,7 @@
       "source": "src/artifacts/sha256/fd17c21bc7c04d687c9b1d34d89704abdeeee0dc3d4e060fcf0269632f9b5027.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/ProposalsExplanation.schema.json",
         "sha256": "fd17c21bc7c04d687c9b1d34d89704abdeeee0dc3d4e060fcf0269632f9b5027"
       },
@@ -1235,7 +1235,7 @@
       "source": "src/artifacts/sha256/03fbba1436ced7bc396b62ed41701debb9b2f2be70b201e94baa8ae506fc903f.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/QueriesExplanation.schema.json",
         "sha256": "03fbba1436ced7bc396b62ed41701debb9b2f2be70b201e94baa8ae506fc903f"
       },
@@ -1289,7 +1289,7 @@
       "source": "src/artifacts/sha256/7009f1c4301a93861873dd849b7abbc1193637a2ac2c84fd9b2fbfcd52378e01.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg-review/src/schema.rs",
         "sha256": "3e09371f8fea57dbf2579279d282beb76f18772a6cc9e5fc9fbfa3030e9c1b7f"
       },
@@ -1307,7 +1307,7 @@
       "source": "src/artifacts/sha256/29b8e682b53561112a333086ae8f8015cfa261ac5d1feba893a25acdc2672a3a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/breg/contracts/explain/RoutesExplanation.schema.json",
         "sha256": "29b8e682b53561112a333086ae8f8015cfa261ac5d1feba893a25acdc2672a3a"
       },
@@ -1361,7 +1361,7 @@
       "source": "src/artifacts/sha256/90007227c20e14ebca23d4a0e4436a2e6c75270128007a04c11a7ac7defda129.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-breg/src/schema.rs",
         "sha256": "b5be3c0e0c43e05179fa216aaa03239cd3d9fbdabc4614c2cb1300e5b0995079"
       },
@@ -1397,7 +1397,7 @@
       "source": "src/artifacts/sha256/598f916ebbe176797484afdd5d55165e6567d39bd0094b6876e5419908e0b78c.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-bregctl/src/tool_schema.rs",
         "sha256": "d9192db9db98a1242472bbc5002b6998a3dec17dfb05d7fbd2068d1353a52684"
       },
@@ -1631,7 +1631,7 @@
       "source": "src/artifacts/sha256/56bf2b6b2126b58a4055f51f2b555a18c40aa1e5052b9ed0e281980850dd16bd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-casework-core/src/schema.rs",
         "sha256": "39c79fc10c8264f427a8a961d8e96345fd5f3f9c6fa47a8c30451d12d3d2f893"
       },
@@ -1667,7 +1667,7 @@
       "source": "src/artifacts/sha256/3fef758cd53950ea9cef953dca6c2364188eddff2978695c70fd88237d451ece.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-casework-core/src/schema.rs",
         "sha256": "39c79fc10c8264f427a8a961d8e96345fd5f3f9c6fa47a8c30451d12d3d2f893"
       },
@@ -1757,7 +1757,7 @@
       "source": "src/artifacts/sha256/5aa0040303818b372be8e441d23c7c189df172433ed4f9318377861ca245f4e2.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-casework-core/src/schema.rs",
         "sha256": "39c79fc10c8264f427a8a961d8e96345fd5f3f9c6fa47a8c30451d12d3d2f893"
       },
@@ -1793,7 +1793,7 @@
       "source": "src/artifacts/sha256/824745f45da3962953d25199879033ea588af0cbf3abf912ad70d811f4339379.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/casework/scripts/generate_cli_schemas.py",
         "sha256": "1af0958150a6476245c5019f6bc55ae2b3fbe87e88b43900bb75cac4786f0674"
       },
@@ -1865,7 +1865,7 @@
       "source": "src/artifacts/sha256/95b06e38f6c2d7db82cc1aadab9679d6b452b5033249d7b361af1a0bc0948b18.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-casework/src/schema.rs",
         "sha256": "2d50495ffb89999ba6374981a1986bab287708d923c702192cdecee1c38d4268"
       },
@@ -2009,7 +2009,7 @@
       "source": "src/artifacts/sha256/d446bec49ce7756a64fa66c1543750d2fb5656ddb8cb2a1078a6f735d0645322.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-coordinator/src/scenarios.rs",
         "sha256": "d5c14cf1e31c4de08702f9f1629b64c31ffbcd566be7ca0f8de1bc9b6340617a"
       },
@@ -2045,7 +2045,7 @@
       "source": "src/artifacts/sha256/47b6973068b0150a85b64fff69b68b300045c2b2660b2216cf21f98966b410d8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-coordinator/src/authoring.rs",
         "sha256": "5c82c742fbf3c19713b47f87bd79be97e63120f4390f3cb72fe2d84b596a72b6"
       },
@@ -2081,7 +2081,7 @@
       "source": "src/artifacts/sha256/f750a01949e0c74e1d4be23df23d8c78be2e561f1017ae6cbf9b5b8b15ec5128.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-coordinator/src/runtime.rs",
         "sha256": "ed75c3f4c669b6149964af160b3b79f933fe59c46cca830ee1af549b4c69bd22"
       },
@@ -2135,7 +2135,7 @@
       "source": "src/artifacts/sha256/7b9c48064e0df043960bd33b1395d1b70fc53b1d56a1106706acf48cc0ad9531.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/discovery/schemas/evidence-mapping.schema.json",
         "sha256": "7b9c48064e0df043960bd33b1395d1b70fc53b1d56a1106706acf48cc0ad9531"
       },
@@ -2171,7 +2171,7 @@
       "source": "src/artifacts/sha256/42733df39cbeadd022f5f8d2c8dfc61135aa914bcf5be2ae1d6896acab510996.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/discovery/schemas/index.schema.json",
         "sha256": "42733df39cbeadd022f5f8d2c8dfc61135aa914bcf5be2ae1d6896acab510996"
       },
@@ -2207,7 +2207,7 @@
       "source": "src/artifacts/sha256/583f56de6adced11b979fc1daa36ff4cba935358b9dbb50f0701d527d02f448e.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/discovery/schemas/origins.schema.json",
         "sha256": "583f56de6adced11b979fc1daa36ff4cba935358b9dbb50f0701d527d02f448e"
       },
@@ -2243,7 +2243,7 @@
       "source": "src/artifacts/sha256/6d3c686984b80ec5f3d58d8087822d26897271671d8610472ce3588c30151594.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/discovery/schemas/runtime.schema.json",
         "sha256": "6d3c686984b80ec5f3d58d8087822d26897271671d8610472ce3588c30151594"
       },
@@ -2279,7 +2279,7 @@
       "source": "src/artifacts/sha256/dc7d339a46f7450b1c158e7c5bce237f3c1c5ea54a03c1b3fa3e53cb54a1c4a1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-documents/src/schema.rs",
         "sha256": "a6a9376ed04286fa8798dc5b48f7a86351080e069d6efa9ea9858984aac88b2c"
       },
@@ -2297,7 +2297,7 @@
       "source": "src/artifacts/sha256/d341927b2bb9a139cebe16a2edff9acaf6b069c9863b6f6f12108be6e4cd0731.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-documents/src/schema.rs",
         "sha256": "a6a9376ed04286fa8798dc5b48f7a86351080e069d6efa9ea9858984aac88b2c"
       },
@@ -2315,7 +2315,7 @@
       "source": "src/artifacts/sha256/02988cabcddaa2560bc4efae9d8ad45bbc800fb2be14abfbb59533112e1c892a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-documents/src/schema.rs",
         "sha256": "a6a9376ed04286fa8798dc5b48f7a86351080e069d6efa9ea9858984aac88b2c"
       },
@@ -2333,7 +2333,7 @@
       "source": "src/artifacts/sha256/2e63a41bad5eeaba48694f601aaa40378fde6e25d8c181f7690227c5d7ad7d93.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-documents/src/schema.rs",
         "sha256": "a6a9376ed04286fa8798dc5b48f7a86351080e069d6efa9ea9858984aac88b2c"
       },
@@ -2351,7 +2351,7 @@
       "source": "src/artifacts/sha256/493af8d7b9a450903138e999f63142e128807e50cfb7a27f429269b50cc013d2.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-documents/src/schema.rs",
         "sha256": "a6a9376ed04286fa8798dc5b48f7a86351080e069d6efa9ea9858984aac88b2c"
       },
@@ -2369,7 +2369,7 @@
       "source": "src/artifacts/sha256/5fd729f00c7942e6422b726a75b02d931218c416a1caffdfb7b129fd8ff22c4c.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2423,7 +2423,7 @@
       "source": "src/artifacts/sha256/f744e642ffc013fd740a0cf29758fb55cdbc7a32e643171a5e27ebdc8d1ea87b.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/evidence/contracts/bundle.schema.yaml",
         "sha256": "f744e642ffc013fd740a0cf29758fb55cdbc7a32e643171a5e27ebdc8d1ea87b"
       },
@@ -2442,7 +2442,7 @@
       "source": "src/artifacts/sha256/777f3b0aaf8129b9beacba85c188dce0b7aa841fe459c9ee517253eb49c7dc53.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-client/src/schema.rs",
         "sha256": "98fb9a75e176849d41c4545940fcc06e2e4911e89decba0ba1c685d88de5a341"
       },
@@ -2460,7 +2460,7 @@
       "source": "src/artifacts/sha256/fdad2c2932c02034b4597e34a705114f8850bb1ff8f8d25922b3af5cb936c142.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-client/src/schema.rs",
         "sha256": "98fb9a75e176849d41c4545940fcc06e2e4911e89decba0ba1c685d88de5a341"
       },
@@ -2478,7 +2478,7 @@
       "source": "src/artifacts/sha256/40bcd324e95b83dac134192ef7c807f14917fdac40e4ab15431db1dce65c0507.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence/src/schema.rs",
         "sha256": "3c98abcc207f41562114e02f35443ffd4cbd7d4c1227b9f3e1b9dc507ecd1f52"
       },
@@ -2514,7 +2514,7 @@
       "source": "src/artifacts/sha256/0f8f2332533c8577677e7a53f62a0ac400c08233f13ced03e168331d8058c2c8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence/src/schema.rs",
         "sha256": "3c98abcc207f41562114e02f35443ffd4cbd7d4c1227b9f3e1b9dc507ecd1f52"
       },
@@ -2532,7 +2532,7 @@
       "source": "src/artifacts/sha256/c731a74bea9e4d649dd2e0d074e20a10e617c6ef844ec6f8223fae78b3f0b28d.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/evidence/contracts/holder-bound-verification-policy.schema.yaml",
         "sha256": "c731a74bea9e4d649dd2e0d074e20a10e617c6ef844ec6f8223fae78b3f0b28d"
       },
@@ -2551,7 +2551,7 @@
       "source": "src/artifacts/sha256/761a6a1300c328344666ebacdb7c811deefd80ed293e9bc4c0adea3cd435b9c5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2569,7 +2569,7 @@
       "source": "src/artifacts/sha256/9648aced227106dbfddecbc2acf7fc43d538948f4a9c002b72840cf284f33b43.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-oid4vci/src/schema.rs",
         "sha256": "c5961b898a660417c39ce3a0552c53bfc397fe269588a3971f51214264e2ff0d"
       },
@@ -2587,7 +2587,7 @@
       "source": "src/artifacts/sha256/bdb0e2b0ab0b4a23b7df12d643da1d7269049076c01986b317639f92b8be78eb.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-oid4vp/src/schema.rs",
         "sha256": "b1129ebae14366ae175246d9da6223e957ee19a4ebb57e69706621b982378031"
       },
@@ -2605,7 +2605,7 @@
       "source": "src/artifacts/sha256/da730f25e370c6d9cbf4dd5755f6a32c5c65c60d07d9af4a04bf10f8ff155266.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2641,7 +2641,7 @@
       "source": "src/artifacts/sha256/8e2da600ecffd806323c4a59e83091e626afb392e9c9470dcd7f4a09c9cd2e6b.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/evidence/contracts/runtime.schema.yaml",
         "sha256": "8e2da600ecffd806323c4a59e83091e626afb392e9c9470dcd7f4a09c9cd2e6b"
       },
@@ -2697,7 +2697,7 @@
       "source": "src/artifacts/sha256/8ebfd8d54b92be742595c6bc1d4a71a570ae04ab80e85d0d276522f0967ab7bf.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2733,7 +2733,7 @@
       "source": "src/artifacts/sha256/961639d976875967842004e6e98a0b3e41a7ebd4612f4f7b55aed602ba2a4fe7.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2751,7 +2751,7 @@
       "source": "src/artifacts/sha256/68f5b04941f700dd39922cdbe2c547713b4d22a1cb882c9d50303f38a3ec4e9f.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2805,7 +2805,7 @@
       "source": "src/artifacts/sha256/d5f019890eabf12061f2700df8925743f71ee7bf6d8127d5c2ed121fb14e0583.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-evidence-authoring/src/schema.rs",
         "sha256": "62464b27cb80552652f785f820ed3655cc9d48aa65dba30dcaea5696c5e79f70"
       },
@@ -2823,7 +2823,7 @@
       "source": "src/artifacts/sha256/d54c2e60d478680238197bd57d5d5baf83975cf6f30a359d0d331d31f333495f.yaml",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/evidence/contracts/verification-policy.schema.yaml",
         "sha256": "d54c2e60d478680238197bd57d5d5baf83975cf6f30a359d0d331d31f333495f"
       },
@@ -2842,7 +2842,7 @@
       "source": "src/artifacts/sha256/e45632976b2436dc468805b78e6ac35d4cb05340b260370d011eee68fcf28c5d.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/identifiers/contracts/catalog.v1.schema.json",
         "sha256": "e45632976b2436dc468805b78e6ac35d4cb05340b260370d011eee68fcf28c5d"
       },
@@ -2860,7 +2860,7 @@
       "source": "src/artifacts/sha256/9342b3be6c4d7f8cbade9adb0e23c5ccef7fcd783e7a5a071e2c4d539c8ffcb6.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-manifest-cli/src/schema.rs",
         "sha256": "e45bdf4ca0bd37e855daea721e83040321d8bc03f4280cd4e77d0e33eeaff807"
       },
@@ -2878,7 +2878,7 @@
       "source": "src/artifacts/sha256/553d09e827b831d23fe712b6dd21cc5b92cdeca8d80a03a88ae68a6ca695a8c0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-manifest-cli/src/schema.rs",
         "sha256": "e45bdf4ca0bd37e855daea721e83040321d8bc03f4280cd4e77d0e33eeaff807"
       },
@@ -2896,7 +2896,7 @@
       "source": "src/artifacts/sha256/b60536fb11b4167cffabbe49770dce00321b9b5d4a9f9461ff5a2bd1926adf35.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-messaging/src/schema.rs",
         "sha256": "5e58191869e1be749bd5d07aa9236975835ff0430cafa999d1306da92b4b8900"
       },
@@ -2914,7 +2914,7 @@
       "source": "src/artifacts/sha256/06439b2e8b23831f90676f4103605a1fc7e79e34f9e8935023cf173e122934de.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-messaging/src/schema.rs",
         "sha256": "5e58191869e1be749bd5d07aa9236975835ff0430cafa999d1306da92b4b8900"
       },
@@ -2932,7 +2932,7 @@
       "source": "src/artifacts/sha256/f950af9d9b58006890d657dfd910722ec268e71b9beabc18eede9ab521d0b85a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-messaging/src/schema.rs",
         "sha256": "5e58191869e1be749bd5d07aa9236975835ff0430cafa999d1306da92b4b8900"
       },
@@ -2950,7 +2950,7 @@
       "source": "src/artifacts/sha256/5d99a71fc7fb00d3d4f6f4ffc4f6399570e60497e53a080cd571fc0ef3bd0d42.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-messaging/src/schema.rs",
         "sha256": "5e58191869e1be749bd5d07aa9236975835ff0430cafa999d1306da92b4b8900"
       },
@@ -2968,7 +2968,7 @@
       "source": "src/artifacts/sha256/3fa0953ce1c3effc0a35c61e5c93d484d5b948e5f64478999c6ea671e588b3d1.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-platform-yaml/src/check_acceptances.rs",
         "sha256": "9f01dd394d730e590710e430baf1928ee3e02bb52c1d3ab53b41e447ac692fd2"
       },
@@ -2986,7 +2986,7 @@
       "source": "src/artifacts/sha256/c0ceb9cbec8393e03e125d10b4d512107bc120c7b5d31398cfd9256c78a49aee.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-cli-api/src/schema.rs",
         "sha256": "78e2cceb547c9691ee7636d8d3527aebde5a54570fa69c2fbced8b3583f561b1"
       },
@@ -3004,7 +3004,7 @@
       "source": "src/artifacts/sha256/35c0369ec35cf11b3cab6a861b60eb59cff838e328098497f47f627aaadd22cc.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-cli-api/src/schema.rs",
         "sha256": "78e2cceb547c9691ee7636d8d3527aebde5a54570fa69c2fbced8b3583f561b1"
       },
@@ -3022,7 +3022,7 @@
       "source": "src/artifacts/sha256/45e4716d1ffffd3f749678db54a36c2a82be817c19e8b8271c0e460f896e7064.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-platform-provision/src/cli.rs",
         "sha256": "3a6084dd1408095fa804177ab3fc7deb09364c781fece96212caaa807da39ffd"
       },
@@ -3040,7 +3040,7 @@
       "source": "src/artifacts/sha256/6805a87703c709c87685e799ea7207899732ff456290e657dc7c31a4ff0d43bc.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-platform-config/src/connections.rs",
         "sha256": "ffe7eca2b902a306099abdabc3876c25a217a2bacb6c7246458313386bc82cad"
       },
@@ -3058,7 +3058,7 @@
       "source": "src/artifacts/sha256/8690751bcd857e960e668a74e5d4999f8bf02fd91a7cca201c05d1befdecd633.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-platform-config/src/connections.rs",
         "sha256": "ffe7eca2b902a306099abdabc3876c25a217a2bacb6c7246458313386bc82cad"
       },
@@ -3076,7 +3076,7 @@
       "source": "src/artifacts/sha256/7803d9cfd2a01b40d5187d13a1ff4e10c313f3af3e754df0192ef006ae5f07a5.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
         "sha256": "a2bc8ea92ec68b26fa97bb93b317b26a874fce0f5f72d641a1ba3ac2a137e1c3"
       },
@@ -3094,7 +3094,7 @@
       "source": "src/artifacts/sha256/c347ed37907da3fbef25720354b8042c3ce8477437c4a38b81ce2aa718c0b96c.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
         "sha256": "a2bc8ea92ec68b26fa97bb93b317b26a874fce0f5f72d641a1ba3ac2a137e1c3"
       },
@@ -3112,7 +3112,7 @@
       "source": "src/artifacts/sha256/120bba15f3f28002e3115670dbd59318e7861d91dc027bc188e14f3eaaa3c21b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
         "sha256": "a2bc8ea92ec68b26fa97bb93b317b26a874fce0f5f72d641a1ba3ac2a137e1c3"
       },
@@ -3130,7 +3130,7 @@
       "source": "src/artifacts/sha256/ea22c026fe461327a97b37dd2534b78255570b7df9bd75772b31f386a8e883ca.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-mcp/src/schema.rs",
         "sha256": "4fa0f77b79f64c26959d72167d0f7393eb164a826cfa0af7d6b166bf0fa58b1e"
       },
@@ -3148,7 +3148,7 @@
       "source": "src/artifacts/sha256/a0d0429e5fbd348f029607c9f6ef6c945a04001ff1d6dc2e86eea237d74674b7.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-rstack/src/cli.rs",
         "sha256": "cc28c6721ad1ef689c9ff04aea4765dbff600b7f7c5ab71da22a3ed0783d5185"
       },
@@ -3166,7 +3166,7 @@
       "source": "src/artifacts/sha256/9adede0f4bf2fd92782578076472870bcb15fab170b51f89ee4f7dc7dc2d37a2.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-session/src/schema.rs",
         "sha256": "c8c55d6f685a2e0489c121c6939bb6212f2318b70edbdedf274e84021c6b475f"
       },
@@ -3184,7 +3184,7 @@
       "source": "src/artifacts/sha256/bbc0517ab9a33383dea11c5c5ff5495019da24ea94b14b5a427cbc5dc78477af.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-session/src/schema.rs",
         "sha256": "c8c55d6f685a2e0489c121c6939bb6212f2318b70edbdedf274e84021c6b475f"
       },
@@ -3202,7 +3202,7 @@
       "source": "src/artifacts/sha256/cc596239277be2a97b9027e6cd3b4501c8e6e2759a67cd34dad4931c0d2997d0.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
         "sha256": "a2bc8ea92ec68b26fa97bb93b317b26a874fce0f5f72d641a1ba3ac2a137e1c3"
       },
@@ -3220,7 +3220,7 @@
       "source": "src/artifacts/sha256/549d515d31b2b193a6860c8e31f2bab54276721a407696fa14f38ee2f6716dba.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "products/registry-record/schema/registry-record-v1.schema.json",
         "sha256": "549d515d31b2b193a6860c8e31f2bab54276721a407696fa14f38ee2f6716dba"
       },
@@ -3364,7 +3364,7 @@
       "source": "src/artifacts/sha256/f511f546980251198954678790b986a5aa2cb4f037bd463f20531b8c9736d28b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-render/src/schema.rs",
         "sha256": "0e9c23efaea52489f1757d21bfa31936b572d4ab99f6ed0c5e5dfb030a374354"
       },
@@ -3382,7 +3382,7 @@
       "source": "src/artifacts/sha256/4fa267291f742eab477f9874ec79ce4f8a9cf2cb7455fc5f1cdafc3f169e782b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-render/src/schema.rs",
         "sha256": "0e9c23efaea52489f1757d21bfa31936b572d4ab99f6ed0c5e5dfb030a374354"
       },
@@ -3400,7 +3400,7 @@
       "source": "src/artifacts/sha256/dafaa6af320cc798dd0f62c1647381f0666c1e0ddfcc6d9f5b948a670d5caadd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-render/src/schema.rs",
         "sha256": "0e9c23efaea52489f1757d21bfa31936b572d4ab99f6ed0c5e5dfb030a374354"
       },
@@ -3418,7 +3418,7 @@
       "source": "src/artifacts/sha256/1fac426d998860e1eee05c4508340d063e83325ea25f4c795dad94539842b10a.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-rstack-dev/src/schema.rs",
         "sha256": "2b59beddda31e056f775b8cde4256eeeace76bc9a01c0df3b3cbff3197e9a503"
       },
@@ -3436,7 +3436,7 @@
       "source": "src/artifacts/sha256/808942cc30ccebb6c23d79f73092490b988dd63b8d818452558db83f632e07fd.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-thunderid-tooling/src/schema.rs",
         "sha256": "a2bc8ea92ec68b26fa97bb93b317b26a874fce0f5f72d641a1ba3ac2a137e1c3"
       },
@@ -3454,7 +3454,7 @@
       "source": "src/artifacts/sha256/4e933255a3d9e913972661164f86dafda9aad635d1da2f76c93175bbe0506416.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-rstack-dev/src/schema.rs",
         "sha256": "2b59beddda31e056f775b8cde4256eeeace76bc9a01c0df3b3cbff3197e9a503"
       },
@@ -3490,7 +3490,7 @@
       "source": "src/artifacts/sha256/bdbefc871b9090c195a0dfa26f188bb69617462a37f57c66436f8a5ac6902293.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-rstack-dev/src/schema.rs",
         "sha256": "2b59beddda31e056f775b8cde4256eeeace76bc9a01c0df3b3cbff3197e9a503"
       },
@@ -3508,7 +3508,7 @@
       "source": "src/artifacts/sha256/8b7da475c7231609f485d747244eb0e289fbab1edd15b5e7cb64451ad55c94ae.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-scheduling-core/src/schema.rs",
         "sha256": "7b0439b0479c783a02f1a2b4bd0633fe8440b8b015ca7c8978668f5a988ca1cc"
       },
@@ -3526,7 +3526,7 @@
       "source": "src/artifacts/sha256/5d8042c2ca29ac275c541248e4c34246c9add5a457af726db560ce232da7b69b.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-scheduling-core/src/schema.rs",
         "sha256": "7b0439b0479c783a02f1a2b4bd0633fe8440b8b015ca7c8978668f5a988ca1cc"
       },
@@ -3544,7 +3544,7 @@
       "source": "src/artifacts/sha256/77ab388672f3d58275b278a94ebdddcf24828565af707f6720646cf1e09608e8.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-scheduling-core/src/schema.rs",
         "sha256": "7b0439b0479c783a02f1a2b4bd0633fe8440b8b015ca7c8978668f5a988ca1cc"
       },
@@ -3562,7 +3562,7 @@
       "source": "src/artifacts/sha256/cbcef9c994e7f822c5b3385ed621777cbb1dc27467852943d18ecee04f965839.json",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "a24f02023921d498158f0e3c8f5a0184e1ce80e6",
+        "commit": "cd58a65deb1fd12139ee0542aaa2d723f654d432",
         "path": "crates/registry-scheduling/src/schema.rs",
         "sha256": "d4bf75699e0ca96ec574975f10d6794f4e05c0a9cfca4fdcd7915dd1d7921c2d"
       },
