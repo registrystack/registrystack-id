@@ -1,0 +1,1098 @@
+{
+  "$defs": {
+    "AccessTokenType": {
+      "description": "The access-token type an issuer entry admits.",
+      "oneOf": [
+        {
+          "const": "at+jwt",
+          "description": "RFC 9068 access tokens, typed `at+jwt` or `application/at+jwt`.",
+          "type": "string"
+        },
+        {
+          "const": "JWT",
+          "description": "Access tokens typed `JWT`, from a provider that does not type them\n`at+jwt`. An ID token stays refused.",
+          "type": "string"
+        }
+      ]
+    },
+    "AuditConfig": {
+      "additionalProperties": false,
+      "description": "Where the audit journal is written and the key its hashes are made with.",
+      "properties": {
+        "destination": {
+          "$ref": "#/$defs/AuditDestinationKind",
+          "default": "file",
+          "description": "Where audit entries go: a rotated `file` (the default) or `stdout`."
+        },
+        "hashKeyCustody": {
+          "$ref": "#/$defs/AuditKeyCustody",
+          "description": "Who provisioned the key. Absent means `operator-provisioned`.\n`development-generated` marks a key a development tool made.",
+          "x-registry-development-only": [
+            "platform.posture.generated-audit-key"
+          ]
+        },
+        "hashKeyRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the audit hash key."
+        },
+        "path": {
+          "description": "The absolute path of the active audit file, for `destination: file`.",
+          "pattern": "^/",
+          "type": "string"
+        },
+        "retentionDays": {
+          "description": "How many days a sealed audit file is kept, for `destination: file`;\n90 when omitted.",
+          "format": "uint32",
+          "maximum": 36500,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "rotateBytes": {
+          "description": "The size at which the active file is sealed and a new one begun,\nfor `destination: file`; 100 MiB when omitted.",
+          "format": "uint64",
+          "maximum": 4294967295,
+          "minimum": 1048576,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hashKeyRef"
+      ],
+      "type": "object"
+    },
+    "AuditDestinationKind": {
+      "description": "The configured audit destination kind, as written in product configuration.",
+      "oneOf": [
+        {
+          "const": "file",
+          "description": "Durable, rotated JSON Lines file.",
+          "type": "string"
+        },
+        {
+          "const": "stdout",
+          "description": "One JSON line per entry on standard output, flushed per entry.",
+          "type": "string"
+        }
+      ]
+    },
+    "AuditKeyCustody": {
+      "description": "Who provisioned the audit hash key.",
+      "oneOf": [
+        {
+          "const": "operator-provisioned",
+          "description": "The operator provisioned the key.",
+          "type": "string"
+        },
+        {
+          "const": "development-generated",
+          "description": "A development tool generated the key.",
+          "type": "string"
+        }
+      ]
+    },
+    "AuthenticationConfig": {
+      "additionalProperties": false,
+      "properties": {
+        "oidc": {
+          "$ref": "#/$defs/OidcConfig"
+        }
+      },
+      "required": [
+        "oidc"
+      ],
+      "type": "object"
+    },
+    "CleanupConfig": {
+      "additionalProperties": false,
+      "description": "Erasure of the bytes of documents whose custodian asked for their\nremoval.",
+      "properties": {
+        "erasure": {
+          "$ref": "#/$defs/Erasure"
+        }
+      },
+      "required": [
+        "erasure"
+      ],
+      "type": "object"
+    },
+    "ContentVerificationConfig": {
+      "description": "The content verifier every document version passes before it becomes\nreleasable.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "An HTTP verifier the runtime asks about each document version.",
+          "properties": {
+            "attemptTimeoutMilliseconds": {
+              "default": 10000,
+              "description": "The longest one verification attempt may run, body included.\nOmitted, 10000.",
+              "format": "uint64",
+              "maximum": 60000,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "authorizationRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "policyId": {
+              "description": "Non-secret identity of the external scanner and its rules generation.",
+              "maxLength": 128,
+              "minLength": 1,
+              "pattern": "^[\\x21-\\x7E]+$",
+              "type": "string"
+            },
+            "type": {
+              "const": "http",
+              "type": "string"
+            },
+            "url": {
+              "$ref": "#/$defs/Url",
+              "description": "The URL the content is posted to. It is `https`; `http` is accepted\nonly for a loopback host, for local development."
+            }
+          },
+          "required": [
+            "type",
+            "url",
+            "authorizationRef",
+            "policyId"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "No verifier, accepted only when the process declares development.\nEvery finalized version is recorded as\napproved under the `disabled` verifier binding.",
+          "properties": {
+            "type": {
+              "const": "disabled",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "DatabaseConfig": {
+      "additionalProperties": false,
+      "description": "The PostgreSQL connection a stateful runtime uses. Both URLs are secret\nreferences and may name the same secret.",
+      "properties": {
+        "caBundleRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
+        },
+        "migrationUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the migration connection URL."
+        },
+        "runtimeUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the least-privileged runtime connection URL."
+        },
+        "transport": {
+          "$ref": "#/$defs/DatabaseTransport",
+          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
+          "x-registry-development-only": [
+            "platform.posture.database-private-plaintext"
+          ]
+        }
+      },
+      "required": [
+        "runtimeUrlRef",
+        "migrationUrlRef"
+      ],
+      "type": "object"
+    },
+    "DatabaseTransport": {
+      "description": "How a PostgreSQL connection is protected.",
+      "oneOf": [
+        {
+          "const": "verified-tls",
+          "description": "TLS with verification. `caBundleRef` is optional.",
+          "type": "string"
+        },
+        {
+          "const": "loopback-plaintext",
+          "description": "No TLS. Every host must be a Unix socket, a numeric loopback address\nor `localhost`.",
+          "type": "string"
+        },
+        {
+          "const": "private-network-plaintext",
+          "description": "No TLS, in development only. Every host must also be loopback, a\nsocket, a private IPv4 address (RFC 1918), an IPv6 unique local\naddress (`fc00::/7`), or a name that resolves only to such addresses.",
+          "type": "string"
+        }
+      ]
+    },
+    "DeclaredActorKind": {
+      "description": "An actor kind an operator declares for a caller.",
+      "enum": [
+        "human",
+        "agent",
+        "service"
+      ],
+      "type": "string"
+    },
+    "DestinationTransport": {
+      "description": "How an outbound destination is reached.",
+      "oneOf": [
+        {
+          "const": "verified-tls",
+          "description": "https, with verification. Private addresses are admitted only inside\n`allowedPrivateCidrs`.",
+          "type": "string"
+        },
+        {
+          "const": "loopback-plaintext",
+          "description": "http to `localhost` or a loopback address literal.",
+          "type": "string"
+        },
+        {
+          "const": "private-network-plaintext",
+          "description": "http to addresses that all lie inside `allowedPrivateCidrs`. The\nranges must not be empty.",
+          "type": "string"
+        }
+      ]
+    },
+    "DestinationsConfig": {
+      "additionalProperties": false,
+      "description": "Where the project's hooks deliver, by destination id.",
+      "properties": {
+        "hooks": {
+          "additionalProperties": {
+            "$ref": "#/$defs/UrlHookDestinationConfig"
+          },
+          "default": {},
+          "description": "Logical URL hook destinations. The project names only these ids; the\nURL, signing key, and delivery budget stay deployment-owned. At most\n128 are bound, each keyed by a local identifier.",
+          "maxProperties": 128,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        }
+      },
+      "type": "object"
+    },
+    "Digest": {
+      "description": "A SHA-256 digest: `sha256:` followed by 64 lowercase hex digits.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
+    "EnvironmentSecretProviderConfig": {
+      "additionalProperties": false,
+      "description": "The environment secret provider. It takes no settings.",
+      "type": "object"
+    },
+    "Erasure": {
+      "description": "Whether erasure work runs. `paused` stops every erasure and the sweep\nof orphaned objects; a removal request still stops release at once, and\nlapsed uploads are still expired.",
+      "enum": [
+        "active",
+        "paused"
+      ],
+      "type": "string"
+    },
+    "ExternalId": {
+      "description": "An identifier another system issues, written exactly as its issuer gives it.",
+      "maxLength": 512,
+      "minLength": 1,
+      "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
+      "type": "string"
+    },
+    "FileSecretProviderConfig": {
+      "additionalProperties": false,
+      "description": "The file secret provider.",
+      "properties": {
+        "mountPolicy": {
+          "$ref": "#/$defs/SecretMountPolicy",
+          "description": "`compose-native` also accepts a root-owned regular file with one hard\nlink and mode exactly 0444, the shape of a Docker Compose secret mount.\nEvery user in the container can read such a file. Startup and `check`\nreport this explicit production setting. Without it, only the file\nshapes `root` describes are accepted.",
+          "x-registry-explicit-production": [
+            "platform.posture.compose-native-secret-mount"
+          ]
+        },
+        "root": {
+          "description": "Absolute directory holding one file per secret. A name may be a\nrelative link that stays below this directory, through at most 8 links.\nThe file it reaches must be a regular file with one hard link, owned by\nthe runtime user with mode 0400 or 0600, or owned by root with no\naccess beyond group read (0440 or 0640) when the runtime is not root.\nA process that declared development loads a file with looser read or\nmode bits and logs a warning. A public document, such as a static JWKS\nor a CA bundle, may also be readable by group and others.",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root"
+      ],
+      "type": "object"
+    },
+    "IssuerActorKind": {
+      "$ref": "#/$defs/DeclaredActorKind",
+      "description": "The kind every token from one issuer is treated as."
+    },
+    "IssuerConfig": {
+      "additionalProperties": false,
+      "description": "One issuer the Document Store accepts access tokens from: the shared\ncaller-issuer members and the assertion authorities each client may\nexchange from.\n\n`allowedClients` is `from-package` for the requester clients of the\nproject's access profiles, or a list. Every access profile resolves its\ncaller from the matched client, so the admitted set is never empty and\n`unrestricted` is refused. A client belongs to one issuer, and the lists of\nall entries together cover every client a profile names.",
+      "properties": {
+        "accessTokenType": {
+          "$ref": "#/$defs/AccessTokenType",
+          "default": "at+jwt",
+          "description": "The access-token type the entry admits. Absent reads `at+jwt`.",
+          "x-registry-explicit-production": [
+            "platform.posture.jwt-access-token"
+          ]
+        },
+        "actorKind": {
+          "$ref": "#/$defs/IssuerActorKind",
+          "description": "The kind every token from this issuer is treated as. Absent declares\nnone.",
+          "x-registry-explicit-production": [
+            "platform.posture.issuer-actor-kind"
+          ]
+        },
+        "allowInsecureHttp": {
+          "default": false,
+          "description": "Permit plain HTTP beyond loopback to the configured issuer and to a\nJWKS URI declared in configuration. Loopback needs no setting. The\nvalue `true` is a development-only setting: the loader records it, and\nproduction refuses it.",
+          "type": "boolean",
+          "x-registry-development-only": [
+            "platform.posture.insecure-issuer-http"
+          ]
+        },
+        "allowedClients": {
+          "description": "The clients whose access tokens this issuer admits. Required in every\nentry: `from-package` admits the requester clients of the package's access\nprofiles, and a list of at least one distinct client admits those clients.\nA client belongs to one issuer, and the lists of all entries together must\ncover every client a profile names. An omitted or empty list, an empty or\nrepeated client, and `unrestricted` are refused.",
+          "oneOf": [
+            {
+              "const": "from-package",
+              "type": "string"
+            },
+            {
+              "items": {
+                "minLength": 1,
+                "type": "string"
+              },
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            }
+          ]
+        },
+        "assertionIssuers": {
+          "additionalProperties": {
+            "items": {
+              "maxLength": 512,
+              "minLength": 1,
+              "type": "string"
+            },
+            "maxItems": 16,
+            "minItems": 1,
+            "type": "array",
+            "uniqueItems": true
+          },
+          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, no assertion-issuer rule applies\nand a token that arrived through an exchange is refused. Written, it\nlists at least one client, each with at least one authority.",
+          "maxProperties": 64,
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId",
+            "maxLength": 128
+          },
+          "type": "object"
+        },
+        "audience": {
+          "description": "The audience every accepted access token must carry in `aud`.",
+          "maxLength": 512,
+          "minLength": 1,
+          "type": "string"
+        },
+        "clientActorKinds": {
+          "additionalProperties": {
+            "$ref": "#/$defs/DeclaredActorKind"
+          },
+          "description": "The kind tokens from each named client are treated as. Absent declares\nnone. Not combined with `actorKind`.",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object",
+          "x-registry-explicit-production": [
+            "platform.posture.client-actor-kinds"
+          ]
+        },
+        "issuer": {
+          "$ref": "#/$defs/Url",
+          "description": "Exact issuer accepted in access-token `iss` claims, an absolute\n`https` URL, or a plain `http` URL when `allowInsecureHttp` is set."
+        },
+        "jwksSource": {
+          "$ref": "#/$defs/JwksSource",
+          "default": {
+            "type": "discovery"
+          },
+          "description": "Where the issuer's signing keys come from. Absent reads the issuer's\nOpenID Connect discovery document.",
+          "x-registry-development-only": [
+            "platform.posture.test-issuer"
+          ]
+        },
+        "scopeClaim": {
+          "$ref": "#/$defs/ScopeClaimName",
+          "default": "scope",
+          "description": "The claim that carries scopes. Absent reads `scope`.",
+          "x-registry-explicit-production": [
+            "platform.posture.scope-claim"
+          ]
+        }
+      },
+      "required": [
+        "issuer",
+        "audience",
+        "allowedClients"
+      ],
+      "type": "object"
+    },
+    "JwksSource": {
+      "description": "Where a runtime obtains the OIDC issuer's signing keys.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Read `jwks_uri` from the issuer's OpenID Connect discovery document.",
+          "properties": {
+            "type": {
+              "const": "discovery",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Fetch the key set from this absolute `https` URI, skipping discovery.\nA plain `http` URI is accepted on loopback for supervised local\ndevelopment, and beyond loopback only when the issuer block sets\n`allowInsecureHttp`.",
+          "properties": {
+            "type": {
+              "const": "uri",
+              "type": "string"
+            },
+            "uri": {
+              "$ref": "#/$defs/Url"
+            }
+          },
+          "required": [
+            "type",
+            "uri"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Read the key set from a secret, for deployments without network access\nto the issuer.",
+          "properties": {
+            "documentRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "type": {
+              "const": "static",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "documentRef"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Read the key set from a secret, as `static` does, for a test issuer a\ndevelopment run supervises. Development only: production refuses it.",
+          "properties": {
+            "documentRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "type": {
+              "const": "test-issuer",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "documentRef"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "ListenerBind": {
+      "description": "Socket address the runtime listens on, written host:port with an IP address host ([addr]:port for IPv6).",
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+    },
+    "ListenerNetworkExposure": {
+      "description": "The operator-declared private network placement of an HTTP listener.",
+      "enum": [
+        "private-address",
+        "container-private"
+      ],
+      "type": "string"
+    },
+    "LocalId": {
+      "description": "A local identifier: a lowercase letter, then up to 63 lowercase letters, digits, `_`, or `-`.",
+      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+      "type": "string"
+    },
+    "MetricsListenerConfig": {
+      "additionalProperties": false,
+      "description": "The operator-private metrics listener of a runtime. `networkExposure`\nhas the meaning it has on the serving listener: `private-address` (the\ndefault) requires a loopback or private address, and `container-private`\nalso permits the unspecified address inside a private container network.",
+      "properties": {
+        "bind": {
+          "$ref": "#/$defs/ListenerBind"
+        },
+        "networkExposure": {
+          "$ref": "#/$defs/ListenerNetworkExposure",
+          "default": "private-address"
+        }
+      },
+      "required": [
+        "bind"
+      ],
+      "type": "object"
+    },
+    "OidcConfig": {
+      "additionalProperties": false,
+      "description": "The OIDC issuers whose access tokens this runtime accepts, each with the\nclients it admits and the claim carrying their scopes.",
+      "properties": {
+        "issuers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/IssuerConfig"
+          },
+          "description": "The issuers a token may come from, by issuer id.",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "issuers"
+      ],
+      "type": "object"
+    },
+    "PackageConfig": {
+      "additionalProperties": false,
+      "description": "The package a runtime serves: `root` is the absolute package directory,\nand `expectedDigest`, when set, pins the package digest the runtime must\nfind there. The package digest is the digest of the package's\n`SHA256SUMS` file; see [`crate::package`].",
+      "properties": {
+        "expectedDigest": {
+          "$ref": "#/$defs/Digest",
+          "description": "`sha256:` label of the package digest, the digest of the package's\n`SHA256SUMS` file. When set, the runtime refuses to start on any other\npackage."
+        },
+        "root": {
+          "description": "Absolute path of the package directory.",
+          "pattern": "^/",
+          "type": "string"
+        }
+      },
+      "required": [
+        "root"
+      ],
+      "type": "object"
+    },
+    "PrivateListenerConfig": {
+      "additionalProperties": false,
+      "description": "The listener of a runtime that declares its TLS termination and network\nexposure.",
+      "properties": {
+        "bind": {
+          "$ref": "#/$defs/ListenerBind"
+        },
+        "networkExposure": {
+          "$ref": "#/$defs/ListenerNetworkExposure",
+          "default": "private-address"
+        },
+        "tlsTermination": {
+          "$ref": "#/$defs/TlsTermination"
+        }
+      },
+      "required": [
+        "bind",
+        "tlsTermination"
+      ],
+      "type": "object"
+    },
+    "RetentionConfig": {
+      "additionalProperties": false,
+      "description": "Retention periods, in days. A jurisdiction's retention schedule approves\nthe deployed values; the bounds only keep a typo from becoming a policy.",
+      "properties": {
+        "hookPayloadRetentionDays": {
+          "default": 7,
+          "format": "uint32",
+          "maximum": 30,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "receiptRetentionDays": {
+          "default": 7,
+          "format": "uint32",
+          "maximum": 365,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "ScopeClaimName": {
+      "$ref": "#/$defs/ExternalId",
+      "description": "The name of the claim that carries scopes."
+    },
+    "SecretMountPolicy": {
+      "enum": [
+        "compose-native"
+      ],
+      "type": "string"
+    },
+    "SecretProvidersConfig": {
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "properties": {
+            "file": {
+              "$ref": "#/$defs/FileSecretProviderConfig"
+            }
+          },
+          "required": [
+            "file"
+          ]
+        },
+        {
+          "properties": {
+            "environment": {
+              "$ref": "#/$defs/EnvironmentSecretProviderConfig"
+            }
+          },
+          "required": [
+            "environment"
+          ]
+        }
+      ],
+      "description": "The secret providers a runtime enables. A reference is resolved only by a\nprovider declared here: `secret:file/name` under `file.root`, and\n`secret:env/NAME` only when `environment: {}` is present.",
+      "properties": {
+        "environment": {
+          "$ref": "#/$defs/EnvironmentSecretProviderConfig",
+          "description": "Enables `secret:env/NAME` references, read from the process\nenvironment. Declared as an empty mapping: `environment: {}`."
+        },
+        "file": {
+          "$ref": "#/$defs/FileSecretProviderConfig",
+          "description": "Enables `secret:file/name` references, read from files under `root`."
+        }
+      },
+      "type": "object"
+    },
+    "SecretReference": {
+      "description": "An exact secret reference: secret:file/name, resolved under secretProviders.file.root, or secret:env/NAME, resolved only when secretProviders.environment is declared.",
+      "pattern": "^(?:secret:env/[A-Z][A-Z0-9_]{0,127}|secret:file/[a-z][a-z0-9._-]{0,127})$",
+      "type": "string"
+    },
+    "StorageConfig": {
+      "description": "Where document version bytes are held.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Document version bytes held in PostgreSQL `bytea`.",
+          "properties": {
+            "maximumDocumentBytes": {
+              "default": 16777216,
+              "description": "The deployment ceiling on one document version; a policy's\nmandatory restriction may only be lower. Omitted, 16 MiB.",
+              "format": "uint64",
+              "maximum": 16777216,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "type": {
+              "const": "database",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Document version bytes held in one S3-compatible bucket, under\nserver-chosen opaque keys.",
+          "properties": {
+            "accessKeyIdRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "attemptTimeoutMilliseconds": {
+              "default": 10000,
+              "description": "The longest one request may run, body included. Omitted, 10000.",
+              "format": "uint64",
+              "maximum": 60000,
+              "minimum": 100,
+              "type": "integer"
+            },
+            "bucket": {
+              "description": "The bucket name: lowercase letters, digits, `-` and `.`.",
+              "maxLength": 63,
+              "minLength": 3,
+              "type": "string"
+            },
+            "caBundleRef": {
+              "$ref": "#/$defs/SecretReference",
+              "description": "PEM CA bundle for the service. Omitted, the platform's trusted roots\nverify it."
+            },
+            "maximumDocumentBytes": {
+              "default": 16777216,
+              "description": "The deployment ceiling on one document version; a policy's\nmandatory restriction may only be lower. Omitted, 16 MiB.",
+              "format": "uint64",
+              "maximum": 67108864,
+              "minimum": 1,
+              "type": "integer"
+            },
+            "pathStyle": {
+              "default": true,
+              "description": "Address the bucket as a path under `url` rather than as a host name.\nOmitted, `true`.",
+              "type": "boolean"
+            },
+            "region": {
+              "description": "The signing region: lowercase letters, digits and `-`.",
+              "maxLength": 64,
+              "minLength": 1,
+              "type": "string"
+            },
+            "secretAccessKeyRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "sessionTokenRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "type": {
+              "const": "s3",
+              "type": "string"
+            },
+            "url": {
+              "$ref": "#/$defs/Url",
+              "description": "The service's base URL, with no path. It is `https`; `http` is\naccepted only for a loopback host, for local development."
+            }
+          },
+          "required": [
+            "type",
+            "url",
+            "bucket",
+            "region",
+            "accessKeyIdRef",
+            "secretAccessKeyRef"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "TlsTermination": {
+      "description": "Declares the trusted transport boundary for a runtime's plaintext HTTP\nlistener. Production listeners require operator-controlled upstream TLS\ntermination; direct plaintext is limited to the explicit loopback-only\ndevelopment mode.",
+      "oneOf": [
+        {
+          "enum": [
+            "operator-controlled-upstream",
+            "development-loopback"
+          ],
+          "type": "string"
+        },
+        {
+          "const": "loopback-plaintext",
+          "description": "Plaintext on a loopback bind, behind a proxy on the same host. Valid\nin every posture. It is placement only: it relaxes nothing a product\nrelaxes under `development-loopback`.",
+          "type": "string"
+        }
+      ]
+    },
+    "TransfersConfig": {
+      "additionalProperties": false,
+      "description": "How long one upload or download may take: a floor, plus an allowance\nfor every mebibyte the document carries. A transfer still running at its\ndeadline is cut off and lets go of its bytes.",
+      "properties": {
+        "mebibyteAllowanceSeconds": {
+          "default": 8,
+          "description": "The time added for every started mebibyte of the document.",
+          "format": "uint32",
+          "maximum": 600,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "minimumDeadlineSeconds": {
+          "default": 60,
+          "description": "The deadline of the smallest transfer.",
+          "format": "uint32",
+          "maximum": 3600,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "Url": {
+      "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
+      "format": "uri",
+      "maxLength": 2048,
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "type": "string"
+    },
+    "UrlHookDestinationConfig": {
+      "additionalProperties": false,
+      "description": "One URL hook destination a runtime signs and sends hook deliveries to:\nthe URL, how it is reached, the HMAC-SHA256 key references, and the\ndelivery budget. `registry-platform-hooks` activates it under the\ntransport and private ranges it declares, with no client certificate. A\nruntime whose destinations need a client certificate configures its own\nfull outbound policy instead.",
+      "properties": {
+        "allowedPrivateCidrs": {
+          "description": "The private ranges the destination's host may resolve to. Empty\nadmits none.",
+          "items": {
+            "description": "A private network address and prefix length, such as 172.16.0.0/12. The address has no host bits set and lies inside 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16, 100.64.0.0/10 or fc00::/7. A single cloud metadata address is not a range.",
+            "pattern": "^[0-9a-fA-F.:]+/(0|[1-9][0-9]{0,2})$",
+            "type": "string"
+          },
+          "maxItems": 16,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "attemptTimeoutMilliseconds": {
+          "default": 5000,
+          "description": "How long one delivery attempt may take, from 100 through 10000\nmilliseconds.",
+          "format": "uint32",
+          "maximum": 10000,
+          "minimum": 100,
+          "type": "integer"
+        },
+        "hmacSha256KeyRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "maximumAttempts": {
+          "default": 8,
+          "description": "How many delivery attempts one event gets, from 1 through 20.",
+          "format": "uint8",
+          "maximum": 20,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "previousHmacSha256KeyRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Optional previous signing key for rotation, excluded from the\ndestination binding digest."
+        },
+        "transport": {
+          "$ref": "#/$defs/DestinationTransport",
+          "description": "How the destination is reached. Absent, https reads `verified-tls`\nand http to a loopback host reads `loopback-plaintext`.\n`private-network-plaintext` needs `allowedPrivateCidrs`, and is\nreported as an explicit production setting.",
+          "x-registry-explicit-production": [
+            "platform.posture.destination-private-plaintext"
+          ]
+        },
+        "url": {
+          "$ref": "#/$defs/Url",
+          "description": "An https URL, or http on 127.0.0.1, localhost, or [::1], without a\nquery or fragment. Plain http to any other host needs\n`transport: private-network-plaintext`."
+        }
+      },
+      "required": [
+        "url",
+        "hmacSha256KeyRef"
+      ],
+      "type": "object"
+    }
+  },
+  "$id": "https://id.registrystack.org/schemas/documents/runtime/runtime.v1alpha1.schema.json",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "authentication": {
+            "properties": {
+              "oidc": {
+                "properties": {
+                  "issuers": {
+                    "not": {
+                      "additionalProperties": {
+                        "not": {
+                          "properties": {
+                            "jwksSource": {
+                              "properties": {
+                                "documentRef": {
+                                  "pattern": "^secret:env/"
+                                }
+                              },
+                              "required": [
+                                "documentRef"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "jwksSource"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "issuers"
+                ]
+              }
+            },
+            "required": [
+              "oidc"
+            ]
+          }
+        },
+        "required": [
+          "authentication"
+        ]
+      },
+      "then": {
+        "properties": {
+          "secretProviders": {
+            "properties": {
+              "environment": {
+                "$ref": "#/$defs/EnvironmentSecretProviderConfig"
+              }
+            },
+            "required": [
+              "environment"
+            ]
+          }
+        },
+        "required": [
+          "secretProviders"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "authentication": {
+            "properties": {
+              "oidc": {
+                "properties": {
+                  "issuers": {
+                    "not": {
+                      "additionalProperties": {
+                        "not": {
+                          "properties": {
+                            "jwksSource": {
+                              "properties": {
+                                "documentRef": {
+                                  "pattern": "^secret:file/"
+                                }
+                              },
+                              "required": [
+                                "documentRef"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "jwksSource"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "issuers"
+                ]
+              }
+            },
+            "required": [
+              "oidc"
+            ]
+          }
+        },
+        "required": [
+          "authentication"
+        ]
+      },
+      "then": {
+        "properties": {
+          "secretProviders": {
+            "properties": {
+              "file": {
+                "$ref": "#/$defs/FileSecretProviderConfig"
+              }
+            },
+            "required": [
+              "file"
+            ]
+          }
+        },
+        "required": [
+          "secretProviders"
+        ]
+      }
+    }
+  ],
+  "description": "The operator runtime configuration document.",
+  "properties": {
+    "apiVersion": {
+      "const": "id.registrystack.org/formats/documents/runtime/v1alpha1",
+      "type": "string"
+    },
+    "audit": {
+      "$ref": "#/$defs/AuditConfig"
+    },
+    "authentication": {
+      "$ref": "#/$defs/AuthenticationConfig"
+    },
+    "cleanup": {
+      "$ref": "#/$defs/CleanupConfig"
+    },
+    "contentVerification": {
+      "$ref": "#/$defs/ContentVerificationConfig",
+      "x-registry-development-only": [
+        "documents.posture.content-verification-disabled"
+      ]
+    },
+    "database": {
+      "$ref": "#/$defs/DatabaseConfig"
+    },
+    "destinations": {
+      "$ref": "#/$defs/DestinationsConfig"
+    },
+    "identity": {
+      "additionalProperties": false,
+      "description": "Optional in the type so a missing block gets a refusal naming the key\nto add; the document requires it.",
+      "properties": {
+        "databaseId": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "databaseId"
+      ],
+      "type": "object"
+    },
+    "kind": {
+      "const": "DocumentsRuntimeConfig",
+      "type": "string"
+    },
+    "listener": {
+      "$ref": "#/$defs/PrivateListenerConfig"
+    },
+    "metricsListener": {
+      "$ref": "#/$defs/MetricsListenerConfig",
+      "description": "The operator-private listener that serves `/metrics`. Omit it to\nserve no metrics."
+    },
+    "package": {
+      "$ref": "#/$defs/PackageConfig"
+    },
+    "retention": {
+      "$ref": "#/$defs/RetentionConfig"
+    },
+    "secretProviders": {
+      "$ref": "#/$defs/SecretProvidersConfig"
+    },
+    "storage": {
+      "$ref": "#/$defs/StorageConfig"
+    },
+    "transfers": {
+      "$ref": "#/$defs/TransfersConfig"
+    }
+  },
+  "required": [
+    "apiVersion",
+    "kind",
+    "package",
+    "listener",
+    "secretProviders",
+    "database",
+    "authentication",
+    "audit",
+    "storage",
+    "contentVerification",
+    "cleanup",
+    "identity"
+  ],
+  "title": "Registry Stack Document Store runtime configuration",
+  "type": "object"
+}

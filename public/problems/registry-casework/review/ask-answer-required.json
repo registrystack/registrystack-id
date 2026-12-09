@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-casework/review/ask-answer-required",
+  "type": "https://id.registrystack.org/problems/registry-casework/review/ask-answer-required",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-casework",
+  "code": "review.ask-answer-required",
+  "title": "Review ask answer required",
+  "summary": "Wait for the applicant to answer this task's required ask before approving. You can still reject the request or return it for changes.",
+  "description": "Wait for the applicant to answer this task's required ask before approving. You can still reject the request or return it for changes.",
+  "category": null,
+  "http_statuses": [
+    409
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "73f15832a40f44a14b6ca32023f990b61527bd58",
+    "path": "crates/registry-casework/src/problem.rs",
+    "sha256": "3de55c3b9518b7cbe8e4fdba281df719c4e21e45441a3612f66f42e55ca90509"
+  }
+}

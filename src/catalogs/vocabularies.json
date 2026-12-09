@@ -10,7 +10,7 @@
       "owner": "breg",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f89c2bf0c8b4b887f8ca1f3adb75524219e0e71e",
+        "commit": "73f15832a40f44a14b6ca32023f990b61527bd58",
         "path": "products/breg/contracts/odrl-profile.jsonld",
         "sha256": "24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc"
       }
@@ -55,7 +55,7 @@
       "owner": "registry-record",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f89c2bf0c8b4b887f8ca1f3adb75524219e0e71e",
+        "commit": "73f15832a40f44a14b6ca32023f990b61527bd58",
         "path": "products/registry-record/context/registry-record-v1.jsonld",
         "sha256": "4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce"
       }

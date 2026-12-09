@@ -221,14 +221,9 @@
           "$ref": "#/$defs/SecretReference",
           "description": "Secret reference to the least-privileged runtime connection URL."
         },
-        "testOnlyPlaintext": {
-          "default": false,
-          "description": "Allow a plaintext connection. Refused outside test builds.",
-          "type": "boolean"
-        },
         "transport": {
           "$ref": "#/$defs/DatabaseTransport",
-          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts, and cannot be\nwritten beside `testOnlyPlaintext`.",
+          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
           "x-registry-development-only": [
             "platform.posture.database-private-plaintext"
           ]
@@ -585,6 +580,13 @@
           },
           "type": "object"
         },
+        "availabilityScope": {
+          "description": "An additional scope for GET /v1/availability alone. Omit it to admit\navailability through readsScope only. Use a distinct scope from every\nother Scheduling route authority.",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[\\x21\\x23-\\x29\\x2b-\\x5b\\x5d-\\x7e]+$",
+          "type": "string"
+        },
         "busyImportProfiles": {
           "additionalProperties": {
             "$ref": "#/$defs/BusyImportProfileConfig"
@@ -613,7 +615,7 @@
         },
         "readsScope": {
           "default": "scheduling:read",
-          "description": "The scope every listing and availability read requires.",
+          "description": "The scope for catalogue, ordinary owned-record, and availability reads.",
           "type": "string"
         }
       },
