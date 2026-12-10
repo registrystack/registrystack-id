@@ -37,8 +37,8 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "5d2859ef980aa2151eec2e755f4b04ddea40efd9",
+    "commit": "43b113bce207c4a0cecd4f3effd5f5d8aa80873a",
     "path": "crates/registry-coordinator/src/problem.rs",
-    "sha256": "597d0f3d8488bd54437563b6149baa8410f6d44e16a7143e37bf990d0fd1f3de"
+    "sha256": "b8629a6a2daa9cb6848aaa81fc025cb66d4ab35dc40b2de9fa3750030f7a63f6"
   }
 }

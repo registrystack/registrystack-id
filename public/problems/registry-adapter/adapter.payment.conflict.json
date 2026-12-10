@@ -37,7 +37,7 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "5d2859ef980aa2151eec2e755f4b04ddea40efd9",
+    "commit": "43b113bce207c4a0cecd4f3effd5f5d8aa80873a",
     "path": "crates/registry-payment-protocol/src/lib.rs",
     "sha256": "9dcf7cb3e37133cb8fb071ef3e4806d5c4f490c67495aa5533c17b5431882c24"
   }

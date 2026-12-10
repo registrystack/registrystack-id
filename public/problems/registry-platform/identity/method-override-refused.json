@@ -37,7 +37,7 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "5d2859ef980aa2151eec2e755f4b04ddea40efd9",
+    "commit": "43b113bce207c4a0cecd4f3effd5f5d8aa80873a",
     "path": "crates/registry-thunderid-tooling/src/front_gateway.rs",
     "sha256": "ed602072959c3b091832275363fb013fd1fc92c7b36a3497bcf688372f95408e"
   }

@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-documents/operator/not-recoverable",
+  "type": "https://id.registrystack.org/problems/registry-documents/operator/not-recoverable",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-documents",
+  "code": "operator.not-recoverable",
+  "title": "Not recoverable",
+  "summary": "This item can no longer be replayed or discarded: its document's removal was requested or its erasure has begun, or its hook delivery no longer holds its payload. Read the item for its state.",
+  "description": "This item can no longer be replayed or discarded: its document's removal was requested or its erasure has begun, or its hook delivery no longer holds its payload. Read the item for its state.",
+  "category": null,
+  "http_statuses": [
+    409
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "43b113bce207c4a0cecd4f3effd5f5d8aa80873a",
+    "path": "crates/registry-documents-core/src/problem.rs",
+    "sha256": "14f3d11daf735f0f4051a122a29b4dfdf060a2cc5f88440b36a3672fe84cdf29"
+  }
+}
