@@ -37,7 +37,7 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "b7901dcf172ca0bc4b7edb624b0b0a6814a67e3a",
+    "commit": "47cf21c6619282455da0b706958f4b5c9e68af06",
     "path": "crates/registry-evidence-oid4vp/src/problem.rs",
     "sha256": "4f524246af99b4b05ed72f279dd9dcc55048ec5ec4e2be36e6a66413dee9c229"
   }

@@ -8,7 +8,7 @@
   "owner": "registry-record",
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "b7901dcf172ca0bc4b7edb624b0b0a6814a67e3a",
+    "commit": "47cf21c6619282455da0b706958f4b5c9e68af06",
     "path": "products/registry-record/context/registry-record-v1.jsonld",
     "sha256": "4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce"
   },
