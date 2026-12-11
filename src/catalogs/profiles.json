@@ -11,7 +11,7 @@
       "source": "src/artifacts/sha256/24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc.jsonld",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "b7901dcf172ca0bc4b7edb624b0b0a6814a67e3a",
+        "commit": "47cf21c6619282455da0b706958f4b5c9e68af06",
         "path": "products/breg/contracts/odrl-profile.jsonld",
         "sha256": "24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc"
       },
@@ -30,7 +30,7 @@
       "source": "src/artifacts/sha256/c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4.md",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "b7901dcf172ca0bc4b7edb624b0b0a6814a67e3a",
+        "commit": "47cf21c6619282455da0b706958f4b5c9e68af06",
         "path": "products/registry-record/profile/registry-record-v1.md",
         "sha256": "c910af9a89a11f0aba1a7977f8aace6c20ac7abbebdb1634860f0cd7077c4cd4"
       },
