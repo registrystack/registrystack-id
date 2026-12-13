@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-breg/acting-for/not-held",
+  "type": "https://id.registrystack.org/problems/registry-breg/acting-for/not-held",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-breg",
+  "code": "acting-for.not-held",
+  "title": "Forbidden",
+  "summary": "The caller holds no active, in-window membership for the named party.",
+  "description": "The caller holds no active, in-window membership for the named party.",
+  "category": null,
+  "http_statuses": [
+    403
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "c8d81624248168d0beb1758cbf89cac76bba3887",
+    "path": "crates/registry-breg/src/problem.rs",
+    "sha256": "06625fa113361ba21ab9cc4a4cb0446d0a9317c629bb1b13ac36743e2299bc12"
+  }
+}
