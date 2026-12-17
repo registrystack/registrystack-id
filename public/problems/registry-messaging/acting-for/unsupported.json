@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-messaging/acting-for/unsupported",
+  "type": "https://id.registrystack.org/problems/registry-messaging/acting-for/unsupported",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-messaging",
+  "code": "acting-for.unsupported",
+  "title": "Acting for a party is unsupported",
+  "summary": "Messaging does not accept requests on behalf of a represented party.",
+  "description": "Messaging does not accept requests on behalf of a represented party.",
+  "category": null,
+  "http_statuses": [
+    403
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "10d357d726558c1ab0fa069fa41e04d8fdb9fd06",
+    "path": "crates/registry-messaging-core/src/problem.rs",
+    "sha256": "7cb24f7764b0965edb379f57265ccef91f13b5d214ee1ee37360b1f7235d4063"
+  }
+}

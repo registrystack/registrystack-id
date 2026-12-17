@@ -7,8 +7,8 @@
   "product": "registry-coordinator",
   "code": "idempotency.key-reused",
   "title": "Idempotency key reused",
-  "summary": "This idempotency key already started a run with different input.",
-  "description": "This idempotency key already started a run with different input.",
+  "summary": "This request does not match the start recorded for this key. To recover the run, use the original caller, workflow, revision, input and idempotency key. If acting for a party, use the same actor and party. A new key can start a second run.",
+  "description": "This request does not match the start recorded for this key. To recover the run, use the original caller, workflow, revision, input and idempotency key. If acting for a party, use the same actor and party. A new key can start a second run.",
   "category": null,
   "http_statuses": [
     409
@@ -37,8 +37,8 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "c8d81624248168d0beb1758cbf89cac76bba3887",
+    "commit": "10d357d726558c1ab0fa069fa41e04d8fdb9fd06",
     "path": "crates/registry-coordinator/src/problem.rs",
-    "sha256": "8b0be1f015f3ad908c989d107d6848051ad1ef14907a1f628397c6b977b5bc78"
+    "sha256": "85bc4b6629b0366b28ef145f40d185c6d494064129c29d2c903443875d17926e"
   }
 }
