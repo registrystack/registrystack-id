@@ -10,9 +10,9 @@
       "owner": "registry-manifest",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "c8d81624248168d0beb1758cbf89cac76bba3887",
+        "commit": "10d357d726558c1ab0fa069fa41e04d8fdb9fd06",
         "path": "crates/registry-manifest-core/src/lib.rs",
-        "sha256": "d160f0348543a570ee8c4c54ecf5d53415a9afeb98851c5eab839e6129a75b8a"
+        "sha256": "d56b08dfa2ee1be7b00f11ffc55010b97b13e898f32e83856c9ab820ffa7ce21"
       },
       "id": "https://id.registrystack.org/ns/registry-manifest/v1#",
       "documented_by": [

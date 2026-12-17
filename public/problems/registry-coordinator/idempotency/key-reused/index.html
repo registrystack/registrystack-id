@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Idempotency key reused | Registry Stack identifiers</title>
-  <meta name="description" content="This idempotency key already started a run with different input.">
+  <meta name="description" content="This request does not match the start recorded for this key. To recover the run, use the original caller, workflow, revision, input and idempotency key. If acting for a party, use the same actor and party. A new key can start a second run.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.af73d05e9347816d.css">
@@ -31,7 +31,7 @@
   <div class="hero-inner">
     <p class="eyebrow">Problem type · registry-coordinator</p>
     <h1>Idempotency key reused</h1>
-    <p class="hero-lead">This idempotency key already started a run with different input.</p>
+    <p class="hero-lead">This request does not match the start recorded for this key. To recover the run, use the original caller, workflow, revision, input and idempotency key. If acting for a party, use the same actor and party. A new key can start a second run.</p>
     <p><code class="hero-uri">https://id.registrystack.org/problems/registry-coordinator/idempotency/key-reused</code></p>
   </div>
 </section>
@@ -85,8 +85,8 @@
   &quot;product&quot;: &quot;registry-coordinator&quot;,
   &quot;code&quot;: &quot;idempotency.key-reused&quot;,
   &quot;title&quot;: &quot;Idempotency key reused&quot;,
-  &quot;summary&quot;: &quot;This idempotency key already started a run with different input.&quot;,
-  &quot;description&quot;: &quot;This idempotency key already started a run with different input.&quot;,
+  &quot;summary&quot;: &quot;This request does not match the start recorded for this key. To recover the run, use the original caller, workflow, revision, input and idempotency key. If acting for a party, use the same actor and party. A new key can start a second run.&quot;,
+  &quot;description&quot;: &quot;This request does not match the start recorded for this key. To recover the run, use the original caller, workflow, revision, input and idempotency key. If acting for a party, use the same actor and party. A new key can start a second run.&quot;,
   &quot;category&quot;: null,
   &quot;http_statuses&quot;: [
     409
@@ -115,9 +115,9 @@
   },
   &quot;source_reference&quot;: {
     &quot;repository&quot;: &quot;registry-stack&quot;,
-    &quot;commit&quot;: &quot;c8d81624248168d0beb1758cbf89cac76bba3887&quot;,
+    &quot;commit&quot;: &quot;10d357d726558c1ab0fa069fa41e04d8fdb9fd06&quot;,
     &quot;path&quot;: &quot;crates/registry-coordinator/src/problem.rs&quot;,
-    &quot;sha256&quot;: &quot;8b0be1f015f3ad908c989d107d6848051ad1ef14907a1f628397c6b977b5bc78&quot;
+    &quot;sha256&quot;: &quot;85bc4b6629b0366b28ef145f40d185c6d494064129c29d2c903443875d17926e&quot;
   }
 }</code></pre>
       <p class="machine-link"><a href="https://id.registrystack.org/problems/registry-coordinator/idempotency/key-reused.json">Machine-readable JSON</a></p>

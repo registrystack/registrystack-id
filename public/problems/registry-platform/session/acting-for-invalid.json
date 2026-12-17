@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-platform/session/acting-for-invalid",
+  "type": "https://id.registrystack.org/problems/registry-platform/session/acting-for-invalid",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-platform",
+  "code": "session.acting-for-invalid",
+  "title": "Invalid acting-for choice",
+  "summary": "The acting-for choice must be a JSON object supplying a register this service reaches and a canonical lowercase party UUID.",
+  "description": "The acting-for choice must be a JSON object supplying a register this service reaches and a canonical lowercase party UUID.",
+  "category": null,
+  "http_statuses": [
+    400
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "10d357d726558c1ab0fa069fa41e04d8fdb9fd06",
+    "path": "crates/registry-session/src/wire.rs",
+    "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
+  }
+}
