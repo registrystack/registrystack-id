@@ -50,7 +50,8 @@
       "description": "The audit block every Registry Stack product shares: a `file` (the\ndefault) or `stdout` destination, with rotation and retention for a file.",
       "else": {
         "required": [
-          "path"
+          "path",
+          "retentionDays"
         ]
       },
       "if": {
@@ -75,7 +76,7 @@
           "type": "string"
         },
         "retentionDays": {
-          "description": "Days a rotated file is kept, for a `file` destination. Default: 90.",
+          "description": "Days a rotated file is kept; required for a `file` destination.",
           "format": "uint32",
           "maximum": 36500,
           "minimum": 1,
@@ -313,7 +314,7 @@
             "type": "array",
             "uniqueItems": true
           },
-          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, no assertion-issuer rule applies.\nWritten, it lists at least one client, each with at least one\nauthority. Once a client is listed, a token it exchanged is accepted\nonly for one of that client's declared authorities, and a client that\nis not listed may exchange from no authority.",
+          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, a token carrying\n`registry_assertion_issuer` is refused. Written, it\nlists at least one client, each with at least one authority. Once a\nclient is listed, a token it exchanged is accepted only for one of that\nclient's declared authorities, and a client that is not listed may\nexchange from no authority.",
           "maxProperties": 64,
           "minProperties": 1,
           "propertyNames": {

@@ -248,7 +248,7 @@ properties:
           the window a retired public key stays published.
         type: integer
         minimum: 1
-        maximum: 31536000
+        maximum: 315360000
       verifierClockSkewSeconds:
         description: >-
           Skew a relying party applies when checking current validity, and the margin added
@@ -481,6 +481,82 @@ $defs:
     type: string
     format: uri
     maxLength: 512
+  source-change-mapping:
+    description: >-
+      How signed record changes from one publisher move the status of this requirement's
+      credentials. Absent, only operators change status. A record change names the subject
+      through `fields`; its `statusField` value maps through `statusValues`. A value the
+      mapping does not name, and a missing or null value, change nothing. A tombstoned
+      record suspends and never revokes. A mapped `revoked` is the source's own recorded
+      decision and applies. No source change reinstates a suspended credential; only an
+      operator does. The requirement must have one subject role with one lookup, and the
+      runtime file's `credentialStatus.hookSources` must list the publisher.
+    type: object
+    additionalProperties: false
+    required:
+      - publisher
+      - mappingVersion
+      - recordType
+      - fields
+      - statusField
+      - statusValues
+    properties:
+      publisher:
+        description: The absolute URI the publisher's hooks carry as their `source`.
+        $ref: '#/$defs/uri'
+      mappingVersion:
+        description: >-
+          The version of this mapping, raised by the owner on every mapping change. A
+          process running a lower version than another process sharing the status ledger
+          applies no source change.
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      recordType:
+        description: The source record type, as the publisher's hooks carry it.
+        $ref: '#/$defs/source-identifier'
+      fields:
+        description: >-
+          Every selector field of the requirement's lookup, and no other, each named by
+          the source field that carries it in a record change.
+        type: object
+        minProperties: 1
+        maxProperties: 16
+        propertyNames:
+          $ref: '#/$defs/LocalId'
+        additionalProperties:
+          $ref: '#/$defs/source-identifier'
+      statusField:
+        description: The source field that carries the record's status.
+        $ref: '#/$defs/source-identifier'
+      statusValues:
+        description: >-
+          What each named source status value means for the credential: `valid`,
+          `suspended` or `revoked`. Each source value is named once and is 1 to 256 bytes
+          of UTF-8 with no control characters. `maxLength` counts characters, so a value
+          of multibyte characters within it can still exceed 256 bytes and is refused.
+        type: object
+        minProperties: 1
+        maxProperties: 64
+        propertyNames:
+          $ref: '#/$defs/ExternalId'
+          maxLength: 256
+        additionalProperties:
+          enum: [valid, suspended, revoked]
+      maximumChangePercent:
+        description: >-
+          The reconciliation guard: the largest share of live entries one reconciliation
+          run may change, in percent. Defaults to 5.
+        type: integer
+        minimum: 1
+        maximum: 100
+        default: 5
+  source-identifier:
+    description: An identifier the source issues, written exactly as the source gives it.
+    type: string
+    minLength: 1
+    maxLength: 512
+    pattern: "^[^\\u0000-\\u001F\\u007F-\\u009F]+$"
   response-formats:
     # Closed enabled response formats. Signed flattened JWS is mandatory and
     # remains the default; the unsigned and SD-JWT VC formats must each be
@@ -570,12 +646,6 @@ $defs:
           Names the verified claim that fixes the audience an assertion is issued to, and
           the public request cannot choose another audience.
         $ref: '#/$defs/claim-name'
-      claims:
-        description: >-
-          Optional direct claim-name mapping for the shared contextual-authorization profile.
-          Omission uses the registry_* names defined by the profile. Names remain direct JWT
-          members even when they contain a dot.
-        $ref: '#/$defs/contextual-claim-names'
       actorClaim:
         description: >-
           Names the verified claim read as the actor alongside the principal, and omitting
@@ -663,7 +733,7 @@ $defs:
           no algorithm fallback outside the set is permitted.
         type: array
         minItems: 1
-        maxItems: 3
+        maxItems: 5
         uniqueItems: true
         items:
           description: >-
@@ -671,7 +741,9 @@ $defs:
           enum:
             - EdDSA
             - ES256
+            - ES384
             - RS256
+            - RS384
       jwksSource:
         description: >-
           Where the verifier fetches issuer signing keys. Evidence accepts only `type: uri`, a
@@ -754,8 +826,7 @@ $defs:
           platform verifier's `registry_assertion_issuer` claim, keyed by the
           client identifier the token's `client_id`/`azp` names and naming the
           issuers that client may present the claim as. Omitting the key
-          applies no rule, so every exchanged token is admitted regardless of
-          the claim. A token that carries no such claim is never affected by
+          refuses every token that carries the claim. A token that carries no such claim is never affected by
           this admission.
         type: object
         minProperties: 1
@@ -862,19 +933,6 @@ $defs:
   claim-name:
     type: string
     pattern: ^[A-Za-z_][A-Za-z0-9_.-]{0,127}$
-  contextual-claim-names:
-    type: object
-    additionalProperties: false
-    properties:
-      actorKind: {$ref: '#/$defs/claim-name', default: registry_actor_kind}
-      purpose: {$ref: '#/$defs/claim-name', default: registry_purpose}
-      grantId: {$ref: '#/$defs/claim-name', default: registry_grant_id}
-      grantSourceIssuer: {$ref: '#/$defs/claim-name', default: registry_grant_source_issuer}
-      grantClient: {$ref: '#/$defs/claim-name', default: registry_grant_client}
-      grantResource: {$ref: '#/$defs/claim-name', default: registry_grant_resource}
-      grantExp: {$ref: '#/$defs/claim-name', default: registry_grant_exp}
-      grantBounds: {$ref: '#/$defs/claim-name', default: registry_grant_bounds}
-      approver: {$ref: '#/$defs/claim-name', default: registry_approver}
   claim-path:
     type: string
     pattern: ^[A-Za-z_][A-Za-z0-9_-]*(\.[A-Za-z_][A-Za-z0-9_-]*)*$
@@ -1066,6 +1124,17 @@ $defs:
               - {pattern: '^derivations/.*\.rhai$'}
           entrypoint: {type: string, minLength: 1, maxLength: 128, pattern: '^[A-Za-z_][A-Za-z0-9_]*$'}
           digest: {$ref: '#/$defs/Digest'}
+          mapping:
+            description: The exact AdapterMapping for the generated script, using only the selected pack's code maps.
+            type: object
+            additionalProperties: false
+            required: [file, digest]
+            properties:
+              file:
+                allOf:
+                  - {$ref: '#/$defs/relative-path'}
+                  - {pattern: '^derivations/.*\.mapping\.yaml$'}
+              digest: {$ref: '#/$defs/Digest'}
     allOf:
       - if: {required: [projection]}
         then:
@@ -1583,6 +1652,24 @@ $defs:
           entity-reference value form, whose pointer only the audience it was scoped to
           could resolve.
         $ref: '#/$defs/subject-binding-mode'
+      credentialStatus:
+        description: >-
+          Declares that every SD-JWT VC issued for this requirement carries a Token Status
+          List reference, so the credential can be suspended or revoked
+          (status-list-profile.yaml, sd-jwt-vc-profile-v2.yaml, holder-bound-profile-v2.yaml).
+          Written `{}` today. Omitting it keeps the version 1 profiles: no `status` claim
+          and no database. The requirement's `representations` must list only `sd-jwt-vc`
+          and `sd-jwt-vc-batch`, because only those serializations carry status; the
+          requirement offers no other representation, so every answer it issues can be
+          withdrawn. The runtime refuses to
+          start unless its own `credentialStatus` block is present. Authoring warns about a
+          `validitySeconds` above 31536000 without this member, because such a credential
+          cannot be withdrawn before it expires.
+        type: object
+        additionalProperties: false
+        properties:
+          sourceChanges:
+            $ref: '#/$defs/source-change-mapping'
       acquisition:
         description: >-
           Fixes this requirement's complete source-request shape to one call over a single
@@ -1682,7 +1769,7 @@ $defs:
           to load if this exceeds `signing.maximumAssertionValiditySeconds`.
         type: integer
         minimum: 1
-        maximum: 31536000
+        maximum: 315360000
       derivation:
         description: >-
           Determines which Rhai script computes the requirement's concept values as `derive/3`,
@@ -2326,7 +2413,7 @@ startup_checks:
     Each source route input maps to exactly one authorized selector role, profile and field;
     pack route logic receives only those named minimized values.
   - >-
-    Configured authority claim names are distinct and none names a registered JWT claim; `sub`
+    Configured authority claim names are distinct and none names a protocol or issuer-owned claim; `sub`
     is permitted for principalClaim alone, because it already carries the principal. A repeated
     or shadowing name would read one verified token member as something the issuer wrote for
     another purpose.

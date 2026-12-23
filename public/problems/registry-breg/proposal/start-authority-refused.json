@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-breg/proposal/start-authority-refused",
+  "type": "https://id.registrystack.org/problems/registry-breg/proposal/start-authority-refused",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-breg",
+  "code": "proposal.start-authority-refused",
+  "title": "Conflict",
+  "summary": "This draft's input names a record your access profile cannot use for this Action, or one that does not exist. Edit the draft to name another, or cancel it.",
+  "description": "This draft's input names a record your access profile cannot use for this Action, or one that does not exist. Edit the draft to name another, or cancel it.",
+  "category": null,
+  "http_statuses": [
+    409
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "ab32f29eee3e15a7f2707c1ee2a79fb5265149dc",
+    "path": "crates/registry-breg/src/problem.rs",
+    "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+  }
+}

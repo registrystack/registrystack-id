@@ -5,7 +5,8 @@
       "description": "The audit block every Registry Stack product shares: the hash key, then a\n`file` (the default) or `stdout` destination, with rotation and retention\nfor a file.",
       "else": {
         "required": [
-          "path"
+          "path",
+          "retentionDays"
         ]
       },
       "if": {
@@ -41,7 +42,7 @@
           "type": "string"
         },
         "retentionDays": {
-          "description": "Days a rotated file is kept, for a `file` destination. Default: 90.",
+          "description": "Days a rotated file is kept; required for a `file` destination.",
           "format": "uint32",
           "maximum": 36500,
           "minimum": 1,
@@ -123,7 +124,7 @@
       "properties": {
         "signingKeyRef": {
           "$ref": "#/$defs/SecretReference",
-          "description": "File secret reference to a dedicated EC P-256 private signing JWK.",
+          "description": "File secret reference to a dedicated private signing JWK: ES256 on\nEC P-256, or ML-DSA-65 on an AKP key as an opt-in.",
           "pattern": "^secret:file/"
         }
       },
@@ -825,6 +826,11 @@
           "$ref": "#/$defs/ModuleAudience",
           "description": "The audience of the token the service attaches to calls to the module."
         },
+        "directBrowserAccess": {
+          "default": true,
+          "description": "Set to false to refuse direct browser calls to this module. The module's\nsignIns still apply to functions that declare it in asCaller.",
+          "type": "boolean"
+        },
         "id": {
           "$ref": "#/$defs/LocalId",
           "description": "The module's name in this file, unique among its modules."
@@ -976,6 +982,20 @@
         }
       },
       "properties": {
+        "hashedAssetPrefix": {
+          "allOf": [
+            {
+              "maxLength": 256,
+              "minLength": 2,
+              "pattern": "^/(?!session(?:/|$))(?!api/functions(?:/|$))(?!registry-call-pass$)(?!.*[%\\\\?#])(?:(?!\\.\\.?(?:/|$))[!-\\.0-~]+(?:/|$))+$",
+              "type": "string"
+            },
+            {
+              "pattern": "/$"
+            }
+          ],
+          "description": "A path prefix strictly below `prefix`, ending with `/`, whose files\ncarry a hash of their content in their names and so never change. The\ngateway lets the browser keep a 200 answer from the host under it\nwhose content type is present and not HTML\n(`private, max-age=31536000, immutable`). A 304 names no cache header,\nso the browser keeps the one it stored. Every other answer keeps\n`no-cache`: an HTML fallback page, an answer without a content type,\nerrors, redirects and the gateway's own answers. The host must answer\na missing file under the prefix with 404. Signed-in pages only: the\nfiles must be the same bytes for every person."
+        },
         "match": {
           "$ref": "#/$defs/PageMatch",
           "default": "prefix",

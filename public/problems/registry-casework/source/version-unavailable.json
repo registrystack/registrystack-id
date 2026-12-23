@@ -7,8 +7,8 @@
   "product": "registry-casework",
   "code": "source.version-unavailable",
   "title": "Source version unavailable",
-  "summary": "The source did not report its engine version. Deploy matching Registry Stack versions.",
-  "description": "The source did not report its engine version. Deploy matching Registry Stack versions.",
+  "summary": "Casework cannot read the metadata of this source, which reports no version. Deploy Registry Stack versions that share the review contract.",
+  "description": "Casework cannot read the metadata of this source, which reports no version. Deploy Registry Stack versions that share the review contract.",
   "category": null,
   "http_statuses": [
     502
@@ -37,8 +37,8 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "53ea8042c22ee408d3dec5f3272c52240ab6e0e2",
+    "commit": "ab32f29eee3e15a7f2707c1ee2a79fb5265149dc",
     "path": "crates/registry-casework/src/problem.rs",
-    "sha256": "04d6db581ee11144f3af9c3764ee5fb894d3a075e640424a43c33216213bed3d"
+    "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
   }
 }

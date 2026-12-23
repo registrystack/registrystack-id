@@ -141,10 +141,6 @@
       "pattern": "^[0-9a-fA-F.:]+/[0-9]{1,3}$",
       "type": "string"
     },
-    "ClaimName": {
-      "description": "The name of one top-level claim of an access token. The reader accepts any\ntext; the runtime then refuses a name that is not a valid claim name, one\nthat repeats another contextual name, and one that is a registered or\nauthentication claim.",
-      "type": "string"
-    },
     "Classification": {
       "enum": [
         "public",
@@ -213,7 +209,7 @@
         "attemptTimeoutMilliseconds": {
           "description": "A finite attempt-timeout override in milliseconds. Evidence may raise\nor lower its pack default under the acquisition's remaining deadline;\nfacade and job admit only a lower value within their ten-second policy.",
           "format": "uint64",
-          "maximum": 18446744073709551615,
+          "maximum": 300000,
           "minimum": 1,
           "type": "integer"
         },
@@ -1079,7 +1075,8 @@
           }
         },
         "required": [
-          "path"
+          "path",
+          "retentionDays"
         ]
       },
       "if": {
@@ -1114,7 +1111,7 @@
           "type": "string"
         },
         "retentionDays": {
-          "description": "Days a rotated file is retained, accepted only with the `file`\ndestination. Omitted, a rotated file is retained for 90 days.",
+          "description": "Days a rotated file is retained, required for and accepted only with\nthe `file` destination.",
           "format": "uint32",
           "maximum": 36500,
           "minimum": 1,
@@ -1177,35 +1174,41 @@
     "RawAuthorityClaimsConfig": {
       "additionalProperties": false,
       "properties": {
-        "contextual": {
-          "$ref": "#/$defs/RawContextualClaimNames",
-          "default": {
-            "actorKind": "registry_actor_kind",
-            "approver": "registry_approver",
-            "grantBounds": "registry_grant_bounds",
-            "grantClient": "registry_grant_client",
-            "grantExp": "registry_grant_exp",
-            "grantId": "registry_grant_id",
-            "grantResource": "registry_grant_resource",
-            "grantSourceIssuer": "registry_grant_source_issuer",
-            "purpose": "registry_purpose"
-          },
-          "description": "The claim names that carry delegated-authority context. Each name\ndefaults to its `registry_` claim; written, every name is given."
-        },
         "principal": {
           "maxLength": 128,
           "minLength": 1,
           "not": {
-            "enum": [
-              "iss",
-              "aud",
-              "exp",
-              "iat",
-              "nbf",
-              "client_id",
-              "azp",
-              "jti",
-              "cnf"
+            "anyOf": [
+              {
+                "enum": [
+                  "iss",
+                  "aud",
+                  "exp",
+                  "nbf",
+                  "iat",
+                  "jti",
+                  "azp",
+                  "client_id",
+                  "scope",
+                  "scp",
+                  "cnf",
+                  "act",
+                  "may_act",
+                  "nonce",
+                  "at_hash",
+                  "c_hash",
+                  "sid",
+                  "sub_jwk",
+                  "authorization_details",
+                  "registry_assertion_issuer",
+                  "registry_posture",
+                  "registry_approver",
+                  "identity"
+                ]
+              },
+              {
+                "pattern": "^registry_grant_"
+              }
             ]
           },
           "pattern": "^[\\x21-\\x7E]+$",
@@ -1215,17 +1218,38 @@
           "maxLength": 128,
           "minLength": 1,
           "not": {
-            "enum": [
-              "iss",
-              "aud",
-              "exp",
-              "iat",
-              "nbf",
-              "sub",
-              "client_id",
-              "azp",
-              "jti",
-              "cnf"
+            "anyOf": [
+              {
+                "enum": [
+                  "iss",
+                  "sub",
+                  "aud",
+                  "exp",
+                  "nbf",
+                  "iat",
+                  "jti",
+                  "azp",
+                  "client_id",
+                  "scope",
+                  "scp",
+                  "cnf",
+                  "act",
+                  "may_act",
+                  "nonce",
+                  "at_hash",
+                  "c_hash",
+                  "sid",
+                  "sub_jwk",
+                  "authorization_details",
+                  "registry_assertion_issuer",
+                  "registry_posture",
+                  "registry_approver",
+                  "identity"
+                ]
+              },
+              {
+                "pattern": "^registry_grant_"
+              }
             ]
           },
           "pattern": "^[\\x21-\\x7E]+$",
@@ -1244,50 +1268,6 @@
       },
       "required": [
         "principal"
-      ],
-      "type": "object"
-    },
-    "RawContextualClaimNames": {
-      "additionalProperties": false,
-      "properties": {
-        "actorKind": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "approver": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "grantBounds": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "grantClient": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "grantExp": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "grantId": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "grantResource": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "grantSourceIssuer": {
-          "$ref": "#/$defs/ClaimName"
-        },
-        "purpose": {
-          "$ref": "#/$defs/ClaimName"
-        }
-      },
-      "required": [
-        "actorKind",
-        "purpose",
-        "grantId",
-        "grantSourceIssuer",
-        "grantClient",
-        "grantResource",
-        "grantExp",
-        "grantBounds",
-        "approver"
       ],
       "type": "object"
     },
@@ -1454,16 +1434,16 @@
           "type": "integer"
         },
         "maximumAttempts": {
-          "description": "Maximum total attempts in one delivery generation, including the first attempt.",
+          "default": 100,
+          "description": "Maximum total attempts in one delivery generation, including the first\nattempt. Omitted, it is 100: the waits double from one second to one\nhour, so the last attempt comes 88 hours after the first.",
           "format": "uint32",
-          "maximum": 5,
+          "maximum": 100,
           "minimum": 1,
           "type": "integer"
         }
       },
       "required": [
-        "attemptTimeoutMilliseconds",
-        "maximumAttempts"
+        "attemptTimeoutMilliseconds"
       ],
       "type": "object"
     },
@@ -1722,7 +1702,7 @@
             "type": "array",
             "uniqueItems": true
           },
-          "description": "The assertion authorities each client may exchange a subject token\nfrom, keyed by client identifier. Omitted, no assertion-issuer rule\napplies; written, it lists at least one client, each with at least one\nauthority, and a client not listed may exchange from no authority.",
+          "description": "The assertion authorities each client may exchange a subject token\nfrom, keyed by client identifier. Omitted, a token carrying\n`registry_assertion_issuer` is refused. Written, it lists at least\none client, each with at least one authority, and a client not\nlisted may exchange from no authority.",
           "maxProperties": 128,
           "minProperties": 1,
           "propertyNames": {
@@ -2156,33 +2136,6 @@
         "migration",
         "runtime"
       ],
-      "type": "object"
-    },
-    "RawWasmExecutionConfig": {
-      "additionalProperties": false,
-      "properties": {
-        "backend": {
-          "default": "pulley",
-          "description": "The backend handler modules are compiled and executed for: `pulley`\n(default, the portable interpreter target) or `native`. Any other\nvalue is refused as an invalid `wasmExecution` section.",
-          "type": "string"
-        },
-        "maximumGuestMemoryBytes": {
-          "default": 33554432,
-          "description": "Defaults to the platform guest-memory ceiling (32 MiB).",
-          "format": "uint64",
-          "maximum": 1073741824,
-          "minimum": 1048576,
-          "type": "integer"
-        },
-        "maximumModuleBytes": {
-          "default": 2097152,
-          "description": "Defaults to the default execution-time module ceiling (2 MiB); the\nstructural admission ceiling (5 MiB) is operator-reachable here.",
-          "format": "uint64",
-          "maximum": 5242880,
-          "minimum": 1024,
-          "type": "integer"
-        }
-      },
       "type": "object"
     },
     "RuntimeCredential": {
@@ -2786,15 +2739,6 @@
         "$ref": "#/$defs/TaskGrantStatusConfig"
       },
       "type": "array"
-    },
-    "wasmExecution": {
-      "$ref": "#/$defs/RawWasmExecutionConfig",
-      "default": {
-        "backend": "pulley",
-        "maximumGuestMemoryBytes": 33554432,
-        "maximumModuleBytes": 2097152
-      },
-      "description": "Optional WASM handler execution budgets. Parsed in every build;\nexecuted only in builds with the `wasm` cargo feature, on by default."
     }
   },
   "required": [

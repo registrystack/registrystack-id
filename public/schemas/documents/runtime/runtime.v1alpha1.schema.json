@@ -18,6 +18,22 @@
     "AuditConfig": {
       "additionalProperties": false,
       "description": "Where the audit journal is written and the key its hashes are made with.",
+      "else": {
+        "required": [
+          "path",
+          "retentionDays"
+        ]
+      },
+      "if": {
+        "properties": {
+          "destination": {
+            "const": "stdout"
+          }
+        },
+        "required": [
+          "destination"
+        ]
+      },
       "properties": {
         "destination": {
           "$ref": "#/$defs/AuditDestinationKind",
@@ -41,7 +57,7 @@
           "type": "string"
         },
         "retentionDays": {
-          "description": "How many days a sealed audit file is kept, for `destination: file`;\n90 when omitted.",
+          "description": "How many days a sealed audit file is kept; required for `destination: file`.",
           "format": "uint32",
           "maximum": 36500,
           "minimum": 1,
@@ -58,6 +74,27 @@
       "required": [
         "hashKeyRef"
       ],
+      "then": {
+        "not": {
+          "anyOf": [
+            {
+              "required": [
+                "path"
+              ]
+            },
+            {
+              "required": [
+                "rotateBytes"
+              ]
+            },
+            {
+              "required": [
+                "retentionDays"
+              ]
+            }
+          ]
+        }
+      },
       "type": "object"
     },
     "AuditDestinationKind": {
@@ -218,34 +255,19 @@
         }
       ]
     },
-    "DatabaseConfig": {
+    "DatabasePoolConfig": {
       "additionalProperties": false,
-      "description": "The PostgreSQL connection a stateful runtime uses. Both URLs are secret\nreferences and may name the same secret.",
+      "description": "Optional connection-pool bounds under `database.pool`.",
       "properties": {
-        "caBundleRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
-        },
-        "migrationUrlRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to the migration connection URL."
-        },
-        "runtimeUrlRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to the least-privileged runtime connection URL."
-        },
-        "transport": {
-          "$ref": "#/$defs/DatabaseTransport",
-          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
-          "x-registry-development-only": [
-            "platform.posture.database-private-plaintext"
-          ]
+        "maximumConnections": {
+          "default": 10,
+          "description": "Maximum number of PostgreSQL connections the runtime pool keeps open.",
+          "format": "uint32",
+          "maximum": 128,
+          "minimum": 2,
+          "type": "integer"
         }
       },
-      "required": [
-        "runtimeUrlRef",
-        "migrationUrlRef"
-      ],
       "type": "object"
     },
     "DatabaseTransport": {
@@ -424,7 +446,7 @@
             "type": "array",
             "uniqueItems": true
           },
-          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, no assertion-issuer rule applies\nand a token that arrived through an exchange is refused. Written, it\nlists at least one client, each with at least one authority.",
+          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, a token carrying\n`registry_assertion_issuer` is refused. Written, it\nlists at least one client, each with at least one authority.",
           "maxProperties": 64,
           "minProperties": 1,
           "propertyNames": {
@@ -674,6 +696,40 @@
       },
       "required": [
         "root"
+      ],
+      "type": "object"
+    },
+    "PooledDatabaseConfig": {
+      "additionalProperties": false,
+      "description": "The PostgreSQL connection a stateful runtime uses, with optional runtime\nconnection-pool bounds under `pool`. Both URLs are secret references and\nmay name the same secret.",
+      "properties": {
+        "caBundleRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
+        },
+        "migrationUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the migration connection URL."
+        },
+        "pool": {
+          "$ref": "#/$defs/DatabasePoolConfig",
+          "description": "Optional runtime connection-pool bounds."
+        },
+        "runtimeUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the least-privileged runtime connection URL."
+        },
+        "transport": {
+          "$ref": "#/$defs/DatabaseTransport",
+          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
+          "x-registry-development-only": [
+            "platform.posture.database-private-plaintext"
+          ]
+        }
+      },
+      "required": [
+        "runtimeUrlRef",
+        "migrationUrlRef"
       ],
       "type": "object"
     },
@@ -1140,7 +1196,7 @@
       ]
     },
     "database": {
-      "$ref": "#/$defs/DatabaseConfig"
+      "$ref": "#/$defs/PooledDatabaseConfig"
     },
     "destinations": {
       "$ref": "#/$defs/DestinationsConfig"

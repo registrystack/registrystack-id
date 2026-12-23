@@ -138,8 +138,9 @@
       "additionalProperties": false,
       "description": "The Casework-specific effects of an activation.",
       "properties": {
-        "pinnedWork": {
-          "$ref": "#/$defs/PinnedWorkEffect"
+        "openWork": {
+          "$ref": "#/$defs/OpenWork",
+          "description": "The open work this package lets continue, and what it blocks."
         },
         "taskTemplates": {
           "items": {
@@ -149,7 +150,7 @@
         }
       },
       "required": [
-        "pinnedWork",
+        "openWork",
         "taskTemplates"
       ],
       "type": "object"
@@ -341,6 +342,89 @@
       ],
       "type": "object"
     },
+    "BlockedCompletionDeliveries": {
+      "additionalProperties": false,
+      "description": "Blocked deliveries to one destination.",
+      "properties": {
+        "deliveries": {
+          "format": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "destination": {
+          "type": "string"
+        },
+        "exit": {
+          "type": "string"
+        },
+        "oldestAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "reason": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "destination",
+        "deliveries",
+        "oldestAt",
+        "reason",
+        "exit"
+      ],
+      "type": "object"
+    },
+    "BlockedReviews": {
+      "additionalProperties": false,
+      "description": "Blocked reviews of one policy version that share their reasons.",
+      "properties": {
+        "exit": {
+          "description": "What to do about them.",
+          "type": "string"
+        },
+        "oldestAt": {
+          "format": "date-time",
+          "type": "string"
+        },
+        "policy": {
+          "type": "string"
+        },
+        "reasons": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "requestIds": {
+          "description": "The oldest request ids, at most ten.",
+          "items": {
+            "format": "uuid",
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "reviews": {
+          "format": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "policy",
+        "version",
+        "reviews",
+        "oldestAt",
+        "reasons",
+        "exit",
+        "requestIds"
+      ],
+      "type": "object"
+    },
     "CalendarPolicy": {
       "additionalProperties": false,
       "properties": {
@@ -371,6 +455,8 @@
     },
     "CaseworkActsAs": {
       "enum": [
+        "operator",
+        "recovery",
         "staff",
         "supervisor",
         "administrator",
@@ -777,6 +863,37 @@
       ],
       "type": "object"
     },
+    "ExplainChangeEffect": {
+      "description": "What a resubmission's changed inputs do to a resumed review.",
+      "oneOf": [
+        {
+          "const": "resume-carrying-approvals",
+          "description": "Resume at the returning stage, carrying the earlier stages' approvals,\nwhen the producer's latest round for the subject under this policy was\nsettled as changes requested, its result is retained, no later request\nof this producer and policy was erased, that round was under this same\npolicy revision, that round is the submission the producer compared\nwith, and no approval to be carried was approved by the\nresubmission's initiator on a stage that excludes the initiator.\nOtherwise start at the first stage.",
+          "type": "string"
+        },
+        {
+          "const": "restart-at-first-stage",
+          "description": "Start again at the first stage.",
+          "type": "string"
+        }
+      ]
+    },
+    "ExplainInputChange": {
+      "additionalProperties": false,
+      "properties": {
+        "effect": {
+          "$ref": "#/$defs/ExplainChangeEffect"
+        },
+        "input": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "input",
+        "effect"
+      ],
+      "type": "object"
+    },
     "ExplainPolicy": {
       "additionalProperties": false,
       "properties": {
@@ -843,6 +960,9 @@
           },
           "type": "array"
         },
+        "resubmission": {
+          "$ref": "#/$defs/ExplainResubmission"
+        },
         "resultSchema": {
           "x-registry-foreign": "json-schema-2020-12"
         },
@@ -892,8 +1012,48 @@
         "dependencyScope",
         "dependencies",
         "retention",
+        "resubmission",
         "recovery",
         "refusals"
+      ],
+      "type": "object"
+    },
+    "ExplainResubmission": {
+      "additionalProperties": false,
+      "properties": {
+        "correctable": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "onChange": {
+          "description": "A resubmission whose reported changes are all listed inputs has this\neffect, under the conditions of `resume-carrying-approvals`.",
+          "items": {
+            "$ref": "#/$defs/ExplainInputChange"
+          },
+          "type": "array"
+        },
+        "otherwise": {
+          "$ref": "#/$defs/ExplainChangeEffect",
+          "description": "Any other change the producer reports: a change to an input that is not\nlisted, or a change outside the inputs, which a producer reports by\nsending no list of changed inputs."
+        },
+        "separationOfDuties": {
+          "description": "Present when a correctable input relaxes separation of duties.",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "start": {
+          "$ref": "#/$defs/ReviewResubmissionPolicy"
+        }
+      },
+      "required": [
+        "start",
+        "correctable",
+        "onChange",
+        "otherwise"
       ],
       "type": "object"
     },
@@ -1188,24 +1348,106 @@
       "pattern": "^[a-z][a-z0-9_-]{0,63}$",
       "type": "string"
     },
-    "PinnedWorkEffect": {
+    "OpenCompletionDeliveries": {
       "additionalProperties": false,
-      "description": "The pinned-work verdict an activation reaches.",
+      "description": "Completion deliveries still to be sent. `continues` and `blocked` add up to\nall of them.",
       "properties": {
-        "stranded": {
+        "blocked": {
+          "format": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "blockedBy": {
           "items": {
-            "$ref": "#/$defs/StrandedWork"
+            "$ref": "#/$defs/BlockedCompletionDeliveries"
           },
           "type": "array"
         },
-        "verdict": {
-          "description": "`clear`, `acknowledged`, or `refused`.",
-          "type": "string"
+        "continues": {
+          "format": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "oldestBlockedAt": {
+          "description": "When the oldest blocked delivery's review settled.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
         }
       },
       "required": [
-        "verdict",
-        "stranded"
+        "continues",
+        "blocked",
+        "oldestBlockedAt",
+        "blockedBy"
+      ],
+      "type": "object"
+    },
+    "OpenReviews": {
+      "additionalProperties": false,
+      "description": "Open reviews. `continues` and `blocked` add up to all of them.",
+      "properties": {
+        "blocked": {
+          "format": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "blockedBy": {
+          "items": {
+            "$ref": "#/$defs/BlockedReviews"
+          },
+          "type": "array"
+        },
+        "continues": {
+          "format": "uint64",
+          "maximum": 18446744073709551615,
+          "minimum": 0,
+          "type": "integer"
+        },
+        "oldestBlockedAt": {
+          "description": "When the oldest blocked review was accepted.",
+          "format": "date-time",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "stalledBy": {
+          "description": "Reviews counted in `continues` that some of their reviewers can no\nlonger act on.",
+          "items": {
+            "$ref": "#/$defs/StalledReviews"
+          },
+          "type": "array"
+        }
+      },
+      "required": [
+        "continues",
+        "blocked",
+        "oldestBlockedAt",
+        "blockedBy",
+        "stalledBy"
+      ],
+      "type": "object"
+    },
+    "OpenWork": {
+      "additionalProperties": false,
+      "description": "What one package does to the open work in the database.",
+      "properties": {
+        "completionDeliveries": {
+          "$ref": "#/$defs/OpenCompletionDeliveries"
+        },
+        "reviews": {
+          "$ref": "#/$defs/OpenReviews"
+        }
+      },
+      "required": [
+        "reviews",
+        "completionDeliveries"
       ],
       "type": "object"
     },
@@ -1724,7 +1966,15 @@
           ]
         },
         "inbox": {
-          "$ref": "#/$defs/InboxPolicy"
+          "anyOf": [
+            {
+              "$ref": "#/$defs/InboxPolicy"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "Written only by the first stored form. Work list settings are current\nconfiguration, so no reader takes them from here."
         },
         "queues": {
           "items": {
@@ -1759,8 +2009,7 @@
         "calendars",
         "contextProvider",
         "taskTemplates",
-        "trustedProducers",
-        "inbox"
+        "trustedProducers"
       ],
       "type": "object"
     },
@@ -1871,6 +2120,24 @@
       "enum": [
         "approval",
         "answer"
+      ],
+      "type": "string"
+    },
+    "ReviewResubmissionPolicy": {
+      "enum": [
+        "first-stage",
+        "resume-at-returning-stage"
+      ],
+      "type": "string"
+    },
+    "ReviewResultStatus": {
+      "enum": [
+        "approved",
+        "rejected",
+        "changes-requested",
+        "answered",
+        "cancelled",
+        "superseded"
       ],
       "type": "string"
     },
@@ -2072,13 +2339,14 @@
       ],
       "type": "string"
     },
-    "StrandedWork": {
+    "StalledReviews": {
       "additionalProperties": false,
+      "description": "Reviews of one policy version that a deciding profile no longer reaches.",
       "properties": {
-        "policy": {
+        "accessProfile": {
           "type": "string"
         },
-        "reason": {
+        "policy": {
           "type": "string"
         },
         "reviews": {
@@ -2095,7 +2363,7 @@
         "policy",
         "version",
         "reviews",
-        "reason"
+        "accessProfile"
       ],
       "type": "object"
     },
@@ -4246,6 +4514,11 @@
               },
               {
                 "required": [
+                  "applyCommand"
+                ]
+              },
+              {
+                "required": [
                   "plan"
                 ]
               },
@@ -4268,6 +4541,12 @@
         "apiVersion": {
           "const": "id.registrystack.org/formats/casework/report/v1",
           "type": "string"
+        },
+        "applyCommand": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "command": {
           "const": "plan",
@@ -4455,6 +4734,170 @@
             "string",
             "null"
           ]
+        },
+        "status": {
+          "$ref": "#/$defs/ReportStatus"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "command",
+        "ok",
+        "status",
+        "apiVersion",
+        "kind",
+        "version",
+        "diagnostics"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "ok": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "ok"
+                ]
+              },
+              {
+                "required": [
+                  "blockedBy"
+                ]
+              },
+              {
+                "required": [
+                  "policy"
+                ]
+              },
+              {
+                "required": [
+                  "policyVersion"
+                ]
+              },
+              {
+                "required": [
+                  "producer"
+                ]
+              },
+              {
+                "required": [
+                  "requestId"
+                ]
+              },
+              {
+                "required": [
+                  "resultId"
+                ]
+              },
+              {
+                "required": [
+                  "reviewStatus"
+                ]
+              },
+              {
+                "required": [
+                  "runtimeConfig"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "runtimeConfig",
+              "requestId",
+              "policy",
+              "policyVersion",
+              "producer",
+              "reviewStatus",
+              "resultId",
+              "blockedBy"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "apiVersion": {
+          "const": "id.registrystack.org/formats/casework/report/v1",
+          "type": "string"
+        },
+        "blockedBy": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "command": {
+          "const": "review-recovery-cancel-review",
+          "type": "string"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "CaseworkReport",
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "policy": {
+          "type": "string"
+        },
+        "policyVersion": {
+          "type": "string"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
+        "producer": {
+          "type": "string"
+        },
+        "requestId": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "resultId": {
+          "format": "uuid",
+          "type": "string"
+        },
+        "reviewStatus": {
+          "$ref": "#/$defs/ReviewResultStatus"
+        },
+        "runtimeConfig": {
+          "type": "string"
         },
         "status": {
           "$ref": "#/$defs/ReportStatus"

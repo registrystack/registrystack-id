@@ -1,0 +1,30 @@
+{
+  "uri": "https://id.registrystack.org/formats/coordinator/procedure/v1",
+  "title": "Registry Coordinator procedure v1 namespace",
+  "description": "XML namespace for Registry Coordinator extensions in BPMN 2.0 procedures.",
+  "kind": "namespace",
+  "status": "active",
+  "compatibility_line": "v1",
+  "owner": "coordinator",
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "ab32f29eee3e15a7f2707c1ee2a79fb5265149dc",
+    "path": "crates/registry-coordinator/src/authoring/procedure/xml.rs",
+    "sha256": "ca1b7fbdb8ba6abbf9695df38aeca4e508a4fa09c757d1f9bfa7f1e9b3c8fe6e"
+  },
+  "id": "https://id.registrystack.org/formats/coordinator/procedure/v1",
+  "documented_by": [
+    {
+      "title": "Contracts and machine identifiers",
+      "href": "https://docs.registrystack.org/reference/contracts/"
+    },
+    {
+      "title": "Registry Stack documentation",
+      "href": "https://docs.registrystack.org/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+  }
+}

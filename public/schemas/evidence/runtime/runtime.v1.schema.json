@@ -363,8 +363,9 @@ properties:
         maximum: 4294967295
       retentionDays:
         description: >-
-          Age in days after which a rotated file is deleted when the writer opens or rotates;
-          defaults to 90. The active file is never deleted. File destination only.
+          Age in days after which a rotated file is deleted when the writer opens or rotates.
+          The active file is never deleted. Required for, and accepted only with, a file
+          destination.
         type: integer
         minimum: 1
         maximum: 36500
@@ -386,6 +387,117 @@ properties:
     else:
       required:
         - path
+        - retentionDays
+  credentialStatus:
+    description: >-
+      Turns on credential status for this deployment (status-list-profile.yaml): the
+      PostgreSQL status ledger, the two status keys, and the public list route. Required
+      when any requirement in the bundle declares `credentialStatus`; startup is refused
+      without it and names the requirement. Allowed with no declaring requirement, so the
+      lists of credentials already issued stay served and can still be changed after a
+      requirement stops declaring status. Absent, Evidence opens no database connection
+      and serves no list. Startup is refused on a partial block and names the missing
+      member, when `service.providerId` is not an HTTPS origin, and when either status key
+      equals the other, the audit pseudonymization key, or the subject-binding secret.
+    type: object
+    additionalProperties: false
+    required:
+      - database
+      - pseudonymKeys
+      - holderDigestKeys
+    properties:
+      database:
+        description: >-
+          The PostgreSQL connection of the status ledger, provisioned with `evidencectl
+          provision` and `store: status` in its file. Evidence is the only writer; it applies its own
+          migrations through `migrationUrlRef` at startup and writes through the
+          least-privileged `runtimeUrlRef`.
+        $ref: '#/$defs/StatusDatabase'
+      pseudonymKeys:
+        description: >-
+          The status pseudonym key ring. Selector values are keyed with the current key before
+          anything is written; retained keys serve lookups of entries written before a
+          rotation.
+        $ref: '#/$defs/StatusKeyRing'
+      holderDigestKeys:
+        description: >-
+          The holder-key digest key ring. A holder-bound credential's holder key thumbprint
+          is keyed with the current key before it is written; the thumbprint itself is never
+          stored.
+        $ref: '#/$defs/StatusKeyRing'
+      listMaximumAgeDays:
+        description: >-
+          Age at which the open status list stops taking new entries, even when it is not yet
+          half full; a fresh list then opens. Defaults to 30.
+        type: integer
+        minimum: 1
+        maximum: 365
+        default: 30
+      publicationIntervalSeconds:
+        description: >-
+          Longest time between two publications of a list, and the `ttl` each list carries.
+          A status change is visible in the served list no later than one interval after it
+          is recorded. Defaults to 300.
+        type: integer
+        minimum: 60
+        maximum: 3600
+        default: 300
+      listLifetimeSeconds:
+        description: >-
+          How long a published list is valid, as `exp` minus `iat`. It must be at least twice
+          `publicationIntervalSeconds`. Defaults to 86400.
+        type: integer
+        minimum: 120
+        maximum: 604800
+        default: 86400
+      stalenessBoundHours:
+        description: >-
+          Longest time a published list stays valid after the oldest last successful source
+          observation of the reconciliation extracts, so a list is never served as current
+          past what the sources last confirmed. Each list's `exp` is the earlier of `iat`
+          plus `listLifetimeSeconds` and that observation plus this bound. Once the bound has
+          passed, no list is signed again and readiness reports `credentialStatus: stale`.
+          A requirement that declares `sourceChanges` starts its observation clock when the
+          process registers its mapping version, so a deployment whose reconciliation never
+          runs goes stale once this bound passes. Only a deployment whose requirements map no
+          source changes has no cap. Defaults to 36.
+        type: integer
+        minimum: 1
+        maximum: 720
+        default: 36
+      observationRetentionDays:
+        description: >-
+          How long a source observation, a keyed pseudonym of a person, is kept after the
+          source captured it. An observation whose subject still has a credential that is
+          neither revoked nor expired is kept for longer. Startup and `check` refuse a value
+          below the floor: the largest `maximumExtractAgeSeconds` among the sources of
+          requirements that declare `credentialStatus`, plus 4,220 seconds. Absent, 30 days or
+          the floor, whichever is longer.
+        type: integer
+        minimum: 1
+        maximum: 3650
+      hookSources:
+        description: >-
+          The publishers whose signed source changes Evidence accepts at `POST
+          /status/v1/source-changes`, each with the Standard Webhooks keys it signs with.
+          Every publisher a requirement's `credentialStatus.sourceChanges` names must be
+          listed; startup and `check` refuse the deployment otherwise and name the
+          requirement. Absent, the route is not mounted and only operators change status.
+        type: array
+        maxItems: 16
+        items:
+          $ref: '#/$defs/HookSource'
+      operatorClients:
+        description: >-
+          The OAuth clients admitted to the credential status operator routes under
+          `/v1/operator/credential-status/`. Each must be declared `human` in the
+          `clientActorKinds` of an issuer that admits it; startup and `check` refuse the
+          deployment otherwise. Absent or empty, the routes are not mounted.
+        type: array
+        maxItems: 16
+        uniqueItems: true
+        items:
+          $ref: '#/$defs/ExternalId'
   outboundTls:
     description: >-
       Groups outbound TLS trust for calls to configured sources; it can add private certificate
@@ -447,9 +559,9 @@ properties:
     additionalProperties: false
     required: [maximumDataOperations, acquisitionDeadlineMilliseconds, maximumResponseBytes]
     properties:
-      maximumDataOperations: {type: integer, minimum: 1, maximum: 18446744073709551615}
+      maximumDataOperations: {type: integer, minimum: 1, maximum: 100}
       acquisitionDeadlineMilliseconds: {type: integer, minimum: 1, maximum: 300000}
-      maximumResponseBytes: {type: integer, minimum: 1, maximum: 18446744073709551615}
+      maximumResponseBytes: {type: integer, minimum: 1, maximum: 16777216}
   sourceExtracts:
     description: >-
       Closed map of process-local extract files a source may read by logical name; the set of
@@ -501,6 +613,92 @@ $defs:
   local-id:
     type: string
     pattern: ^[a-z][a-z0-9._-]{0,127}$
+  StatusDatabase:
+    type: object
+    additionalProperties: false
+    description: >-
+      The shared platform PostgreSQL connection block. Both URLs are secret references and
+      may name the same secret.
+    required:
+      - runtimeUrlRef
+      - migrationUrlRef
+    properties:
+      runtimeUrlRef:
+        description: Secret reference to the least-privileged runtime connection URL.
+        $ref: '#/$defs/SecretReference'
+      migrationUrlRef:
+        description: Secret reference to the migration connection URL.
+        $ref: '#/$defs/SecretReference'
+      caBundleRef:
+        description: >-
+          Secret reference to a PEM root certificate the connection trusts. Absent, the
+          connection trusts the platform's root certificates.
+        $ref: '#/$defs/SecretReference'
+      transport:
+        description: >-
+          How the connection is protected, as in the shared platform block. Absent means
+          `verified-tls` (TLS with verification). `loopback-plaintext` requires every host to
+          be a Unix socket, a numeric loopback address or `localhost`.
+          `private-network-plaintext` also admits private IPv4 and IPv6 unique local
+          addresses. Either plaintext transport is refused outside the local assurance
+          profile.
+        enum:
+          - verified-tls
+          - loopback-plaintext
+          - private-network-plaintext
+  HookSource:
+    type: object
+    additionalProperties: false
+    description: One publisher of signed source changes and the keys it signs with.
+    required:
+      - publisher
+      - hmacSha256KeyRef
+    properties:
+      publisher:
+        description: >-
+          The absolute URI the publisher's hooks carry as their `source`, exactly as a
+          requirement's `sourceChanges.publisher` names it. Listed once.
+        $ref: '#/$defs/ExternalId'
+      hmacSha256KeyRef:
+        description: Secret reference to 32 to 64 exact key bytes shared only with this publisher.
+        $ref: '#/$defs/SecretReference'
+      previousHmacSha256KeyRef:
+        description: Secret reference to the previous key, accepted during a rotation.
+        $ref: '#/$defs/SecretReference'
+  StatusKeyRing:
+    type: object
+    additionalProperties: false
+    description: >-
+      One status key ring: the current key, used for every write, and earlier versions kept
+      for lookups. Each key holds at least 32 bytes. Versions are unique, retained versions
+      are lower than the current one, and no two versions share key material.
+    required:
+      - current
+    properties:
+      current:
+        $ref: '#/$defs/StatusKey'
+      retained:
+        description: Earlier key versions, used only to look up entries written before a rotation. Omitting it means none.
+        type: array
+        minItems: 1
+        maxItems: 8
+        items:
+          $ref: '#/$defs/StatusKey'
+  StatusKey:
+    type: object
+    additionalProperties: false
+    required:
+      - version
+      - keyRef
+    properties:
+      version:
+        description: The version recorded beside every value this key produced.
+        type: integer
+        minimum: 1
+        maximum: 2147483647
+      keyRef:
+        description: Secret reference to the key material, at least 32 bytes.
+        $ref: '#/$defs/SecretReference'
   SecretReference:
     type: string
     pattern: ^(?:secret:env/[A-Z][A-Z0-9_]{0,127}|secret:file/[a-z][a-z0-9._-]{0,127})$
@@ -556,7 +754,7 @@ $defs:
       baseUrl: {$ref: '#/$defs/Url'}
       credential: {$ref: '#/$defs/source-runtime-credential'}
       anonymousHttps: {const: operator-approved}
-      attemptTimeoutMilliseconds: {type: integer, minimum: 1, maximum: 18446744073709551615}
+      attemptTimeoutMilliseconds: {type: integer, minimum: 1, maximum: 300000}
       maximumResponseBytes: {type: integer, minimum: 1, maximum: 16777216}
       maximumConcurrency: {type: integer, minimum: 1, maximum: 256, default: 8}
       tlsTrustProfile: {$ref: '#/$defs/LocalId'}

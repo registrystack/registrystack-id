@@ -7,8 +7,8 @@
   "product": "registry-casework",
   "code": "request.body-too-large",
   "title": "Request body too large",
-  "summary": "The request body exceeds the one MiB limit.",
-  "description": "The request body exceeds the one MiB limit.",
+  "summary": "The request body exceeds the limit of this route: 64 MiB for a review file, one MiB everywhere else.",
+  "description": "The request body exceeds the limit of this route: 64 MiB for a review file, one MiB everywhere else.",
   "category": null,
   "http_statuses": [
     413
@@ -37,8 +37,8 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "53ea8042c22ee408d3dec5f3272c52240ab6e0e2",
+    "commit": "ab32f29eee3e15a7f2707c1ee2a79fb5265149dc",
     "path": "crates/registry-casework/src/problem.rs",
-    "sha256": "04d6db581ee11144f3af9c3764ee5fb894d3a075e640424a43c33216213bed3d"
+    "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
   }
 }

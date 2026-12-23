@@ -273,10 +273,9 @@
       ]
     },
     "ActionHandlerKindSource": {
-      "description": "The authored action-handler backend. The wasm backend is admitted when\nthis build of the compiler carries the `wasm` cargo feature, which\nvalidates a declared WASM handler module against the platform guest\nABI at compile time; without that feature a declared WASM handler is\nrefused with the pinned `breg.action.handler-wasm-build-unsupported`\ndiagnostic.",
+      "description": "Runtime of a named Action Plan.",
       "enum": [
-        "rhai",
-        "wasm"
+        "rhai"
       ],
       "type": "string"
     },
@@ -583,6 +582,10 @@
             }
           ],
           "properties": {
+            "allowedWhen": {
+              "$ref": "#/$defs/Predicate",
+              "description": "Predicate that restricts when this action input may carry a non-null value."
+            },
             "apiName": {
               "type": "string"
             },
@@ -605,6 +608,10 @@
             "required": {
               "default": false,
               "type": "boolean"
+            },
+            "requiredWhen": {
+              "$ref": "#/$defs/Predicate",
+              "description": "Predicate that makes this action input required when true."
             },
             "titleField": {
               "type": "string"
@@ -788,71 +795,24 @@
     "ActionRequirementSource": {
       "additionalProperties": false,
       "properties": {
-        "atLeast": {
-          "format": "int64",
-          "maximum": 9223372036854775807,
-          "minimum": -9223372036854775808,
-          "type": "integer"
-        },
-        "atLeastFromInput": {
-          "description": "Requires the stored value to be at or above the named required action\ninput of the same date, instant, or integer type.",
-          "type": "string"
-        },
-        "atMost": {
-          "format": "int64",
-          "maximum": 9223372036854775807,
-          "minimum": -9223372036854775808,
-          "type": "integer"
-        },
-        "atMostFromInput": {
-          "description": "Requires the stored value to be at or below the named required action\ninput of the same date, instant, or integer type.",
-          "type": "string"
-        },
-        "currentDate": {
-          "$ref": "#/$defs/CurrentDatePredicateSource"
-        },
-        "currentDateOffsetDays": {
-          "description": "Whole calendar days added to the registry-local date before applying\n`currentDate`. Zero preserves the unshifted comparison.",
-          "format": "int32",
-          "maximum": 365000,
-          "minimum": -365000,
-          "type": "integer"
-        },
-        "currentDateOffsetMonths": {
-          "description": "Whole calendar months added to the registry-local date before applying\n`currentDate`, clamping to the last day of a shorter month (January 31\nplus one month is February 28 or 29). Requires `currentDate`, is\nexclusive with `currentDateOffsetDays`, and zero preserves the\nunshifted comparison.",
-          "format": "int32",
-          "maximum": 12000,
-          "minimum": -12000,
-          "type": "integer"
-        },
-        "equals": {
-          "$ref": "#/$defs/ScalarLiteral"
-        },
-        "equalsFromInput": {
-          "type": "string"
-        },
-        "field": {
-          "default": "",
-          "type": "string"
-        },
         "input": {
           "type": "string"
         },
-        "isNull": {
-          "const": true,
-          "description": "Requires the stored value to be unset. Only `true` is read.",
-          "type": "boolean"
-        },
         "label": {
           "$ref": "#/$defs/DisplayText",
-          "description": "Authored refusal text, a constant of at most 256 bytes that requires\n`reason`. It is returned as the Problem `detail` and as the availability\n`guardLabel` exactly where `reason` is returned, so it is disclosed only\nwhen every guard and boundary fact is readable. It never replaces the\ngeneric precondition refusal."
+          "description": "Authored refusal text, a constant of at most 256 bytes that requires\n`reason`. Returned as the Problem `detail` and availability `label`\nonly when every guard and boundary fact is readable."
         },
         "reason": {
           "$ref": "#/$defs/LocalId",
           "description": "Stable application copy key; disclosure still requires readable guard facts."
         },
         "revision": {
-          "$ref": "#/$defs/GuardRevisionSource"
+          "$ref": "#/$defs/GuardRevisionSource",
+          "description": "Revision precondition (`revision: unchanged`), kept separate from `when`."
+        },
+        "when": {
+          "$ref": "#/$defs/Predicate",
+          "description": "Predicate over the referenced target record's fields (#3522)."
         }
       },
       "required": [
@@ -1059,6 +1019,9 @@
     "BooleanFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -1077,6 +1040,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "titleField": {
           "type": "string"
@@ -1112,34 +1078,6 @@
         "restricted"
       ],
       "type": "string"
-    },
-    "CommitEvidenceRequirementSource": {
-      "additionalProperties": false,
-      "properties": {
-        "atLeast": {
-          "format": "int64",
-          "maximum": 9223372036854775807,
-          "minimum": -9223372036854775808,
-          "type": "integer"
-        },
-        "atMost": {
-          "format": "int64",
-          "maximum": 9223372036854775807,
-          "minimum": -9223372036854775808,
-          "type": "integer"
-        },
-        "equals": true,
-        "equalsFromInput": {
-          "type": "string"
-        },
-        "output": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "output"
-      ],
-      "type": "object"
     },
     "CommitEvidenceSelectorSource": {
       "oneOf": [
@@ -1201,13 +1139,6 @@
         "requirement": {
           "type": "string"
         },
-        "requires": {
-          "default": [],
-          "items": {
-            "$ref": "#/$defs/CommitEvidenceRequirementSource"
-          },
-          "type": "array"
-        },
         "subjects": {
           "additionalProperties": {
             "$ref": "#/$defs/CommitEvidenceSubjectSource"
@@ -1216,6 +1147,9 @@
             "$ref": "#/$defs/ExternalId"
           },
           "type": "object"
+        },
+        "when": {
+          "$ref": "#/$defs/Predicate"
         }
       },
       "required": [
@@ -1456,6 +1390,9 @@
         {
           "additionalProperties": false,
           "properties": {
+            "activeOnly": {
+              "type": "boolean"
+            },
             "fields": {
               "items": {
                 "type": "string"
@@ -1470,10 +1407,7 @@
               "type": "string"
             },
             "when": {
-              "items": {
-                "$ref": "#/$defs/UniqueWhenPredicate"
-              },
-              "type": "array"
+              "$ref": "#/$defs/Predicate"
             }
           },
           "required": [
@@ -1646,6 +1580,9 @@
     "Crs84PointFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -1674,6 +1611,9 @@
           "default": false,
           "type": "boolean"
         },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "titleField": {
           "type": "string"
         },
@@ -1698,6 +1638,9 @@
     "Crs84PolygonFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -1732,6 +1675,9 @@
           "default": false,
           "type": "boolean"
         },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "titleField": {
           "type": "string"
         },
@@ -1753,13 +1699,6 @@
         "maximumPositions"
       ],
       "type": "object"
-    },
-    "CurrentDatePredicateSource": {
-      "enum": [
-        "on-or-after",
-        "on-or-before"
-      ],
-      "type": "string"
     },
     "DatasetOperation": {
       "description": "One thing a profile may do with a statistical dataset.",
@@ -1813,6 +1752,9 @@
     "DateFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -1839,6 +1781,9 @@
           "default": false,
           "type": "boolean"
         },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "titleField": {
           "type": "string"
         },
@@ -1862,6 +1807,9 @@
     "DecimalFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -1899,6 +1847,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "scale": {
           "format": "uint32",
@@ -2244,87 +2195,6 @@
       "pattern": "^sha256:[0-9a-f]{64}$",
       "type": "string"
     },
-    "DisclosureWhenPredicate": {
-      "description": "One literal test of a record's current values. Predicates in a condition\nare ANDed, and an absent member counts as null.",
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-equals",
-              "type": "string"
-            },
-            "value": true
-          },
-          "required": [
-            "type",
-            "field",
-            "value"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "The field equals one of 1 to 32 literals.",
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-in",
-              "type": "string"
-            },
-            "values": {
-              "items": true,
-              "type": "array"
-            }
-          },
-          "required": [
-            "type",
-            "field",
-            "values"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-is-null",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "field"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-is-not-null",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "field"
-          ],
-          "type": "object"
-        }
-      ]
-    },
     "DisclosureWithholdSource": {
       "description": "What a matching disclosure condition withholds from a profile it does not\nexempt.",
       "oneOf": [
@@ -2520,50 +2390,17 @@
     },
     "EventConditionSource": {
       "additionalProperties": false,
-      "description": "Closed Version 1 event selection language.\n\nA tagged shape leaves room for a later, separately governed rule ABI\nwithout turning fields into an ad hoc expression language. The shared\nreader's union helper decodes it, so an error inside a variant keeps its\nposition (CFG-SCHEMA-8). An unset value is named in `beforeIsNull` or\n`afterIsNull`; `null` is never a comparison literal (CFG-EMPTY-1).",
+      "description": "Closed Version 1 event selection language.\n\nA tagged shape leaves room for a later, separately governed rule ABI\nwithout turning fields into an ad hoc expression language. The shared\nreader's union helper decodes it, so an error inside a variant keeps its\nposition (CFG-SCHEMA-8). An unset value is stated with `isNull` in\n`before` or `after`; `null` is never a comparison literal (CFG-EMPTY-1).",
       "properties": {
-        "afterEquals": {
-          "additionalProperties": {
-            "$ref": "#/$defs/ScalarLiteral"
-          },
-          "default": {},
-          "description": "Required values after the change. Valid with created and patched triggers.",
-          "propertyNames": {
-            "$ref": "#/$defs/LocalId"
-          },
-          "type": "object"
+        "after": {
+          "$ref": "#/$defs/Predicate",
+          "description": "Predicate tested against the snapshot after the change."
         },
-        "afterIsNull": {
-          "default": [],
-          "description": "Fields that must be unset after the change. Valid with created and patched triggers.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "uniqueItems": true
-        },
-        "beforeEquals": {
-          "additionalProperties": {
-            "$ref": "#/$defs/ScalarLiteral"
-          },
-          "default": {},
-          "description": "Required values before the change. Valid with patched and tombstoned triggers.",
-          "propertyNames": {
-            "$ref": "#/$defs/LocalId"
-          },
-          "type": "object"
-        },
-        "beforeIsNull": {
-          "default": [],
-          "description": "Fields that must be unset before the change. Valid with patched and tombstoned triggers.",
-          "items": {
-            "type": "string"
-          },
-          "type": "array",
-          "uniqueItems": true
+        "before": {
+          "$ref": "#/$defs/Predicate",
+          "description": "Predicate tested against the snapshot before the change."
         },
         "changed": {
-          "default": [],
           "description": "Fields whose values must change. Only valid with the patched trigger.",
           "items": {
             "type": "string"
@@ -2572,22 +2409,14 @@
           "uniqueItems": true
         },
         "changedAny": {
-          "default": [],
           "description": "Fields of which at least one must change. Lists two or more fields and\nexcludes `changed`. Only valid with the patched trigger.",
           "items": {
             "type": "string"
           },
           "type": "array",
           "uniqueItems": true
-        },
-        "type": {
-          "const": "fields",
-          "type": "string"
         }
       },
-      "required": [
-        "type"
-      ],
       "type": "object"
     },
     "EventRecordCorrectionSource": {
@@ -3129,8 +2958,21 @@
       ],
       "type": "string"
     },
+    "HierarchyDeclarationSource": {
+      "additionalProperties": false,
+      "description": "Declares a Record type as a tree whose parent link is stored in `parent`.",
+      "properties": {
+        "parent": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "parent"
+      ],
+      "type": "object"
+    },
     "HookHandlerSource": {
-      "description": "Where a hook's handler runs.\n\nThe pairing rule: `rhai` requires `script`, `wasm` requires `module`,\n`url` requires `destinationId`, and each\nkind requires exactly its own fields and nothing else. `abi` is required on\n`rhai` and `wasm` and forbidden on `url`; its value is closed and checked at\ncompile time in [`crate::validate_hooks`].",
+      "description": "Where a hook's handler runs.\n\nA `rhai` handler requires `script` and `abi`. A `url` handler requires only\n`destinationId`. Each kind refuses extra fields. [`crate::validate_hooks`]\nchecks the required ABI at compile time.",
       "oneOf": [
         {
           "additionalProperties": false,
@@ -3152,29 +2994,6 @@
           "required": [
             "type",
             "script"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "description": "A reviewed WASM module in the project.",
-          "properties": {
-            "abi": {
-              "description": "The handler ABI the module speaks.",
-              "type": "string"
-            },
-            "module": {
-              "description": "Module path in the project.",
-              "type": "string"
-            },
-            "type": {
-              "const": "wasm",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "module"
           ],
           "type": "object"
         },
@@ -3204,7 +3023,7 @@
       "oneOf": [
         {
           "const": "before",
-          "description": "Runs inside the triggering transaction and may refuse or shape the\nchange. Local handler kinds only.",
+          "description": "Runs inside the triggering transaction and may refuse or shape the\nchange. Only Rhai handlers can run in this phase.",
           "type": "string"
         },
         {
@@ -3274,6 +3093,13 @@
       ],
       "type": "object"
     },
+    "IdentifierAllocation": {
+      "enum": [
+        "submit",
+        "apply"
+      ],
+      "type": "string"
+    },
     "IdentitySubmitGuardSource": {
       "additionalProperties": false,
       "description": "One authored identity condition on a Proposal Action.",
@@ -3314,6 +3140,9 @@
     "Int64FieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -3332,6 +3161,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "titleField": {
           "type": "string"
@@ -4144,6 +3976,476 @@
       ],
       "type": "object"
     },
+    "Predicate": {
+      "description": "Unified predicate expression tree.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "allOf": {
+              "items": {
+                "$ref": "#/$defs/Predicate"
+              },
+              "maxItems": 16,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "allOf"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "anyOf": {
+              "items": {
+                "$ref": "#/$defs/Predicate"
+              },
+              "maxItems": 16,
+              "minItems": 2,
+              "type": "array"
+            }
+          },
+          "required": [
+            "anyOf"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/Predicate"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "oneOf": [
+                {
+                  "not": {
+                    "required": [
+                      "output"
+                    ]
+                  },
+                  "required": [
+                    "field"
+                  ]
+                },
+                {
+                  "not": {
+                    "required": [
+                      "field"
+                    ]
+                  },
+                  "required": [
+                    "output"
+                  ]
+                }
+              ]
+            },
+            {
+              "oneOf": [
+                {
+                  "required": [
+                    "equals"
+                  ]
+                },
+                {
+                  "required": [
+                    "in"
+                  ]
+                },
+                {
+                  "required": [
+                    "isNull"
+                  ]
+                },
+                {
+                  "required": [
+                    "atLeast"
+                  ]
+                },
+                {
+                  "required": [
+                    "atMost"
+                  ]
+                },
+                {
+                  "required": [
+                    "lessThan"
+                  ]
+                },
+                {
+                  "required": [
+                    "greaterThan"
+                  ]
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "atLeast": {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "maximum": 9223372036854775807,
+                      "minimum": -9223372036854775808,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input": {
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "today": {
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "offsetDays",
+                          "offsetMonths"
+                        ]
+                      },
+                      "properties": {
+                        "offsetDays": {
+                          "maximum": 365000,
+                          "minimum": -365000,
+                          "type": "integer"
+                        },
+                        "offsetMonths": {
+                          "maximum": 12000,
+                          "minimum": -12000,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "today"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "atMost": {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "maximum": 9223372036854775807,
+                      "minimum": -9223372036854775808,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input": {
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "today": {
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "offsetDays",
+                          "offsetMonths"
+                        ]
+                      },
+                      "properties": {
+                        "offsetDays": {
+                          "maximum": 365000,
+                          "minimum": -365000,
+                          "type": "integer"
+                        },
+                        "offsetMonths": {
+                          "maximum": 12000,
+                          "minimum": -12000,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "today"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "equals": {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "maximum": 9223372036854775807,
+                      "minimum": -9223372036854775808,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input": {
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "today": {
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "offsetDays",
+                          "offsetMonths"
+                        ]
+                      },
+                      "properties": {
+                        "offsetDays": {
+                          "maximum": 365000,
+                          "minimum": -365000,
+                          "type": "integer"
+                        },
+                        "offsetMonths": {
+                          "maximum": 12000,
+                          "minimum": -12000,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "today"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "field": {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            },
+            "greaterThan": {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "maximum": 9223372036854775807,
+                      "minimum": -9223372036854775808,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input": {
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "today": {
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "offsetDays",
+                          "offsetMonths"
+                        ]
+                      },
+                      "properties": {
+                        "offsetDays": {
+                          "maximum": 365000,
+                          "minimum": -365000,
+                          "type": "integer"
+                        },
+                        "offsetMonths": {
+                          "maximum": 12000,
+                          "minimum": -12000,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "today"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "in": {
+              "items": {
+                "oneOf": [
+                  {
+                    "type": "boolean"
+                  },
+                  {
+                    "maximum": 9223372036854775807,
+                    "minimum": -9223372036854775808,
+                    "type": "integer"
+                  },
+                  {
+                    "type": "string"
+                  }
+                ]
+              },
+              "maxItems": 32,
+              "minItems": 1,
+              "type": "array",
+              "uniqueItems": true
+            },
+            "isNull": {
+              "type": "boolean"
+            },
+            "lessThan": {
+              "oneOf": [
+                {
+                  "oneOf": [
+                    {
+                      "type": "boolean"
+                    },
+                    {
+                      "maximum": 9223372036854775807,
+                      "minimum": -9223372036854775808,
+                      "type": "integer"
+                    },
+                    {
+                      "type": "string"
+                    }
+                  ]
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "input": {
+                      "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "input"
+                  ],
+                  "type": "object"
+                },
+                {
+                  "additionalProperties": false,
+                  "properties": {
+                    "today": {
+                      "additionalProperties": false,
+                      "not": {
+                        "required": [
+                          "offsetDays",
+                          "offsetMonths"
+                        ]
+                      },
+                      "properties": {
+                        "offsetDays": {
+                          "maximum": 365000,
+                          "minimum": -365000,
+                          "type": "integer"
+                        },
+                        "offsetMonths": {
+                          "maximum": 12000,
+                          "minimum": -12000,
+                          "type": "integer"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "required": [
+                    "today"
+                  ],
+                  "type": "object"
+                }
+              ]
+            },
+            "output": {
+              "pattern": "^[a-z][a-z0-9_-]{0,63}$",
+              "type": "string"
+            }
+          },
+          "type": "object"
+        }
+      ],
+      "title": "Predicate"
+    },
     "ProposalApplicationSource": {
       "oneOf": [
         {
@@ -4330,7 +4632,9 @@
         "cancelled",
         "applied",
         "rejected",
-        "review-returned"
+        "review-returned",
+        "blocked",
+        "review-request-refused"
       ],
       "type": "string"
     },
@@ -4537,6 +4841,11 @@
         },
         "additions": {
           "$ref": "#/$defs/AdditionSlotSource"
+        },
+        "allocateIdentifiers": {
+          "$ref": "#/$defs/IdentifierAllocation",
+          "default": "submit",
+          "description": "Allocate generated identifiers for all created Records at Submit (the default)\nor at Apply. Use Submit if anyone must inspect the values before approval."
         },
         "application": {
           "$ref": "#/$defs/ProposalApplicationSource",
@@ -4933,6 +5242,9 @@
     "ReferenceFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -4965,6 +5277,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "target": {
           "type": "string"
@@ -5013,7 +5328,7 @@
           "description": "An optional human label for the project."
         },
         "timezone": {
-          "description": "The IANA time zone the registry answers \"today\" in, such as\n`Asia/Colombo`. Required when the project reads a date-interval\n`:current`, compares a `currentDate` requirement, calls\n`registry_context.evaluation_date()` on a live read, or declares a\nstatistics dataset.",
+          "description": "The IANA time zone the registry answers \"today\" in, such as\n`Asia/Colombo`. Required when the project reads a date-interval\n`:current`, compares a guard with `today`, calls\n`registry_context.evaluation_date()` on a live read, or declares a\nstatistics dataset.",
           "type": "string"
         },
         "titleField": {
@@ -5031,6 +5346,14 @@
         "canonicalBaseIri"
       ],
       "type": "object"
+    },
+    "ReleaseEventTransition": {
+      "description": "The committed release changes a release hook observes.",
+      "enum": [
+        "published",
+        "withdrawn"
+      ],
+      "type": "string"
     },
     "RequiredFilterSource": {
       "additionalProperties": false,
@@ -5274,31 +5597,53 @@
       "additionalProperties": false,
       "else": {
         "else": {
+          "else": {
+            "required": [
+              "claim"
+            ]
+          },
+          "if": {
+            "required": [
+              "value"
+            ]
+          },
           "required": [
-            "claim"
-          ]
+            "field",
+            "operator"
+          ],
+          "then": {
+            "properties": {
+              "claim": false,
+              "operator": {
+                "const": "equals"
+              }
+            }
+          }
         },
         "if": {
           "required": [
-            "value"
+            "membership"
           ]
         },
         "required": [
-          "field",
-          "operator"
+          "field"
         ],
         "then": {
           "properties": {
             "claim": false,
-            "operator": {
-              "const": "equals"
-            }
+            "field": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "fields": false,
+            "operator": false,
+            "value": false,
+            "within": false
           }
         }
       },
       "if": {
         "required": [
-          "membership"
+          "within"
         ]
       },
       "properties": {
@@ -5308,6 +5653,14 @@
         "field": {
           "type": "string"
         },
+        "fields": {
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
         "membership": {
           "$ref": "#/$defs/LocalId"
         },
@@ -5316,20 +5669,23 @@
         },
         "value": {
           "$ref": "#/$defs/RowBoundaryValue"
+        },
+        "within": {
+          "$ref": "#/$defs/LocalId"
         }
       },
-      "required": [
-        "field"
-      ],
       "then": {
         "properties": {
           "claim": false,
-          "field": {
-            "$ref": "#/$defs/LocalId"
-          },
+          "field": false,
           "operator": false,
           "value": false
-        }
+        },
+        "required": [
+          "within",
+          "fields",
+          "membership"
+        ]
       },
       "type": "object"
     },
@@ -5404,14 +5760,6 @@
       ],
       "description": "A fixed boundary uses a scalar in the Record field's JSON wire type."
     },
-    "ScalarLiteral": {
-      "description": "A comparison literal: a boolean, a number, or text.",
-      "type": [
-        "boolean",
-        "number",
-        "string"
-      ]
-    },
     "SelectorProfileSource": {
       "additionalProperties": false,
       "properties": {
@@ -5485,14 +5833,14 @@
       "type": "object"
     },
     "StatisticalContributorSource": {
-      "description": "Who a summed value belongs to, for the contributor minimum and the\ndominance rule of a minimum-count-and-rounding release.",
+      "description": "Who stands behind a cell of a minimum-count-and-rounding dataset, for its\nminimum count and the dominance rule of a released sum.",
       "oneOf": [
         {
           "additionalProperties": false,
-          "description": "A value belongs to the Record its `reference` field names, so one\ncontributor may own many unit Records.",
+          "description": "A cell's contributors are the Records its `reference` field names, so\none contributor may own many unit Records.",
           "properties": {
             "field": {
-              "description": "The unit Record `reference` field naming the contributor. The\npublisher must be able to read it.",
+              "description": "The unit Record `reference` field naming the contributor. The\npublisher, or without a publisher every profile that computes the\ndataset's cells, must be able to read it.",
               "type": "string"
             },
             "type": {
@@ -5508,7 +5856,7 @@
         },
         {
           "additionalProperties": false,
-          "description": "Each unit Record is its own contributor.",
+          "description": "Each unit Record is its own contributor: the owner's statement that\none Record is one person or organisation.",
           "properties": {
             "type": {
               "const": "each-record",
@@ -5527,11 +5875,11 @@
       "oneOf": [
         {
           "additionalProperties": false,
-          "description": "Count and distinct-count cells below `minimumCount` are suppressed and\ncounts are rounded to a multiple of `roundingBase`. A sum cell is\nsuppressed when fewer than `minimumCount` contributors stand behind it\nor when the p% rule finds it dominated; an `int64` sum is rounded like\na count and a decimal sum is exact. A release carries counts and\ndistinct counts; a sum is held until its disclosure rules are reviewed,\nand a mean, ratio or percentile is read live or released exactly. A\ndataset that declares a sum and grants `publish` also names who a value\nbelongs to (`contributor`) and the p of the p% rule\n(`dominancePercent`); every other dataset omits both.",
+          "description": "Count and distinct-count cells below `minimumCount` are suppressed and\ncounts are rounded to a multiple of `roundingBase`. `minimumCount`\ncounts the distinct contributors of a cell (`contributor`), for every\nmeasure, while a published count still counts Records. A sum cell is\nalso suppressed when the p% rule finds it dominated; an `int64` sum is\nrounded like a count and a decimal sum is exact. A release carries\ncounts and distinct counts; a sum is held until its disclosure rules\nare reviewed, and a mean, ratio or percentile is read live or released\nexactly. A dataset that declares a sum and grants `publish` also names\nthe p of the p% rule (`dominancePercent`); every other dataset omits\nit.",
           "properties": {
             "contributor": {
               "$ref": "#/$defs/StatisticalContributorSource",
-              "description": "Who a summed value belongs to. A cell is withheld when fewer than\n`minimumCount` contributors stand behind it. Required when the\ndataset declares a sum and grants `publish`, and refused otherwise."
+              "description": "Who stands behind a cell: a cell is withheld when fewer than\n`minimumCount` contributors stand behind it. Required, with no\ndefault: `each-record` states that each Record is a different\nperson or organisation, and `field` names the reference field to\nthe person or organisation when one may own several Records."
             },
             "dominancePercent": {
               "description": "The p of the p% rule, 1 to 100: a sum cell is withheld when the\nvalues outside its two largest contributors total less than p% of\nthe largest. Required when the dataset declares a sum and grants\n`publish`, and refused otherwise.",
@@ -5541,12 +5889,14 @@
               "type": "integer"
             },
             "minimumCount": {
+              "description": "At least 3: at 2, a suppressed positive count identifies exactly\none unit. Changing it gives the dataset a new definition digest,\nand so a new release series.",
               "format": "uint64",
               "maximum": 9007199254740991,
-              "minimum": 2,
+              "minimum": 3,
               "type": "integer"
             },
             "roundingBase": {
+              "description": "At least 2. A value above twice `minimumCount` is admitted with a\nfinding: a published count can then round to zero.",
               "format": "uint64",
               "maximum": 9007199254740991,
               "minimum": 2,
@@ -5658,6 +6008,39 @@
         }
       ]
     },
+    "StatisticalReleaseHookSource": {
+      "additionalProperties": false,
+      "description": "One observer of a statistical release lifecycle event, shaped like a\nProposal hook.",
+      "properties": {
+        "description": {
+          "$ref": "#/$defs/DisplayText"
+        },
+        "handler": {
+          "$ref": "#/$defs/HookHandlerSource",
+          "description": "A `url` handler. A release observer answers nothing, so local\nhandlers are refused."
+        },
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "$ref": "#/$defs/DisplayText",
+          "description": "Authored presentation only; labels never establish identity or authority."
+        },
+        "transitions": {
+          "description": "Omit to observe both publication and withdrawal.",
+          "items": {
+            "$ref": "#/$defs/ReleaseEventTransition"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "handler"
+      ],
+      "type": "object"
+    },
     "StatisticalTemporalValiditySource": {
       "enum": [
         "temporal"
@@ -5695,6 +6078,9 @@
     "StringFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -5740,6 +6126,9 @@
           "default": false,
           "type": "boolean"
         },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "titleField": {
           "type": "string"
         },
@@ -5764,6 +6153,9 @@
     "StructuredFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -5795,6 +6187,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "schema": {
           "x-registry-foreign": "json-schema-2020-12"
@@ -5874,6 +6269,9 @@
     "TextFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -5908,6 +6306,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "titleField": {
           "type": "string"
@@ -5965,30 +6366,6 @@
       },
       "type": "object"
     },
-    "TimerPredicateSource": {
-      "additionalProperties": false,
-      "description": "A bounded conjunction of equality checks over current stored fields.",
-      "properties": {
-        "equals": {
-          "additionalProperties": {
-            "$ref": "#/$defs/ScalarLiteral"
-          },
-          "propertyNames": {
-            "$ref": "#/$defs/LocalId"
-          },
-          "type": "object"
-        },
-        "type": {
-          "const": "fields",
-          "type": "string"
-        }
-      },
-      "required": [
-        "type",
-        "equals"
-      ],
-      "type": "object"
-    },
     "TimerSource": {
       "additionalProperties": false,
       "description": "One timer attached to a governed Record type.",
@@ -6018,7 +6395,7 @@
           "type": "string"
         },
         "when": {
-          "$ref": "#/$defs/TimerPredicateSource"
+          "$ref": "#/$defs/Predicate"
         }
       },
       "required": [
@@ -6040,6 +6417,9 @@
     "TimestampFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -6058,6 +6438,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "titleField": {
           "type": "string"
@@ -6079,76 +6462,6 @@
       ],
       "type": "object"
     },
-    "UniqueWhenPredicate": {
-      "oneOf": [
-        {
-          "additionalProperties": false,
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-equals",
-              "type": "string"
-            },
-            "value": true
-          },
-          "required": [
-            "type",
-            "field",
-            "value"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-is-null",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "field"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "field": {
-              "type": "string"
-            },
-            "type": {
-              "const": "field-is-not-null",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type",
-            "field"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "type": {
-              "const": "active-lifecycle",
-              "type": "string"
-            }
-          },
-          "required": [
-            "type"
-          ],
-          "type": "object"
-        }
-      ]
-    },
     "Url": {
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
       "format": "uri",
@@ -6159,6 +6472,9 @@
     "UuidFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -6177,6 +6493,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "titleField": {
           "type": "string"
@@ -6208,6 +6527,9 @@
     "VocabularyCodeFieldSourceSchema": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate"
+        },
         "apiName": {
           "type": "string"
         },
@@ -6226,6 +6548,9 @@
         "required": {
           "default": false,
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate"
         },
         "titleField": {
           "type": "string"
@@ -6897,11 +7222,8 @@
                   "uniqueItems": true
                 },
                 "when": {
-                  "description": "One to four literal tests of the record's current values, ANDed.",
-                  "items": {
-                    "$ref": "#/$defs/DisclosureWhenPredicate"
-                  },
-                  "type": "array"
+                  "$ref": "#/$defs/Predicate",
+                  "description": "A predicate over the record's current values in the unified predicate language."
                 },
                 "withhold": {
                   "$ref": "#/$defs/DisclosureWithholdSource"
@@ -6933,6 +7255,9 @@
           },
           "geojson": {
             "$ref": "#/$defs/GeoJsonSource"
+          },
+          "hierarchy": {
+            "$ref": "#/$defs/HierarchyDeclarationSource"
           },
           "hooks": {
             "default": [],
@@ -7083,6 +7408,13 @@
           "exactReads": {
             "$ref": "#/$defs/StatisticalExactReadsSource",
             "description": "How `read-exact` reads compute. Required when a profile holds `read-exact` on the dataset, and refused otherwise."
+          },
+          "hooks": {
+            "description": "Post-commit observers of the fixed, identifier-only release event.\nHooks never change the definition digest.",
+            "items": {
+              "$ref": "#/$defs/StatisticalReleaseHookSource"
+            },
+            "type": "array"
           },
           "label": {
             "$ref": "#/$defs/DisplayText",
@@ -7293,7 +7625,7 @@
             "$ref": "#/$defs/StatisticalPeriodSource"
           },
           "population": {
-            "type": "string"
+            "$ref": "#/$defs/Predicate"
           },
           "recordType": {
             "type": "string"
