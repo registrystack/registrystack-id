@@ -36,6 +36,10 @@
         "acquisition": {
           "$ref": "#/$defs/Acquisition"
         },
+        "credentialStatus": {
+          "$ref": "#/$defs/CredentialStatus",
+          "description": "Declares that every SD-JWT VC issued for this definition carries a\nstatus list reference, so its issuer can suspend or revoke it. Written\n`{}`. `representations` may then list only `sd-jwt-vc` and\n`sd-jwt-vc-batch`: the definition offers no other representation, so\nevery answer it issues can be withdrawn."
+        },
         "derive": {
           "$ref": "#/$defs/DerivationCall"
         },
@@ -109,7 +113,7 @@
         },
         "validitySeconds": {
           "format": "uint64",
-          "maximum": 31536000,
+          "maximum": 315360000,
           "minimum": 1,
           "type": "integer"
         }
@@ -165,6 +169,17 @@
         "profile",
         "field"
       ],
+      "type": "object"
+    },
+    "CredentialStatus": {
+      "additionalProperties": false,
+      "description": "An assertion definition's `credentialStatus` declaration, written `{}`\nwhen only operators change status.",
+      "properties": {
+        "sourceChanges": {
+          "$ref": "#/$defs/SourceChanges",
+          "description": "How signed record changes from one publisher move the status of this\ndefinition's credentials. Absent, only operators change status."
+        }
+      },
       "type": "object"
     },
     "DefinitionDisplay": {
@@ -276,6 +291,11 @@
         "alternatives"
       ],
       "type": "object"
+    },
+    "Digest": {
+      "description": "A SHA-256 digest: `sha256:` followed by 64 lowercase hex digits.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
     },
     "DisplayLogo": {
       "additionalProperties": false,
@@ -788,6 +808,22 @@
       ],
       "type": "string"
     },
+    "ProjectionMapping": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "file": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "file",
+        "digest"
+      ],
+      "type": "object"
+    },
     "PublicCheck": {
       "additionalProperties": false,
       "description": "The public certificate check's view of one assertion definition: where the\nstored check code is read from, and which two outputs form the answer. Other\noutputs of the definition stay on the relying-service path.",
@@ -951,6 +987,69 @@
       ],
       "type": "object"
     },
+    "SourceChanges": {
+      "additionalProperties": false,
+      "description": "The source-change mapping of one definition. A record change names the\nsubject through `fields`, and its `statusField` value maps through\n`statusValues`; a value the mapping does not name changes nothing. A\ntombstoned record suspends and never revokes, and no source change\nreinstates a credential.",
+      "properties": {
+        "fields": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "description": "Every selector field of the definition's lookup, each named by the\nsource field that carries it.",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
+        "mappingVersion": {
+          "description": "Raised on every change to this mapping.",
+          "format": "uint32",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "maximumChangePercent": {
+          "description": "The reconciliation guard, in percent of live entries. Defaults to 5.",
+          "format": "uint32",
+          "maximum": 100,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "publisher": {
+          "$ref": "#/$defs/ExternalId",
+          "description": "The absolute URI the publisher's hooks carry as their source. The\nruntime file's `credentialStatus.hookSources` lists its keys."
+        },
+        "recordType": {
+          "$ref": "#/$defs/ExternalId",
+          "description": "The source record type, as the publisher's hooks carry it."
+        },
+        "statusField": {
+          "$ref": "#/$defs/ExternalId",
+          "description": "The source field that carries the record's status."
+        },
+        "statusValues": {
+          "additionalProperties": {
+            "$ref": "#/$defs/SourceStatus"
+          },
+          "description": "What each named source status value means: valid, suspended or\nrevoked. Each source value is 1 to 256 bytes of UTF-8 with no control\ncharacters.",
+          "maxProperties": 64,
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object"
+        }
+      },
+      "required": [
+        "publisher",
+        "mappingVersion",
+        "recordType",
+        "fields",
+        "statusField",
+        "statusValues"
+      ],
+      "type": "object"
+    },
     "SourceInput": {
       "additionalProperties": false,
       "properties": {
@@ -990,6 +1089,10 @@
         "entrypoint": {
           "type": "string"
         },
+        "mapping": {
+          "$ref": "#/$defs/ProjectionMapping",
+          "description": "The exact reviewed AdapterMapping that generated this projection."
+        },
         "schema": {
           "type": "string"
         },
@@ -1003,6 +1106,15 @@
         "schema"
       ],
       "type": "object"
+    },
+    "SourceStatus": {
+      "description": "The credential status a source status value maps to.",
+      "enum": [
+        "valid",
+        "suspended",
+        "revoked"
+      ],
+      "type": "string"
     },
     "Subject": {
       "additionalProperties": false,

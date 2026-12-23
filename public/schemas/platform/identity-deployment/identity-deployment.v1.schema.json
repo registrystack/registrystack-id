@@ -109,10 +109,11 @@
           "items": {
             "type": "string"
           },
-          "type": "array"
+          "type": "array",
+          "uniqueItems": true
         }
       ],
-      "description": "A static claim value."
+      "description": "A static claim value. A product reads a list's values as a set, so a\nlist states each value once."
     },
     "Client": {
       "additionalProperties": false,
@@ -472,7 +473,7 @@
       "description": "An extension user type: an additional ThunderID user schema.",
       "properties": {
         "attributes": {
-          "description": "Optional string attributes beyond username, email and password.",
+          "description": "Optional attributes beyond username, email and password. Each is a\nstring unless a product's identity facts declare it `string-array`.",
           "items": {
             "type": "string"
           },

@@ -316,7 +316,7 @@
     },
     "CodeMap": {
       "additionalProperties": false,
-      "description": "One code map: an explicit conversion table, the port of Camel's type\nconverter. No\nconverter chains; a key with no entry raises `conversion.unmapped`.\nThe member stays small enough for CFG-YAML-6 so its content can move to\na digest-pinned data file without a format change.",
+      "description": "One code map: an explicit conversion table, the port of Camel's type\nconverter. A missing key raises `conversion.unmapped` on a route or\n`mapping.unmapped` in a checked assignment. Converters cannot be chained.\nThe member stays small enough for CFG-YAML-6 so its content can move to\na digest-pinned data file without a format change.",
       "properties": {
         "entries": {
           "additionalProperties": true,
@@ -529,6 +529,7 @@
         "enrich",
         "errorHandler",
         "filter",
+        "handoff",
         "idempotentConsumer",
         "loop",
         "onException",
@@ -556,7 +557,7 @@
         "attemptTimeoutMilliseconds": {
           "description": "The longest one attempt to this endpoint may take, in milliseconds.\nEvidence defaults an omission to 30 seconds; facade and job require an\nexplicit value within their ten-second policy. The profile compiler\nowns that policy rather than the shared wire shape.",
           "format": "uint64",
-          "maximum": 18446744073709551615,
+          "maximum": 300000,
           "minimum": 1,
           "type": "integer"
         },
@@ -1039,6 +1040,72 @@
           "type": "string"
         }
       ]
+    },
+    "HandoffSlot": {
+      "description": "The single destination for the verified reference. A body slot is\na JSON Pointer into the reviewed read-only POST.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "properties": {
+            "path": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "query": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "body": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "body"
+          ],
+          "type": "object"
+        }
+      ]
+    },
+    "HandoffStep": {
+      "additionalProperties": false,
+      "description": "A checked boundary between two fixed Evidence reads. The engine\nverifies the helper's one-field result and the rendered request.",
+      "properties": {
+        "from": {
+          "type": "string"
+        },
+        "helper": {
+          "$ref": "#/$defs/RhaiExpression"
+        },
+        "slot": {
+          "$ref": "#/$defs/HandoffSlot"
+        },
+        "to": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "from",
+        "to",
+        "slot",
+        "helper"
+      ],
+      "type": "object"
     },
     "HostProtocol": {
       "additionalProperties": false,
@@ -2212,6 +2279,19 @@
           },
           "required": [
             "validateSchema"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Isolate an Evidence follow-up and bind one verified fact to its\noutgoing slot. This is an Adapter extension to body replacement.",
+          "properties": {
+            "handoff": {
+              "$ref": "#/$defs/HandoffStep"
+            }
+          },
+          "required": [
+            "handoff"
           ],
           "type": "object"
         },

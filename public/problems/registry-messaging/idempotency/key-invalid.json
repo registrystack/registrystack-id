@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-messaging/idempotency/key-invalid",
+  "type": "https://id.registrystack.org/problems/registry-messaging/idempotency/key-invalid",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-messaging",
+  "code": "idempotency.key-invalid",
+  "title": "Idempotency key invalid",
+  "summary": "Supply one Idempotency-Key header of 1 to 256 visible ASCII bytes.",
+  "description": "Supply one Idempotency-Key header of 1 to 256 visible ASCII bytes.",
+  "category": null,
+  "http_statuses": [
+    400
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "ab32f29eee3e15a7f2707c1ee2a79fb5265149dc",
+    "path": "crates/registry-messaging-core/src/problem.rs",
+    "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
+  }
+}

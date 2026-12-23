@@ -7,8 +7,8 @@
   "product": "registry-casework",
   "code": "review.query-too-broad",
   "title": "Review query too broad",
-  "summary": "Narrow the queue or exact subject query to complete it within the configured read budget.",
-  "description": "Narrow the queue or exact subject query to complete it within the configured read budget.",
+  "summary": "Casework cannot check every case this request needs within its limits. Choose a queue or an exact subject. To see all cases, list them by due date or subject and leave out the reference.",
+  "description": "Casework cannot check every case this request needs within its limits. Choose a queue or an exact subject. To see all cases, list them by due date or subject and leave out the reference.",
   "category": null,
   "http_statuses": [
     422
@@ -37,8 +37,8 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "53ea8042c22ee408d3dec5f3272c52240ab6e0e2",
+    "commit": "ab32f29eee3e15a7f2707c1ee2a79fb5265149dc",
     "path": "crates/registry-casework/src/problem.rs",
-    "sha256": "04d6db581ee11144f3af9c3764ee5fb894d3a075e640424a43c33216213bed3d"
+    "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
   }
 }

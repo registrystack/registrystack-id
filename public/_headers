@@ -94,6 +94,11 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
 
+/contracts/breg/statistical-release-event/v1
+  Content-Type: application/schema+json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
 /schemas/adapter/*.json
   Content-Type: application/schema+json; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -174,6 +179,11 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400
 
+/schemas/evidence/holder-bound-verification-policy/holder-bound-verification-policy.v2.schema.json
+  Content-Type: application/yaml; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
 /schemas/evidence/mock-plan/mock-plan.v1alpha1.schema.json
   Content-Type: application/schema+json; charset=utf-8
   Access-Control-Allow-Origin: *
@@ -250,6 +260,11 @@
   Cache-Control: public, max-age=86400
 
 /schemas/evidence/verification-policy/verification-policy.v1.schema.json
+  Content-Type: application/yaml; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=86400
+
+/schemas/evidence/verification-policy/verification-policy.v2.schema.json
   Content-Type: application/yaml; charset=utf-8
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=86400

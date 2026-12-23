@@ -93,7 +93,9 @@
       "enum": [
         "EdDSA",
         "ES256",
-        "RS256"
+        "ES384",
+        "RS256",
+        "RS384"
       ],
       "type": "string"
     },
@@ -261,7 +263,7 @@
             "type": "array",
             "uniqueItems": true
           },
-          "description": "External client identifiers mapped to the exact issuer strings they may assert. Omit to apply no assertion-issuer rule. A present map has one to 32 clients, each within 128 bytes, with one to eight distinct nonempty issuers within 512 bytes.",
+          "description": "External client identifiers mapped to the exact issuer strings they may assert. Omitted, a token carrying registry_assertion_issuer is refused. A present map has one to 32 clients, each within 128 bytes, with one to eight distinct nonempty issuers within 512 bytes.",
           "maxProperties": 32,
           "minProperties": 1,
           "propertyNames": {
@@ -315,46 +317,6 @@
         "algorithms",
         "maximumTokenLifetimeSeconds"
       ],
-      "type": "object"
-    },
-    "TargetClaimName": {
-      "description": "The name of one direct JWT claim, within 128 ASCII bytes. Dots are literal characters. Omit to retain the governed runtime's default claim name; claim-role uniqueness and reserved names are revalidated with the complete authentication configuration.",
-      "maxLength": 128,
-      "minLength": 1,
-      "pattern": "^[A-Za-z_][A-Za-z0-9_.-]{0,127}$",
-      "type": "string"
-    },
-    "TargetClaimNames": {
-      "additionalProperties": false,
-      "properties": {
-        "actorKind": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "approver": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "grantBounds": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "grantClient": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "grantExp": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "grantId": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "grantResource": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "grantSourceIssuer": {
-          "$ref": "#/$defs/TargetClaimName"
-        },
-        "purpose": {
-          "$ref": "#/$defs/TargetClaimName"
-        }
-      },
       "type": "object"
     },
     "TargetConnection": {
@@ -590,6 +552,81 @@
       ],
       "type": "string"
     },
+    "TargetCredentialStatus": {
+      "additionalProperties": false,
+      "description": "The runtime file's `credentialStatus` block, projected verbatim. Omitted\noptional members stay omitted, so the runtime applies its defaults; the\nruntime alone checks how the block binds the package.",
+      "properties": {
+        "database": {
+          "$ref": "#/$defs/TargetStatusDatabase"
+        },
+        "holderDigestKeys": {
+          "$ref": "#/$defs/TargetStatusKeyRing"
+        },
+        "hookSources": {
+          "items": {
+            "$ref": "#/$defs/TargetStatusHookSource"
+          },
+          "maxItems": 16,
+          "type": "array"
+        },
+        "listLifetimeSeconds": {
+          "format": "uint32",
+          "maximum": 604800,
+          "minimum": 120,
+          "type": "integer"
+        },
+        "listMaximumAgeDays": {
+          "format": "uint32",
+          "maximum": 365,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "observationRetentionDays": {
+          "format": "uint32",
+          "maximum": 3650,
+          "minimum": 1,
+          "type": "integer"
+        },
+        "operatorClients": {
+          "items": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "maxItems": 16,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "pseudonymKeys": {
+          "$ref": "#/$defs/TargetStatusKeyRing"
+        },
+        "publicationIntervalSeconds": {
+          "format": "uint32",
+          "maximum": 3600,
+          "minimum": 60,
+          "type": "integer"
+        },
+        "stalenessBoundHours": {
+          "format": "uint32",
+          "maximum": 720,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "database",
+        "pseudonymKeys",
+        "holderDigestKeys"
+      ],
+      "type": "object"
+    },
+    "TargetDatabaseTransport": {
+      "description": "How the status ledger connection is protected. Absent means\n`verified-tls`.",
+      "enum": [
+        "verified-tls",
+        "loopback-plaintext",
+        "private-network-plaintext"
+      ],
+      "type": "string"
+    },
     "TargetEndpointBinding": {
       "additionalProperties": false,
       "properties": {
@@ -770,9 +807,6 @@
       "properties": {
         "actorClaim": {
           "type": "string"
-        },
-        "claims": {
-          "$ref": "#/$defs/TargetClaimNames"
         },
         "evidenceAudienceClaim": {
           "type": "string"
@@ -1040,7 +1074,7 @@
         "maximumAssertionValiditySeconds": {
           "description": "The longest validity, in seconds, any definition on this target may\nsign an assertion for.",
           "format": "uint64",
-          "maximum": 31536000,
+          "maximum": 315360000,
           "minimum": 1,
           "type": "integer"
         }
@@ -1082,6 +1116,87 @@
         "maximumDataOperations",
         "acquisitionDeadlineMilliseconds",
         "maximumResponseBytes"
+      ],
+      "type": "object"
+    },
+    "TargetStatusDatabase": {
+      "additionalProperties": false,
+      "description": "The shared platform PostgreSQL connection block of the status ledger.",
+      "properties": {
+        "caBundleRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "migrationUrlRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "runtimeUrlRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "transport": {
+          "$ref": "#/$defs/TargetDatabaseTransport"
+        }
+      },
+      "required": [
+        "runtimeUrlRef",
+        "migrationUrlRef"
+      ],
+      "type": "object"
+    },
+    "TargetStatusHookSource": {
+      "additionalProperties": false,
+      "properties": {
+        "hmacSha256KeyRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "previousHmacSha256KeyRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "publisher": {
+          "$ref": "#/$defs/ExternalId"
+        }
+      },
+      "required": [
+        "publisher",
+        "hmacSha256KeyRef"
+      ],
+      "type": "object"
+    },
+    "TargetStatusKey": {
+      "additionalProperties": false,
+      "properties": {
+        "keyRef": {
+          "$ref": "#/$defs/SecretReference"
+        },
+        "version": {
+          "format": "uint32",
+          "maximum": 2147483647,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "version",
+        "keyRef"
+      ],
+      "type": "object"
+    },
+    "TargetStatusKeyRing": {
+      "additionalProperties": false,
+      "properties": {
+        "current": {
+          "$ref": "#/$defs/TargetStatusKey"
+        },
+        "retained": {
+          "items": {
+            "$ref": "#/$defs/TargetStatusKey"
+          },
+          "maxItems": 8,
+          "minItems": 1,
+          "type": "array"
+        }
+      },
+      "required": [
+        "current"
       ],
       "type": "object"
     },
@@ -1159,6 +1274,10 @@
         "$ref": "#/$defs/LocalId"
       },
       "type": "object"
+    },
+    "credentialStatus": {
+      "$ref": "#/$defs/TargetCredentialStatus",
+      "description": "Optional credential status block, projected verbatim into the runtime\nfile. Required when a requirement declares `credentialStatus`."
     },
     "extracts": {
       "additionalProperties": {

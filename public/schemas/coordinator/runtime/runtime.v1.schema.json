@@ -316,6 +316,10 @@
             "baseUrl": {
               "$ref": "#/$defs/Url"
             },
+            "checkoutBaseUrl": {
+              "$ref": "#/$defs/Url",
+              "description": "Opt in to owner-only checkout for an active simulator collection."
+            },
             "paymentConnection": {
               "$ref": "#/$defs/LocalId",
               "description": "The Adapter payment connection selected by this Coordinator binding."
@@ -573,37 +577,67 @@
             "authorization"
           ],
           "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "properties": {
+            "audience": {
+              "$ref": "#/$defs/ExternalId"
+            },
+            "baseUrl": {
+              "$ref": "#/$defs/Url"
+            },
+            "enrollmentsRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "issuedBy": {
+              "$ref": "#/$defs/ExternalId"
+            },
+            "providedBy": {
+              "$ref": "#/$defs/ExternalId"
+            },
+            "tokenRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "trustedJwksRef": {
+              "$ref": "#/$defs/SecretReference"
+            },
+            "trustedKeyId": {
+              "$ref": "#/$defs/ExternalId"
+            },
+            "type": {
+              "const": "evidence",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "baseUrl",
+            "issuedBy",
+            "providedBy",
+            "audience",
+            "trustedKeyId",
+            "trustedJwksRef",
+            "tokenRef",
+            "enrollmentsRef"
+          ],
+          "type": "object"
         }
       ]
     },
-    "DatabaseConfig": {
+    "DatabasePoolConfig": {
       "additionalProperties": false,
-      "description": "The PostgreSQL connection a stateful runtime uses. Both URLs are secret\nreferences and may name the same secret.",
+      "description": "Optional connection-pool bounds under `database.pool`.",
       "properties": {
-        "caBundleRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
-        },
-        "migrationUrlRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to the migration connection URL."
-        },
-        "runtimeUrlRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to the least-privileged runtime connection URL."
-        },
-        "transport": {
-          "$ref": "#/$defs/DatabaseTransport",
-          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
-          "x-registry-development-only": [
-            "platform.posture.database-private-plaintext"
-          ]
+        "maximumConnections": {
+          "default": 10,
+          "description": "Maximum number of PostgreSQL connections the runtime pool keeps open.",
+          "format": "uint32",
+          "maximum": 128,
+          "minimum": 2,
+          "type": "integer"
         }
       },
-      "required": [
-        "runtimeUrlRef",
-        "migrationUrlRef"
-      ],
       "type": "object"
     },
     "DatabaseTransport": {
@@ -911,7 +945,7 @@
             "type": "array",
             "uniqueItems": true
           },
-          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, no assertion-issuer rule applies;\nwritten, it lists at least one client, each with at least one\nauthority. Once a client is listed, a token it exchanged is accepted\nonly for one of that client's declared authorities, and a client that\nis not listed may exchange from no authority.",
+          "description": "Assertion authorities each client may exchange a subject token from,\nkeyed by client identifier. Omitted, a token carrying\n`registry_assertion_issuer` is refused. Written, it\nlists at least one client, each with at least one authority. Once a\nclient is listed, a token it exchanged is accepted only for one of that\nclient's declared authorities, and a client that is not listed may\nexchange from no authority.",
           "maxProperties": 64,
           "minProperties": 1,
           "propertyNames": {
@@ -1043,6 +1077,29 @@
         }
       ]
     },
+    "LateDecisionPolicy": {
+      "additionalProperties": false,
+      "properties": {
+        "notice": {
+          "$ref": "#/$defs/NoticeEvidence",
+          "description": "The office retains separate evidence of notice to the applicant."
+        },
+        "profile": {
+          "$ref": "#/$defs/LocalId",
+          "description": "The office profile authorised to continue a review or record an exception."
+        },
+        "workflowRevision": {
+          "$ref": "#/$defs/Digest",
+          "description": "The reviewed execution revision, including the disclosure and both Action paths."
+        }
+      },
+      "required": [
+        "profile",
+        "workflowRevision",
+        "notice"
+      ],
+      "type": "object"
+    },
     "ListenerBind": {
       "description": "Socket address the runtime listens on, written host:port with an IP address host ([addr]:port for IPv6).",
       "maxLength": 128,
@@ -1079,6 +1136,12 @@
       ],
       "type": "object"
     },
+    "NoticeEvidence": {
+      "enum": [
+        "office-receipt"
+      ],
+      "type": "string"
+    },
     "PackageConfig": {
       "additionalProperties": false,
       "description": "The package a runtime serves: `root` is the absolute package directory,\nand `expectedDigest`, when set, pins the package digest the runtime must\nfind there. The package digest is the digest of the package's\n`SHA256SUMS` file; see [`crate::package`].",
@@ -1095,6 +1158,40 @@
       },
       "required": [
         "root"
+      ],
+      "type": "object"
+    },
+    "PooledDatabaseConfig": {
+      "additionalProperties": false,
+      "description": "The PostgreSQL connection a stateful runtime uses, with optional runtime\nconnection-pool bounds under `pool`. Both URLs are secret references and\nmay name the same secret.",
+      "properties": {
+        "caBundleRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
+        },
+        "migrationUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the migration connection URL."
+        },
+        "pool": {
+          "$ref": "#/$defs/DatabasePoolConfig",
+          "description": "Optional runtime connection-pool bounds."
+        },
+        "runtimeUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the least-privileged runtime connection URL."
+        },
+        "transport": {
+          "$ref": "#/$defs/DatabaseTransport",
+          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
+          "x-registry-development-only": [
+            "platform.posture.database-private-plaintext"
+          ]
+        }
+      },
+      "required": [
+        "runtimeUrlRef",
+        "migrationUrlRef"
       ],
       "type": "object"
     },
@@ -1283,6 +1380,20 @@
       "additionalProperties": false,
       "description": "One served workflow's package pin and the access profiles allowed on it.",
       "properties": {
+        "lateDecisionPolicies": {
+          "additionalProperties": false,
+          "description": "Policy to office profile. Each profile must inspect this workflow and\nmust be independent of its technical recovery profiles.",
+          "maxProperties": 64,
+          "patternProperties": {
+            "^[a-z][a-z0-9_-]{0,63}$": {
+              "$ref": "#/$defs/LateDecisionPolicy"
+            }
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
         "operatorProfiles": {
           "description": "Access profiles with `actsAs: operator` allowed to read, list, inspect, and\ncheck runs of this workflow. Write `[]` to grant nobody.",
           "items": {
@@ -1370,7 +1481,7 @@
       "type": "object"
     },
     "database": {
-      "$ref": "#/$defs/DatabaseConfig"
+      "$ref": "#/$defs/PooledDatabaseConfig"
     },
     "deployment": {
       "$ref": "#/$defs/DeploymentConfig"

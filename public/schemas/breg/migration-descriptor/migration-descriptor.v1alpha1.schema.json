@@ -48,6 +48,9 @@
         "entity-dataset-changed",
         "entity-batch-changed",
         "entity-membership-changed",
+        "hierarchy-added",
+        "hierarchy-changed",
+        "hierarchy-removed",
         "entity-consent-requirements-changed",
         "entity-lookups-changed",
         "entity-read-paths-changed",
@@ -70,6 +73,12 @@
         "field-pattern-added",
         "field-pattern-changed",
         "field-pattern-removed",
+        "field-required-when-added",
+        "field-required-when-changed",
+        "field-required-when-removed",
+        "field-allowed-when-added",
+        "field-allowed-when-changed",
+        "field-allowed-when-removed",
         "field-encryption-changed",
         "field-lookup-changed",
         "field-classification-changed",
@@ -153,10 +162,60 @@
       ],
       "type": "string"
     },
+    "Digest": {
+      "description": "A SHA-256 digest: `sha256:` followed by 64 lowercase hex digits.",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "type": "string"
+    },
     "LocalId": {
       "description": "A local identifier: a lowercase letter, then up to 63 lowercase letters, digits, `_`, or `-`.",
       "pattern": "^[a-z][a-z0-9_-]{0,63}$",
       "type": "string"
+    },
+    "OpenWorkMode": {
+      "description": "What a successor does with the open Proposals on an Action.\n`choose-continue-or-resubmit` is the placeholder `bregctl migration draft`\nwrites; every check refuses it until the author picks a mode.",
+      "oneOf": [
+        {
+          "const": "continue",
+          "description": "Keep open Proposals and decide them under the rules they were\nsubmitted with. The new rule applies to new submissions.",
+          "type": "string"
+        },
+        {
+          "const": "resubmit",
+          "description": "Block open Proposals, so they are submitted again under the new rule.",
+          "type": "string"
+        },
+        {
+          "const": "choose-continue-or-resubmit",
+          "description": "No mode chosen yet.",
+          "type": "string"
+        }
+      ]
+    },
+    "OpenWorkStatement": {
+      "additionalProperties": false,
+      "description": "One reviewed statement about the open Proposals on one Action.",
+      "properties": {
+        "action": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "mode": {
+          "$ref": "#/$defs/OpenWorkMode"
+        },
+        "revisions": {
+          "description": "With `resubmit`, the frozen Action revisions it blocks. Without it,\n`resubmit` blocks every open Proposal on the Action.",
+          "items": {
+            "$ref": "#/$defs/Digest"
+          },
+          "type": "array",
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "action",
+        "mode"
+      ],
+      "type": "object"
     },
     "ReviewedChangeCover": {
       "additionalProperties": false,
@@ -470,6 +529,13 @@
       "maximum": 300000,
       "minimum": 1,
       "type": "integer"
+    },
+    "openWork": {
+      "description": "What the successor does with open Proposals on each Action whose\nauthority over submitted work changes. Absent when no covered change\nneeds a statement.",
+      "items": {
+        "$ref": "#/$defs/OpenWorkStatement"
+      },
+      "type": "array"
     },
     "postAssertions": {
       "items": {

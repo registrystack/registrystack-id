@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://id.registrystack.org/schemas/breg/events-explanation/events-explanation.v1.schema.json",
+  "title": "EventsExplanation",
+  "description": "Author inspection of deliveries enriched from each owning hook with its phase, handler type and Proposal or statistical release transition selection. Proposal and release envelope fields come from their canonical event schemas and include no Record values. Empty condition tests are omitted. Program bytes are absent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "apiVersion",
+    "kind",
+    "deliveries"
+  ],
+  "properties": {
+    "apiVersion": {
+      "const": "id.registrystack.org/formats/breg/events-explanation/v1"
+    },
+    "kind": {
+      "const": "BRegEventsExplanation"
+    },
+    "deliveries": {
+      "type": "array",
+      "description": "Normalized deliveries with owner-derived lifecycle selection.",
+      "items": {
+        "type": "object",
+        "x-registry-passthrough": "Compiler-owned delivery metadata enriched with phase and Proposal or statistical release transitions from the owning definition.",
+        "required": [
+          "phase",
+          "handlerType"
+        ],
+        "properties": {
+          "phase": {
+            "const": "after"
+          },
+          "handlerType": {
+            "enum": ["url", "rhai"]
+          },
+          "envelopeFields": {
+            "description": "All data envelope field names from the canonical Proposal or statistical release event schema, not projected Record fields.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"type": "string"}
+          },
+          "includesRecordValues": {
+            "const": false
+          },
+          "transitions": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "enum": [
+                "started",
+                "edited",
+                "submitted",
+                "revised",
+                "rebased",
+                "retried",
+                "cancelled",
+                "applied",
+                "rejected",
+                "review-returned",
+                "added",
+                "asked",
+                "answered",
+                "messaged",
+                "blocked",
+                "review-request-refused",
+                "published",
+                "withdrawn"
+              ]
+            }
+          }
+        },
+        "allOf": [{
+          "if": {
+            "required": ["owner"],
+            "properties": {
+              "owner": {
+                "required": ["type"],
+                "properties": {"type": {"enum": ["proposal-action", "statistical-dataset"]}}
+              }
+            }
+          },
+          "then": {"required": ["envelopeFields", "includesRecordValues"]}
+        }]
+      }
+    }
+  }
+}

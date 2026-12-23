@@ -20,7 +20,8 @@
       "description": "The audit journal: where it is written and the key its hashes use.",
       "else": {
         "required": [
-          "path"
+          "path",
+          "retentionDays"
         ]
       },
       "if": {
@@ -56,7 +57,7 @@
           "type": "string"
         },
         "retentionDays": {
-          "description": "Delete rotated files older than this many days. Only allowed with\n`file`; omitted, rotated files are kept 90 days.",
+          "description": "Delete rotated files older than this many days. Required for, and only\nallowed with, `file`.",
           "format": "uint32",
           "maximum": 36500,
           "minimum": 1,
@@ -341,7 +342,7 @@
             "type": "array",
             "uniqueItems": true
           },
-          "description": "The assertion authorities each client may exchange a subject token\nfrom, keyed by client identifier. Omitted, no assertion-issuer rule\napplies. Written, it lists at least one client, each with at least one\nauthority, and a client that is not listed may exchange from no\nauthority.",
+          "description": "The assertion authorities each client may exchange a subject token\nfrom, keyed by client identifier. Omitted, a token carrying\n`registry_assertion_issuer` is refused. Written, it lists at least\none client, each with at least one authority, and a client that is\nnot listed may exchange from no authority.",
           "maxProperties": 64,
           "minProperties": 1,
           "propertyNames": {
@@ -417,34 +418,19 @@
       ],
       "type": "object"
     },
-    "DatabaseConfig": {
+    "DatabasePoolConfig": {
       "additionalProperties": false,
-      "description": "The PostgreSQL connection a stateful runtime uses. Both URLs are secret\nreferences and may name the same secret.",
+      "description": "Optional connection-pool bounds under `database.pool`.",
       "properties": {
-        "caBundleRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
-        },
-        "migrationUrlRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to the migration connection URL."
-        },
-        "runtimeUrlRef": {
-          "$ref": "#/$defs/SecretReference",
-          "description": "Secret reference to the least-privileged runtime connection URL."
-        },
-        "transport": {
-          "$ref": "#/$defs/DatabaseTransport",
-          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
-          "x-registry-development-only": [
-            "platform.posture.database-private-plaintext"
-          ]
+        "maximumConnections": {
+          "default": 10,
+          "description": "Maximum number of PostgreSQL connections the runtime pool keeps open.",
+          "format": "uint32",
+          "maximum": 128,
+          "minimum": 2,
+          "type": "integer"
         }
       },
-      "required": [
-        "runtimeUrlRef",
-        "migrationUrlRef"
-      ],
       "type": "object"
     },
     "DatabaseTransport": {
@@ -610,6 +596,61 @@
       "description": "A SHA-256 digest: `sha256:` followed by 64 lowercase hex digits.",
       "pattern": "^sha256:[0-9a-f]{64}$",
       "type": "string"
+    },
+    "DocumentStoreConfig": {
+      "additionalProperties": false,
+      "description": "The Document Store that keeps the files review results name.",
+      "properties": {
+        "baseUrl": {
+          "$ref": "#/$defs/Url",
+          "description": "The Document Store's base URL."
+        },
+        "clientAssertionAudience": {
+          "description": "The audience of the client assertion.",
+          "type": "string"
+        },
+        "clientAssertionKeyRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "The private JWK that signs the client assertion."
+        },
+        "clientIdRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "The OAuth client identifier of this Casework service."
+        },
+        "custodianSubject": {
+          "$ref": "#/$defs/ExternalId",
+          "description": "The subject the Document Store knows this Casework service by. Casework\nsends no file unless the Document Store names this service as the\ncustodian."
+        },
+        "policyId": {
+          "$ref": "#/$defs/LocalId",
+          "description": "The Document Store policy the files are held under."
+        },
+        "resource": {
+          "description": "The resource indicator to request, when the issuer needs one.",
+          "type": "string"
+        },
+        "scopes": {
+          "description": "The scopes to request, when the issuer needs them named.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "tokenEndpoint": {
+          "$ref": "#/$defs/Url",
+          "description": "The token endpoint that issues Casework's Document Store token."
+        }
+      },
+      "required": [
+        "baseUrl",
+        "policyId",
+        "custodianSubject",
+        "tokenEndpoint",
+        "clientIdRef",
+        "clientAssertionKeyRef",
+        "clientAssertionAudience"
+      ],
+      "type": "object"
     },
     "EnvironmentSecretProviderConfig": {
       "additionalProperties": false,
@@ -881,6 +922,40 @@
       },
       "required": [
         "issuers"
+      ],
+      "type": "object"
+    },
+    "PooledDatabaseConfig": {
+      "additionalProperties": false,
+      "description": "The PostgreSQL connection a stateful runtime uses, with optional runtime\nconnection-pool bounds under `pool`. Both URLs are secret references and\nmay name the same secret.",
+      "properties": {
+        "caBundleRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to a PEM root certificate the connection trusts.\nAbsent, the connection trusts the platform's root certificates."
+        },
+        "migrationUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the migration connection URL."
+        },
+        "pool": {
+          "$ref": "#/$defs/DatabasePoolConfig",
+          "description": "Optional runtime connection-pool bounds."
+        },
+        "runtimeUrlRef": {
+          "$ref": "#/$defs/SecretReference",
+          "description": "Secret reference to the least-privileged runtime connection URL."
+        },
+        "transport": {
+          "$ref": "#/$defs/DatabaseTransport",
+          "description": "How the connection is protected. Absent means `verified-tls`. A\nplaintext transport must match the database hosts.",
+          "x-registry-development-only": [
+            "platform.posture.database-private-plaintext"
+          ]
+        }
+      },
+      "required": [
+        "runtimeUrlRef",
+        "migrationUrlRef"
       ],
       "type": "object"
     },
@@ -1422,11 +1497,15 @@
       "type": "object"
     },
     "database": {
-      "$ref": "#/$defs/DatabaseConfig"
+      "$ref": "#/$defs/PooledDatabaseConfig"
     },
     "destinations": {
       "$ref": "#/$defs/DestinationsConfig",
       "description": "Outbound destinations, keyed by the destination id a review producer\nnames in `casework.yaml`."
+    },
+    "documentStore": {
+      "$ref": "#/$defs/DocumentStoreConfig",
+      "description": "The Document Store that keeps the files of review results. Required\nonly when a review policy's `resultSchema` asks for a file."
     },
     "identity": {
       "$ref": "#/$defs/IdentityConfig"
