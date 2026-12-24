@@ -889,6 +889,10 @@
         "revision": {
           "$ref": "#/$defs/RevisionEvidence",
           "description": "Optional register fields for waiting on a corrected resubmission after a\nchanges-requested decision on this record read."
+        },
+        "subject": {
+          "$ref": "#/$defs/RecordSubject",
+          "description": "What the review service calls this record, for questions that an owner\nwrites. The identifier and the version are those of the read."
         }
       },
       "required": [
@@ -896,6 +900,37 @@
         "idFrom",
         "facts",
         "produces"
+      ],
+      "type": "object"
+    },
+    "RecordSubject": {
+      "additionalProperties": false,
+      "description": "The record that the supplied information is about, for questions that an\nowner writes. Each field is a required text field of the produced type.",
+      "properties": {
+        "idField": {
+          "$ref": "#/$defs/FieldName",
+          "description": "Field with the identifier of the record. A record read has its own."
+        },
+        "referenceField": {
+          "$ref": "#/$defs/FieldName",
+          "description": "Field that staff know the work by. Without it, the identifier."
+        },
+        "source": {
+          "$ref": "#/$defs/LocalId",
+          "description": "Source of the record, as registered with the review service."
+        },
+        "type": {
+          "$ref": "#/$defs/LocalId",
+          "description": "Type of the record in that source."
+        },
+        "versionField": {
+          "$ref": "#/$defs/FieldName",
+          "description": "Field with the version of the record. A record read has its own."
+        }
+      },
+      "required": [
+        "source",
+        "type"
       ],
       "type": "object"
     },
@@ -1137,6 +1172,11 @@
               "minItems": 1,
               "type": "array"
             },
+            "tellsApplicant": {
+              "default": false,
+              "description": "The accepted result means that the applicant has been told. This only\nsilences a warning of the author report. It proves no delivery.",
+              "type": "boolean"
+            },
             "type": {
               "const": "after-disposition",
               "type": "string"
@@ -1184,6 +1224,11 @@
                 ]
               },
               "type": "object"
+            },
+            "tellsApplicant": {
+              "default": false,
+              "description": "The accepted result means that the applicant has been told. This only\nsilences a warning of the author report. It proves no delivery.",
+              "type": "boolean"
             },
             "type": {
               "const": "order",
@@ -1248,6 +1293,10 @@
         "source": {
           "$ref": "#/$defs/LocalId",
           "description": "Logical producer binding, verified separately for each deployment."
+        },
+        "subject": {
+          "$ref": "#/$defs/RecordSubject",
+          "description": "The record that the event is about, with its version. An owner's\nquestion needs it when no record read supplies one."
         }
       },
       "required": [

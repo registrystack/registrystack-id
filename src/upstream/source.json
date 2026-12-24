@@ -1,7 +1,7 @@
 {
   "version": 1,
   "repository": "https://github.com/registrystack/registry-stack",
-  "commit": "677407396c53c709331318908cfddc07173a7712",
+  "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
   "catalog_path": "products/identifiers/generated/catalog.v1.json",
-  "catalog_sha256": "347892e292ef05cc28c95caa3327d1b897371b62d11e6f7edae3b17c9ae083a9"
+  "catalog_sha256": "7b35b1e59338b29ec0cbc2abfb93fc07a5a6849230fb645fd9a20991c72404f9"
 }

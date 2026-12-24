@@ -416,6 +416,34 @@
         }
       ]
     },
+    "AuthoredNotice": {
+      "additionalProperties": false,
+      "description": "The message sent once for each request for a correction.",
+      "properties": {
+        "input": {
+          "$ref": "#/$defs/AuthoredMapping",
+          "description": "Mapping producing the message. It may read the decision and what came before it."
+        },
+        "operation": {
+          "$ref": "#/$defs/LocalId",
+          "description": "An alias for messaging.submit-message/v1. The service sends the message."
+        },
+        "reasonRequired": {
+          "default": false,
+          "description": "Set to true when the review policy requires a public reason. Coordinator cannot check that policy here.",
+          "type": "boolean"
+        },
+        "withoutReason": {
+          "description": "The text the message reads as publicReason when the decision gives none. Required when the message can read the public reason, unless reasonRequired is true.",
+          "type": "string"
+        }
+      },
+      "required": [
+        "operation",
+        "input"
+      ],
+      "type": "object"
+    },
     "AuthoredOperation": {
       "additionalProperties": false,
       "properties": {
@@ -452,6 +480,11 @@
         "label": {
           "$ref": "#/$defs/DisplayText",
           "description": "An optional human label; it changes neither stable identity nor behavior revision."
+        },
+        "ownWork": {
+          "default": false,
+          "description": "Marks a question that the owner of this procedure wrote, on\n`casework.submit-review-request/v1` only. The engine then sends the\nprocedure and step it is for and the digest of its subject. The request\nnames neither.",
+          "type": "boolean"
         },
         "record": {
           "$ref": "#/$defs/RecordReference",
@@ -542,6 +575,10 @@
               "$ref": "#/$defs/LocalId",
               "description": "An optional Step taken when this wait expires; no completion value is available there."
             },
+            "resultOf": {
+              "$ref": "#/$defs/LocalId",
+              "description": "The earlier wait for the same review request that stores this answer. Later steps read it there."
+            },
             "timeoutSeconds": {
               "description": "Maximum seconds to wait; it must be shorter than the Workflow deadline.",
               "format": "uint32",
@@ -598,6 +635,10 @@
             "operation": {
               "$ref": "#/$defs/LocalId",
               "description": "One local Operation alias declared under operations."
+            },
+            "resultOf": {
+              "$ref": "#/$defs/LocalId",
+              "description": "On a review withdrawal, the wait for that request. If the office answered first, its answer is stored as the result of that wait and the run continues at the wait's next Step."
             },
             "type": {
               "const": "call",
@@ -748,6 +789,9 @@
       "dependentRequired": {
         "activities": [
           "processId"
+        ],
+        "limit": [
+          "timezone"
         ]
       },
       "else": {
@@ -791,6 +835,20 @@
           "procedure"
         ]
       },
+      "oneOf": [
+        {
+          "description": "The time for the whole case in elapsed seconds.",
+          "required": [
+            "deadlineSeconds"
+          ]
+        },
+        {
+          "description": "The time for the whole case in calendar dates.",
+          "required": [
+            "limit"
+          ]
+        }
+      ],
       "properties": {
         "actingFor": {
           "$ref": "#/$defs/AuthoredActingFor",
@@ -836,7 +894,7 @@
           "description": "Work remaining at the outer run limit."
         },
         "deadlineSeconds": {
-          "description": "Maximum seconds from Run admission to expiry, from 1 to 31536000.",
+          "description": "Maximum seconds from Run admission to expiry, from 1 to 31536000. Use exactly one of deadlineSeconds and limit.",
           "format": "uint32",
           "maximum": 31536000,
           "minimum": 1,
@@ -857,6 +915,10 @@
         "input": {
           "$ref": "#/$defs/Schema",
           "description": "The typed Workflow start input, or a mapping supplying the called Operation input."
+        },
+        "limit": {
+          "$ref": "#/$defs/RunLimit",
+          "description": "Calendar days, months or years for the whole case, to the end of the last day. Use exactly one of deadlineSeconds and limit."
         },
         "onDeadline": {
           "$ref": "#/$defs/LocalId",
@@ -906,6 +968,10 @@
           },
           "type": "object"
         },
+        "timezone": {
+          "description": "Named IANA time zone of the institution. Every limit in calendar days, months or years ends at midnight there.",
+          "type": "string"
+        },
         "workLists": {
           "additionalProperties": {
             "$ref": "#/$defs/WorkList"
@@ -919,7 +985,6 @@
       },
       "required": [
         "input",
-        "deadlineSeconds",
         "outcomes"
       ],
       "then": {
@@ -1018,6 +1083,10 @@
               "$ref": "#/$defs/LocalId",
               "description": "Local Operation alias."
             },
+            "resultOf": {
+              "$ref": "#/$defs/LocalId",
+              "description": "On a review withdrawal, the wait that takes the office's answer when it came first."
+            },
             "type": {
               "const": "call",
               "type": "string"
@@ -1042,6 +1111,14 @@
               "$ref": "#/$defs/Cutoff",
               "description": "Inclusive completion time for a Casework decision."
             },
+            "limit": {
+              "$ref": "#/$defs/WaitLimit",
+              "description": "Calendar days, months or years for this decision, to the end of the last day. It needs a cutoff, and `limit` as the timeDate of the timer."
+            },
+            "resultOf": {
+              "$ref": "#/$defs/LocalId",
+              "description": "The earlier wait for the same review request that stores this answer."
+            },
             "type": {
               "const": "wait-for",
               "type": "string"
@@ -1057,6 +1134,10 @@
           "additionalProperties": false,
           "description": "Wait for a higher submitted revision of the reviewed BReg record.",
           "properties": {
+            "notice": {
+              "$ref": "#/$defs/AuthoredNotice",
+              "description": "Tell the applicant that a correction is asked. The message belongs to this wait and changes neither its route nor its time limit."
+            },
             "read": {
               "$ref": "#/$defs/LocalId",
               "description": "The BReg read repeated after a changes request."
@@ -1171,6 +1252,62 @@
         }
       ]
     },
+    "CalendarAmount": {
+      "description": "An amount of calendar time in exactly one unit, the one its author wrote.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "Calendar days. Each is a local date, whether it lasts 23, 24 or 25 hours.",
+          "properties": {
+            "calendarDays": {
+              "description": "How many calendar days.",
+              "format": "uint32",
+              "maximum": 3650,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "calendarDays"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Calendar months. A month too short for the first day ends on its last day.",
+          "properties": {
+            "months": {
+              "description": "How many calendar months.",
+              "format": "uint32",
+              "maximum": 120,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "months"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "Calendar years, each of twelve calendar months.",
+          "properties": {
+            "years": {
+              "description": "How many calendar years.",
+              "format": "uint32",
+              "maximum": 10,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          "required": [
+            "years"
+          ],
+          "type": "object"
+        }
+      ]
+    },
     "CallAs": {
       "enum": [
         "service",
@@ -1228,6 +1365,22 @@
       },
       "type": "string"
     },
+    "Exits": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/LocalId"
+        },
+        {
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        }
+      ],
+      "description": "The exits that make an output available: one name, or a list of names."
+    },
     "ExternalId": {
       "description": "An identifier another system issues, written exactly as its issuer gives it.",
       "maxLength": 512,
@@ -1272,6 +1425,10 @@
         "office": {
           "$ref": "#/$defs/LocalId",
           "description": "Local identifier of a prepared operator work list."
+        },
+        "resolution": {
+          "$ref": "#/$defs/WorkResolution",
+          "description": "What closes the work of this ending, in place of the rule of its office."
         },
         "work": {
           "$ref": "#/$defs/DisplayText",
@@ -1581,12 +1738,67 @@
       "additionalProperties": false,
       "properties": {
         "onExit": {
-          "$ref": "#/$defs/LocalId",
-          "description": "Exit that makes this output available to later activities."
+          "$ref": "#/$defs/Exits",
+          "description": "Exit that makes this output available to later activities, or a list of\nexits that all do."
         }
       },
       "required": [
         "onExit"
+      ],
+      "type": "object"
+    },
+    "OwnAnswer": {
+      "additionalProperties": false,
+      "description": "One answer. Its identifier stays the same when the words change.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId",
+          "description": "Name of the result that a route can start from."
+        },
+        "label": {
+          "$ref": "#/$defs/DisplayText",
+          "description": "The answer as the staff read it, with at most 120 characters."
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
+    "OwnQuestion": {
+      "additionalProperties": false,
+      "description": "A question for an installed office, in the owner's own words.",
+      "properties": {
+        "answers": {
+          "description": "The answers that the staff choose from, in the order they are shown.",
+          "items": {
+            "$ref": "#/$defs/OwnAnswer"
+          },
+          "maxItems": 10,
+          "minItems": 1,
+          "type": "array"
+        },
+        "facts": {
+          "description": "Facts shown with the question, from the list of the chosen office.",
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "instructions": {
+          "$ref": "#/$defs/DisplayText",
+          "description": "What the staff need to know to answer, in one paragraph. Everyone in the\noffice can read it, so it names no person."
+        },
+        "question": {
+          "$ref": "#/$defs/DisplayText",
+          "description": "The question on one line, as the staff read it."
+        }
+      },
+      "required": [
+        "question",
+        "answers"
       ],
       "type": "object"
     },
@@ -1880,6 +2092,45 @@
       ],
       "type": "object"
     },
+    "RunAnchor": {
+      "additionalProperties": false,
+      "description": "The moment the time for the whole case counts from.",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/RunAnchorType",
+          "description": "The day on which Coordinator accepts the start of the case."
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "RunAnchorType": {
+      "enum": [
+        "case-started"
+      ],
+      "type": "string"
+    },
+    "RunLimit": {
+      "additionalProperties": false,
+      "description": "The time for the whole case in calendar dates, such as\n`{after: {months: 6}, anchor: {type: case-started}}`. It ends with its last\nday in workflow.timezone.",
+      "properties": {
+        "after": {
+          "$ref": "#/$defs/CalendarAmount",
+          "description": "The amount, in exactly one unit. The day of the anchor is not counted."
+        },
+        "anchor": {
+          "$ref": "#/$defs/RunAnchor",
+          "description": "The moment the limit counts from."
+        }
+      },
+      "required": [
+        "after",
+        "anchor"
+      ],
+      "type": "object"
+    },
     "Schema": {
       "description": "A whole JSON Schema or one compile-time schema reference. Schema keywords\nretain their independently owned JSON Schema spelling.",
       "x-registry-foreign": "json-schema-2020-12"
@@ -1887,12 +2138,16 @@
     "Selection": {
       "additionalProperties": false,
       "properties": {
+        "ask": {
+          "$ref": "#/$defs/OwnQuestion",
+          "description": "A question that the owner wrote for an office."
+        },
         "copiedFrom": {
           "$ref": "#/$defs/Origin",
           "description": "The installed activity and step used for the initial local copy."
         },
         "offer": {
-          "description": "Local service alias and installed activity identifier, separated by a dot.",
+          "description": "Local service alias and installed activity identifier, separated by a\ndot. Exactly one of offer and ask is present.",
           "type": "string"
         },
         "office": {
@@ -1916,11 +2171,12 @@
             "$ref": "#/$defs/SourceChoice"
           },
           "type": "array"
+        },
+        "whenLate": {
+          "$ref": "#/$defs/WhenLate",
+          "description": "What happens when the office does not answer an owner's question in time."
         }
       },
-      "required": [
-        "offer"
-      ],
       "type": "object"
     },
     "SourceChoice": {
@@ -1928,6 +2184,10 @@
       "properties": {
         "from": {
           "description": "Identifier of the selected earlier activity or the start.",
+          "type": "string"
+        },
+        "pack": {
+          "description": "The pack that supplies the information, when it is not the activity's\nown. A question of the owner has no pack and always names it. The answer\nof an office has the identifier of that office after an at sign.",
           "type": "string"
         },
         "role": {
@@ -1987,6 +2247,82 @@
         "rhai"
       ],
       "type": "string"
+    },
+    "WaitAnchor": {
+      "additionalProperties": false,
+      "description": "The moment the time for a decision counts from.",
+      "properties": {
+        "type": {
+          "$ref": "#/$defs/WaitAnchorType",
+          "description": "The day on which the case starts to wait."
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "type": "object"
+    },
+    "WaitAnchorType": {
+      "enum": [
+        "wait-opened"
+      ],
+      "type": "string"
+    },
+    "WaitLimit": {
+      "additionalProperties": false,
+      "description": "The time for an office's decision in calendar dates, such as\n`{after: {months: 1}, anchor: {type: wait-opened}}`. It ends with its last\nday in workflow.timezone.",
+      "properties": {
+        "after": {
+          "$ref": "#/$defs/CalendarAmount",
+          "description": "The amount, in exactly one unit. The day of the anchor is not counted."
+        },
+        "anchor": {
+          "$ref": "#/$defs/WaitAnchor",
+          "description": "The moment the limit counts from."
+        }
+      },
+      "required": [
+        "after",
+        "anchor"
+      ],
+      "type": "object"
+    },
+    "WhenLate": {
+      "description": "The owner's choice for a step that is late.",
+      "oneOf": [
+        {
+          "additionalProperties": false,
+          "description": "The step stays open until the limit of the whole case. A late answer\ncounts if it arrives before that limit. The system looks for an answer\nfrom time to time. An answer in the last minutes can be missed.",
+          "properties": {
+            "tell": {
+              "$ref": "#/$defs/LocalId",
+              "description": "The office that gets its prepared notice after the owner's days."
+            },
+            "type": {
+              "const": "keep-waiting",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        },
+        {
+          "additionalProperties": false,
+          "description": "The case closes when the time is over, and no notice is sent.",
+          "properties": {
+            "type": {
+              "const": "close-case",
+              "type": "string"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "type": "object"
+        }
+      ]
     },
     "WorkList": {
       "additionalProperties": false,

@@ -10,7 +10,7 @@
       "owner": "coordinator",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "677407396c53c709331318908cfddc07173a7712",
+        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
         "path": "crates/registry-coordinator/src/authoring/procedure/xml.rs",
         "sha256": "ca1b7fbdb8ba6abbf9695df38aeca4e508a4fa09c757d1f9bfa7f1e9b3c8fe6e"
       },
@@ -40,7 +40,7 @@
       "owner": "registry-manifest",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "677407396c53c709331318908cfddc07173a7712",
+        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
         "path": "crates/registry-manifest-core/src/lib.rs",
         "sha256": "9cacd8698a0a03f1d4da45d1b3f189cc94a53c99217268ecf3f7754ee0cc672a"
       },
