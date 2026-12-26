@@ -39,7 +39,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -83,7 +83,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -127,7 +127,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -171,7 +171,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -215,7 +215,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -259,7 +259,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -303,7 +303,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -347,7 +347,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -391,7 +391,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -435,7 +435,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -479,7 +479,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-payment-protocol/src/lib.rs",
         "sha256": "3f51d57c7bb86d84a035ad813a9d482b678f754869a8b80130c6f2220d105e95"
       }
@@ -523,9 +523,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -567,9 +567,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -611,9 +611,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -655,9 +655,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -743,9 +743,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -831,9 +831,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -919,9 +919,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -963,9 +963,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1007,9 +1007,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1051,9 +1051,53 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
+      }
+    },
+    {
+      "id": "https://id.registrystack.org/problems/registry-breg/attachment/document-type",
+      "type": "https://id.registrystack.org/problems/registry-breg/attachment/document-type",
+      "kind": "problem",
+      "lifecycle_status": "active",
+      "compatibility_line": "v1alpha1",
+      "product": "registry-breg",
+      "code": "attachment.document-type",
+      "title": "Unprocessable Entity",
+      "summary": "The file does not state a document type that its attachment slot accepts. Upload it with one of the slot's document types, or with none when the slot declares none.",
+      "description": "The file does not state a document type that its attachment slot accepts. Upload it with one of the slot's document types, or with none when the slot declares none.",
+      "category": null,
+      "http_statuses": [
+        422
+      ],
+      "guidance": {
+        "status": "not_published",
+        "retryable": null,
+        "caller_action": null,
+        "operator_action": null,
+        "note": "No per-identifier remediation guidance is published in this resolver record."
+      },
+      "documented_by": [
+        {
+          "title": "Error and status code reference",
+          "href": "https://docs.registrystack.org/reference/errors/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+      },
+      "identifier_policy": {
+        "stability": "stable",
+        "programmatic_key": "code",
+        "parsing": "Do not parse semantics from the URL path."
+      },
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
+        "path": "crates/registry-breg/src/problem.rs",
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1095,9 +1139,53 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
+      }
+    },
+    {
+      "id": "https://id.registrystack.org/problems/registry-breg/attachment/not-allowed",
+      "type": "https://id.registrystack.org/problems/registry-breg/attachment/not-allowed",
+      "kind": "problem",
+      "lifecycle_status": "active",
+      "compatibility_line": "v1alpha1",
+      "product": "registry-breg",
+      "code": "attachment.not-allowed",
+      "title": "Unprocessable Entity",
+      "summary": "The attachment slot does not accept a file for the answers given. Remove the file before submitting.",
+      "description": "The attachment slot does not accept a file for the answers given. Remove the file before submitting.",
+      "category": null,
+      "http_statuses": [
+        422
+      ],
+      "guidance": {
+        "status": "not_published",
+        "retryable": null,
+        "caller_action": null,
+        "operator_action": null,
+        "note": "No per-identifier remediation guidance is published in this resolver record."
+      },
+      "documented_by": [
+        {
+          "title": "Error and status code reference",
+          "href": "https://docs.registrystack.org/reference/errors/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+      },
+      "identifier_policy": {
+        "stability": "stable",
+        "programmatic_key": "code",
+        "parsing": "Do not parse semantics from the URL path."
+      },
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
+        "path": "crates/registry-breg/src/problem.rs",
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1139,9 +1227,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1183,9 +1271,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1227,9 +1315,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1271,9 +1359,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1315,9 +1403,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1359,9 +1447,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1403,9 +1491,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1447,9 +1535,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1535,9 +1623,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1579,9 +1667,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1623,9 +1711,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1667,9 +1755,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1711,9 +1799,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1799,9 +1887,53 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
+      }
+    },
+    {
+      "id": "https://id.registrystack.org/problems/registry-breg/idempotency/key-invalid",
+      "type": "https://id.registrystack.org/problems/registry-breg/idempotency/key-invalid",
+      "kind": "problem",
+      "lifecycle_status": "active",
+      "compatibility_line": "v1alpha1",
+      "product": "registry-breg",
+      "code": "idempotency.key-invalid",
+      "title": "Bad Request",
+      "summary": "Supply one Idempotency-Key header of 1 to 256 visible ASCII bytes.",
+      "description": "Supply one Idempotency-Key header of 1 to 256 visible ASCII bytes.",
+      "category": null,
+      "http_statuses": [
+        400
+      ],
+      "guidance": {
+        "status": "not_published",
+        "retryable": null,
+        "caller_action": null,
+        "operator_action": null,
+        "note": "No per-identifier remediation guidance is published in this resolver record."
+      },
+      "documented_by": [
+        {
+          "title": "Error and status code reference",
+          "href": "https://docs.registrystack.org/reference/errors/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+      },
+      "identifier_policy": {
+        "stability": "stable",
+        "programmatic_key": "code",
+        "parsing": "Do not parse semantics from the URL path."
+      },
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
+        "path": "crates/registry-breg/src/problem.rs",
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1843,9 +1975,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -1931,9 +2063,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2019,9 +2151,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2107,9 +2239,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2239,9 +2371,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2283,9 +2415,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2327,9 +2459,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2371,9 +2503,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2415,9 +2547,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2459,9 +2591,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2503,9 +2635,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2547,9 +2679,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2591,9 +2723,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2635,9 +2767,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2679,9 +2811,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2723,9 +2855,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2767,9 +2899,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2811,9 +2943,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2855,9 +2987,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2943,9 +3075,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -2987,9 +3119,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3031,9 +3163,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3075,9 +3207,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3163,9 +3295,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3251,9 +3383,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3339,9 +3471,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3383,9 +3515,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3471,9 +3603,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3515,9 +3647,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3559,9 +3691,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3603,9 +3735,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3647,9 +3779,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3691,9 +3823,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3779,9 +3911,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3867,9 +3999,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -3955,9 +4087,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4043,9 +4175,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4087,9 +4219,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4131,9 +4263,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4351,9 +4483,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4395,9 +4527,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4439,9 +4571,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4483,9 +4615,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4527,9 +4659,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4615,9 +4747,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4659,9 +4791,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-breg/src/problem.rs",
-        "sha256": "bee5fec8856eb28969ec55496417f95005b9fcf195bddc0efc5afc76916765ef"
+        "sha256": "db468df70746cef14087e0287b4731a52cdd8332d1efde189b546b0bb6f98add"
       }
     },
     {
@@ -4703,9 +4835,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -4747,9 +4879,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -4791,9 +4923,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -4835,9 +4967,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -4879,9 +5011,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -4923,9 +5055,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -4967,9 +5099,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5011,9 +5143,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5055,9 +5187,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5099,9 +5231,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5143,9 +5275,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5187,9 +5319,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5231,9 +5363,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5275,9 +5407,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5319,9 +5451,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5363,9 +5495,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5407,9 +5539,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5451,9 +5583,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5495,9 +5627,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5539,9 +5671,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5583,9 +5715,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5627,9 +5759,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5671,9 +5803,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5715,9 +5847,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5847,9 +5979,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5891,9 +6023,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5935,9 +6067,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -5979,9 +6111,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6023,9 +6155,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6067,9 +6199,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6111,9 +6243,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6155,9 +6287,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6199,9 +6331,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6243,9 +6375,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6287,9 +6419,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6331,9 +6463,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6375,9 +6507,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6419,9 +6551,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6463,9 +6595,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6507,9 +6639,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6551,9 +6683,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6595,9 +6727,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6639,9 +6771,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6683,9 +6815,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6727,9 +6859,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6771,9 +6903,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6815,9 +6947,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6859,9 +6991,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6903,9 +7035,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6947,9 +7079,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -6991,9 +7123,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7035,9 +7167,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7079,9 +7211,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7123,9 +7255,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7167,9 +7299,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7387,9 +7519,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7431,9 +7563,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7475,9 +7607,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-casework/src/problem.rs",
-        "sha256": "adf428a5a010096025b0102eba6762f92b052d390487177cb7f561ac58daf22c"
+        "sha256": "518a4deb4f21dd66bdfde31331ea1b45c2976a430ca82a12fc3e463c292691c5"
       }
     },
     {
@@ -7871,9 +8003,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -7915,9 +8047,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -7959,9 +8091,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8003,9 +8135,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8047,9 +8179,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8091,9 +8223,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8135,9 +8267,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8179,9 +8311,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8223,9 +8355,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8267,9 +8399,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8311,9 +8443,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8355,9 +8487,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8399,9 +8531,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8443,9 +8575,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8487,9 +8619,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8575,9 +8707,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8619,9 +8751,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8663,9 +8795,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8707,9 +8839,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8751,9 +8883,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8795,9 +8927,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8839,9 +8971,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8883,9 +9015,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8927,9 +9059,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -8971,9 +9103,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9015,9 +9147,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9059,9 +9191,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9103,9 +9235,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9147,9 +9279,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9191,9 +9323,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9235,9 +9367,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9279,9 +9411,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9323,9 +9455,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9367,9 +9499,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9411,9 +9543,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9455,9 +9587,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9499,9 +9631,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9543,9 +9675,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9587,9 +9719,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9631,9 +9763,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9675,9 +9807,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9689,8 +9821,8 @@
       "product": "registry-coordinator",
       "code": "retry.refused",
       "title": "Retry refused",
-      "summary": "Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.",
-      "description": "Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.",
+      "summary": "Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.",
+      "description": "Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.",
       "category": null,
       "http_statuses": [
         409
@@ -9719,9 +9851,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9733,8 +9865,8 @@
       "product": "registry-coordinator",
       "code": "run.cancel-refused",
       "title": "Cancel refused",
-      "summary": "Inspect the run again: any confirmed step, generation and hold must still match. Each check of a wait raises the generation, so inspect directly before the cancel. If they match, a review may still be open and this workflow has no onCancel route. Keep the run waiting, or withdraw the request in the service that holds it.",
-      "description": "Inspect the run again: any confirmed step, generation and hold must still match. Each check of a wait raises the generation, so inspect directly before the cancel. If they match, a review may still be open and this workflow has no onCancel route. Keep the run waiting, or withdraw the request in the service that holds it.",
+      "summary": "Inspect the run again: any confirmed step, generation and hold must still match. Each check of a wait raises the generation, so inspect directly before the cancel. If they match, a review may still be open and this workflow has no onCancel route. Keep the run waiting, or withdraw the request in the service that holds it. A cancel with expected.checked needs a command in doubt, the attempt of the inspection and no running attempt. If an attempt still runs, wait until it ended, inspect the run and look at the receiver again. If the attempt changed, the command went out again, so look again too. If a receipt was found, the step is settled and the run goes on. A payout needs payment-provider and an answer of its Adapter, and nothing else takes payment-provider. A late decision needs reconcile.",
+      "description": "Inspect the run again: any confirmed step, generation and hold must still match. Each check of a wait raises the generation, so inspect directly before the cancel. If they match, a review may still be open and this workflow has no onCancel route. Keep the run waiting, or withdraw the request in the service that holds it. A cancel with expected.checked needs a command in doubt, the attempt of the inspection and no running attempt. If an attempt still runs, wait until it ended, inspect the run and look at the receiver again. If the attempt changed, the command went out again, so look again too. If a receipt was found, the step is settled and the run goes on. A payout needs payment-provider and an answer of its Adapter, and nothing else takes payment-provider. A late decision needs reconcile.",
       "category": null,
       "http_statuses": [
         409
@@ -9763,9 +9895,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9807,9 +9939,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9851,9 +9983,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9895,9 +10027,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9939,9 +10071,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -9983,9 +10115,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -10027,9 +10159,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -10071,9 +10203,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-coordinator/src/problem.rs",
-        "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+        "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
       }
     },
     {
@@ -10115,7 +10247,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-discovery/src/problem.rs",
         "sha256": "cd37f4a483c9d29c5ed4cbffa11756ef78207d9df1e6e62b7f93de36a30b43e3"
       }
@@ -10159,7 +10291,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-discovery/src/problem.rs",
         "sha256": "cd37f4a483c9d29c5ed4cbffa11756ef78207d9df1e6e62b7f93de36a30b43e3"
       }
@@ -10203,7 +10335,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-discovery/src/problem.rs",
         "sha256": "cd37f4a483c9d29c5ed4cbffa11756ef78207d9df1e6e62b7f93de36a30b43e3"
       }
@@ -10247,7 +10379,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-discovery/src/problem.rs",
         "sha256": "cd37f4a483c9d29c5ed4cbffa11756ef78207d9df1e6e62b7f93de36a30b43e3"
       }
@@ -10291,7 +10423,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10335,7 +10467,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10379,7 +10511,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10423,7 +10555,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10467,7 +10599,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10511,7 +10643,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10555,7 +10687,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10599,7 +10731,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10643,7 +10775,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10687,7 +10819,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10731,7 +10863,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10775,7 +10907,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10819,7 +10951,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10863,7 +10995,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10907,7 +11039,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10951,7 +11083,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -10995,7 +11127,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11039,7 +11171,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11083,7 +11215,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11127,7 +11259,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11171,7 +11303,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11215,7 +11347,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11259,7 +11391,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11303,7 +11435,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11347,7 +11479,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11391,7 +11523,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11435,7 +11567,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11479,7 +11611,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11523,7 +11655,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11567,7 +11699,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11611,7 +11743,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11655,7 +11787,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11699,7 +11831,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11743,7 +11875,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-documents-core/src/problem.rs",
         "sha256": "001416e88a4ea85698b523a5c21b1ca84cd3c00c0507c7c53f455498f170aa79"
       }
@@ -11787,7 +11919,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -11831,7 +11963,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -11875,7 +12007,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -11919,7 +12051,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -11963,7 +12095,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12007,7 +12139,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12051,7 +12183,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12095,7 +12227,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12139,7 +12271,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12183,7 +12315,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12227,7 +12359,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12271,7 +12403,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12315,7 +12447,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12359,7 +12491,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12403,7 +12535,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12447,7 +12579,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12491,7 +12623,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12535,7 +12667,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12579,7 +12711,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence-oid4vp/src/problem.rs",
         "sha256": "84c21b03a9e52bdbef0913b693f60cdcb775e48b43cf541dbb6b0460e80d7db0"
       }
@@ -12623,7 +12755,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -12711,7 +12843,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -12755,7 +12887,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -12799,7 +12931,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -12843,7 +12975,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -12931,7 +13063,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13019,7 +13151,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13063,7 +13195,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13107,7 +13239,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13151,7 +13283,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13195,7 +13327,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13239,7 +13371,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13283,7 +13415,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13371,7 +13503,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13459,7 +13591,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13503,7 +13635,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13547,7 +13679,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-evidence/src/problem.rs",
         "sha256": "b1d1657c97d9e6e735ab16bded3ed95bbd4381fc7aec4aad31594d61197f2cc6"
       }
@@ -13591,7 +13723,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13635,7 +13767,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13679,7 +13811,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13723,7 +13855,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13767,7 +13899,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13811,7 +13943,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13855,7 +13987,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13899,7 +14031,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13943,7 +14075,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -13987,7 +14119,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14031,7 +14163,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14075,7 +14207,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14119,7 +14251,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14163,7 +14295,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14207,7 +14339,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14251,7 +14383,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14295,7 +14427,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14339,7 +14471,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14383,7 +14515,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14427,7 +14559,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14471,7 +14603,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14515,7 +14647,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14559,7 +14691,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14603,7 +14735,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14647,7 +14779,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14691,7 +14823,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14735,7 +14867,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14779,7 +14911,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14823,7 +14955,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -14867,7 +14999,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-messaging-core/src/problem.rs",
         "sha256": "80148c45ffe697898bc4a18e33b541443501c4fc74915261187f95077a9a3a3b"
       }
@@ -17962,7 +18094,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18050,7 +18182,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18094,7 +18226,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18138,7 +18270,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18182,7 +18314,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18226,7 +18358,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18273,7 +18405,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18318,7 +18450,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18362,7 +18494,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18407,7 +18539,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18453,7 +18585,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18497,7 +18629,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-thunderid-tooling/src/front_gateway.rs",
         "sha256": "ed602072959c3b091832275363fb013fd1fc92c7b36a3497bcf688372f95408e"
       }
@@ -18583,7 +18715,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18627,7 +18759,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18671,7 +18803,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18715,7 +18847,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18759,7 +18891,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18803,7 +18935,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18847,7 +18979,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18891,7 +19023,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18935,7 +19067,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -18979,7 +19111,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -19023,7 +19155,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -19069,7 +19201,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -19113,7 +19245,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -19157,7 +19289,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -19201,7 +19333,7 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-session/src/wire.rs",
         "sha256": "524689516a9cbcf4e7606e1cbc5c639d64ee193d33fca7aa6b427e120f3b1b5b"
       }
@@ -25697,9 +25829,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -25741,9 +25873,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -25785,9 +25917,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -25829,9 +25961,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -25873,9 +26005,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -25917,9 +26049,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -25961,9 +26093,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26005,9 +26137,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26049,9 +26181,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26093,9 +26225,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26137,9 +26269,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26181,9 +26313,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26225,9 +26357,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26269,9 +26401,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26313,9 +26445,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26357,9 +26489,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26401,9 +26533,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26445,9 +26577,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26489,9 +26621,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26533,9 +26665,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26577,9 +26709,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26621,9 +26753,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26665,9 +26797,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26679,8 +26811,8 @@
       "product": "registry-scheduling",
       "code": "policy.changed",
       "title": "Policy changed",
-      "summary": "The policy revision changed before the request committed. Reload the catalogue and try again with the current revision.",
-      "description": "The policy revision changed before the request committed. Reload the catalogue and try again with the current revision.",
+      "summary": "The policy revision changed before the request committed. Reload the catalogue and try again with the current revision. If you confirmed a hold, its offering changed: release the hold and hold again.",
+      "description": "The policy revision changed before the request committed. Reload the catalogue and try again with the current revision. If you confirmed a hold, its offering changed: release the hold and hold again.",
       "category": null,
       "http_statuses": [
         412
@@ -26709,9 +26841,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26753,9 +26885,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26797,9 +26929,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26841,9 +26973,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26885,9 +27017,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26929,9 +27061,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -26973,9 +27105,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27017,9 +27149,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27061,9 +27193,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27105,9 +27237,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27149,9 +27281,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27193,9 +27325,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27237,9 +27369,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27281,9 +27413,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27325,9 +27457,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27369,9 +27501,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     },
     {
@@ -27413,9 +27545,9 @@
       },
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "13dd50e72caef6ffed6323535225337fb6241627",
         "path": "crates/registry-scheduling-core/src/problem.rs",
-        "sha256": "8c2e65744c52c3143027d12fb2782ef434337d2ed4c65a878c09919c8f77444a"
+        "sha256": "30c70ff066477ecab516e4f438651bf903611cea9a3c0c35b797eeb9a772d006"
       }
     }
   ]

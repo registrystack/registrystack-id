@@ -32,6 +32,19 @@
       ],
       "type": "object"
     },
+    "Approval": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Unneeded",
+          "description": "A procedure may place this order without a decision before it."
+        },
+        {
+          "$ref": "#/$defs/DecisionBefore",
+          "description": "A procedure may place this order only after this decision."
+        }
+      ],
+      "description": "Whether an office has to decide before an order."
+    },
     "AuthoredCondition": {
       "additionalProperties": false,
       "description": "One reference and exactly one test of it.",
@@ -347,6 +360,25 @@
         "changes-requested"
       ],
       "type": "string"
+    },
+    "DecisionBefore": {
+      "additionalProperties": false,
+      "description": "The decision about the information that an order sends.",
+      "properties": {
+        "decision": {
+          "$ref": "#/$defs/LocalId",
+          "description": "Review offer in this service. The subject of the review comes from a role\nthat this order takes too."
+        },
+        "onDecision": {
+          "$ref": "#/$defs/LocalId",
+          "description": "Decision status (such as approved) that every way to this order needs."
+        }
+      },
+      "required": [
+        "decision",
+        "onDecision"
+      ],
+      "type": "object"
     },
     "Digest": {
       "description": "A SHA-256 digest: `sha256:` followed by 64 lowercase hex digits.",
@@ -714,6 +746,21 @@
       ],
       "type": "object"
     },
+    "Part": {
+      "description": "What an office passes on. There is no part for a private reason.",
+      "oneOf": [
+        {
+          "const": "answer",
+          "description": "The chosen answer, in the owner's words.",
+          "type": "string"
+        },
+        {
+          "const": "reason",
+          "description": "The public reason, as the office wrote it.",
+          "type": "string"
+        }
+      ]
+    },
     "Policy": {
       "additionalProperties": false,
       "properties": {
@@ -998,6 +1045,25 @@
         }
       ]
     },
+    "ResultOf": {
+      "additionalProperties": false,
+      "description": "Part of an earlier answer that this office may see.",
+      "properties": {
+        "office": {
+          "$ref": "#/$defs/LocalId",
+          "description": "The office that gave the answer."
+        },
+        "part": {
+          "$ref": "#/$defs/Part",
+          "description": "The part of its answer. The private reason never leaves its office."
+        }
+      },
+      "required": [
+        "office",
+        "part"
+      ],
+      "type": "object"
+    },
     "Review": {
       "additionalProperties": false,
       "description": "A decision an office makes under a reviewed approval policy.",
@@ -1033,6 +1099,17 @@
         "reference": {
           "$ref": "#/$defs/Source",
           "description": "Reference that lets the requester recognize this request. The officer receives it."
+        },
+        "resultsOf": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ResultOf"
+          },
+          "default": {},
+          "description": "What other offices answered earlier in the case, to questions of the\nprocedure's owner. Keys are further names in the policy's display, which\nmust not require them. An answer is shown with its question. A public\nreason is free text and can name a person. Omit it to show no answers.",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
         },
         "show": {
           "additionalProperties": {
@@ -1193,6 +1270,10 @@
           "additionalProperties": false,
           "description": "Order work from the inputs of this activity.",
           "properties": {
+            "approval": {
+              "$ref": "#/$defs/Approval",
+              "description": "The decision that has to come before this order, or `not-required`. Without\nit nobody has said, and the author report warns about an order that a\nprocedure can reach without an approval."
+            },
             "receipt": {
               "$ref": "#/$defs/LocalId",
               "description": "Role supplied on `next` once the order is accepted. A closed record with\nonly `receiptId`, a uuid. It says nothing about fulfilment."
@@ -1343,6 +1424,12 @@
         "digestFrom"
       ],
       "type": "object"
+    },
+    "Unneeded": {
+      "enum": [
+        "not-required"
+      ],
+      "type": "string"
     },
     "Uses": {
       "oneOf": [
