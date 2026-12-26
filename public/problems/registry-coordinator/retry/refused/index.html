@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Retry refused | Registry Stack identifiers</title>
-  <meta name="description" content="Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.">
+  <meta name="description" content="Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.">
   <meta name="robots" content="noindex">
   <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/site.af73d05e9347816d.css">
@@ -31,7 +31,7 @@
   <div class="hero-inner">
     <p class="eyebrow">Problem type · registry-coordinator</p>
     <h1>Retry refused</h1>
-    <p class="hero-lead">Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.</p>
+    <p class="hero-lead">Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.</p>
     <p><code class="hero-uri">https://id.registrystack.org/problems/registry-coordinator/retry/refused</code></p>
   </div>
 </section>
@@ -85,8 +85,8 @@
   &quot;product&quot;: &quot;registry-coordinator&quot;,
   &quot;code&quot;: &quot;retry.refused&quot;,
   &quot;title&quot;: &quot;Retry refused&quot;,
-  &quot;summary&quot;: &quot;Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.&quot;,
-  &quot;description&quot;: &quot;Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.&quot;,
+  &quot;summary&quot;: &quot;Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.&quot;,
+  &quot;description&quot;: &quot;Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.&quot;,
   &quot;category&quot;: null,
   &quot;http_statuses&quot;: [
     409
@@ -115,9 +115,9 @@
   },
   &quot;source_reference&quot;: {
     &quot;repository&quot;: &quot;registry-stack&quot;,
-    &quot;commit&quot;: &quot;6ef56c23c7d2ccc41d29461f15e84b60fe208093&quot;,
+    &quot;commit&quot;: &quot;13dd50e72caef6ffed6323535225337fb6241627&quot;,
     &quot;path&quot;: &quot;crates/registry-coordinator/src/problem.rs&quot;,
-    &quot;sha256&quot;: &quot;75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7&quot;
+    &quot;sha256&quot;: &quot;b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541&quot;
   }
 }</code></pre>
       <p class="machine-link"><a href="https://id.registrystack.org/problems/registry-coordinator/retry/refused.json">Machine-readable JSON</a></p>

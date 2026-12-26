@@ -210,6 +210,14 @@
             "baseUrl": {
               "$ref": "#/$defs/Url"
             },
+            "maximumConcurrentCalls": {
+              "default": 4,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
             "profile": {
               "$ref": "#/$defs/ExternalId"
             },
@@ -253,6 +261,14 @@
               "$ref": "#/$defs/ReviewCompletionConfig",
               "description": "Authenticated minimized wake-ups; omission uses polling only."
             },
+            "maximumConcurrentCalls": {
+              "default": 4,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
             "producer": {
               "$ref": "#/$defs/LocalId"
             },
@@ -295,6 +311,14 @@
             "baseUrl": {
               "$ref": "#/$defs/Url"
             },
+            "maximumConcurrentCalls": {
+              "default": 4,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
             "type": {
               "const": "messaging",
               "type": "string"
@@ -319,6 +343,14 @@
             "checkoutBaseUrl": {
               "$ref": "#/$defs/Url",
               "description": "Opt in to owner-only checkout for an active simulator collection."
+            },
+            "maximumConcurrentCalls": {
+              "default": 4,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
             },
             "paymentConnection": {
               "$ref": "#/$defs/LocalId",
@@ -384,6 +416,14 @@
             "baseUrl": {
               "$ref": "#/$defs/Url"
             },
+            "maximumConcurrentCalls": {
+              "default": 4,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 7,
+              "minimum": 1,
+              "type": "integer"
+            },
             "observationAuthorization": {
               "$ref": "#/$defs/AuthorizationConfig",
               "description": "Ordinary receipt reads under the original owner, without taskAuthority."
@@ -405,9 +445,9 @@
           "description": "The reviewed directory contract and environment-specific destination.",
           "properties": {
             "attemptTimeoutMilliseconds": {
-              "default": 2000,
+              "default": 10000,
               "format": "uint64",
-              "maximum": 2000,
+              "maximum": 120000,
               "minimum": 1,
               "type": "integer"
             },
@@ -428,10 +468,18 @@
               "$ref": "#/$defs/ExternalId",
               "description": "The one exact relative path that `external.command/v1` may POST to.\nOmission keeps the connection read-only."
             },
+            "maximumConcurrentCalls": {
+              "default": 2,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
             "maximumResponseBytes": {
               "default": 65536,
               "format": "uint64",
-              "maximum": 65536,
+              "maximum": 1048576,
               "minimum": 1,
               "type": "integer"
             },
@@ -453,6 +501,13 @@
               "minItems": 1,
               "type": "array",
               "uniqueItems": true
+            },
+            "repeatedCommand": {
+              "$ref": "#/$defs/RepeatedCommand",
+              "description": "What the service does with a command that it gets again under the same\nkey. Omission means that nobody knows, and after a lost answer a person\ndecides. It changes no command, so it stays outside the binding digest.",
+              "x-registry-explicit-production": [
+                "coordinator.posture.repeated-command"
+              ]
             },
             "responseSchema": {
               "description": "Local JSON Schema for the complete {status, body} response.",
@@ -476,9 +531,9 @@
           "description": "One service function, bound by the deployment to its function host and to a\ncredential for that host alone. `rstack dev` checks the name against the\nservice's `service.yaml`; an operator recipe binds a name it has checked.\nThe workflow names the function; it never supplies the destination or the\ncredential. The function host serves the function at `functions/<id>`\nunder the base URL.",
           "properties": {
             "attemptTimeoutMilliseconds": {
-              "default": 2000,
+              "default": 10000,
               "format": "uint64",
-              "maximum": 2000,
+              "maximum": 120000,
               "minimum": 1,
               "type": "integer"
             },
@@ -503,12 +558,27 @@
               "$ref": "#/$defs/SecretReference",
               "description": "A static key only the function host accepts, sent as the bearer token.\n`rstack dev` generates one for each run; an operator recipe supplies\nits own. Exactly one of `authorization` and `hostKeyRef` is required."
             },
+            "maximumConcurrentCalls": {
+              "default": 2,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
+            },
             "maximumResponseBytes": {
               "default": 65536,
               "format": "uint64",
-              "maximum": 65536,
+              "maximum": 1048576,
               "minimum": 1,
               "type": "integer"
+            },
+            "repeatedCommand": {
+              "$ref": "#/$defs/RepeatedCommand",
+              "description": "What the service does with a command that it gets again under the same\nkey. Omission means that nobody knows, and after a lost answer a person\ndecides. It changes no command, so it stays outside the binding digest.",
+              "x-registry-explicit-production": [
+                "coordinator.posture.repeated-command"
+              ]
             },
             "responseSchema": {
               "description": "Local JSON Schema for the complete {status, body} response.",
@@ -543,6 +613,14 @@
             "baseUrl": {
               "$ref": "#/$defs/Url",
               "pattern": "^[^\\s\\\\]+$"
+            },
+            "maximumConcurrentCalls": {
+              "default": 2,
+              "description": "How many steps may call this connection at the same time. It decides only\nhow work is shared out, so it stays outside the binding digest.",
+              "format": "uint32",
+              "maximum": 5,
+              "minimum": 1,
+              "type": "integer"
             },
             "maximumRequestBytes": {
               "default": 65536,
@@ -1213,6 +1291,36 @@
       "required": [
         "bind",
         "tlsTermination"
+      ],
+      "type": "object"
+    },
+    "RepeatAcknowledgement": {
+      "oneOf": [
+        {
+          "const": "service-acts-once-per-key-also-while-running",
+          "description": "The service does the work once for one key, also when the second\nrequest comes while the first one still runs.",
+          "type": "string"
+        }
+      ]
+    },
+    "RepeatedCommand": {
+      "additionalProperties": false,
+      "description": "What the operator declares about a service that gets the same command again.\nCoordinator then sends a command without a known result again by itself.\n\nCoordinator cannot check it. If it is wrong, an order, a letter or a payment\ncan happen twice, and nobody is told. Ask the provider first: Is the work done\nonly once for one `Idempotency-Key`, also while the first request is still\nrunning? Also after a restart of the service, and whichever copy of it\nanswers? For how many hours at least is the key recognised? Does the header\nreach the service through every gateway, and is nothing else sent out twice?\nNever declare it for a connection that moves money: use a `payments` one.",
+      "properties": {
+        "acknowledgement": {
+          "$ref": "#/$defs/RepeatAcknowledgement"
+        },
+        "keyRecognizedHours": {
+          "description": "How long the service recognises a key, counted from the first request.\nCoordinator uses nine tenths of it.",
+          "format": "uint32",
+          "maximum": 8760,
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "acknowledgement",
+        "keyRecognizedHours"
       ],
       "type": "object"
     },

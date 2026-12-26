@@ -7,8 +7,8 @@
   "product": "registry-coordinator",
   "code": "retry.refused",
   "title": "Retry refused",
-  "summary": "Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.",
-  "description": "Inspect the run again. Retry-same requires held work before its deadline and any confirmed step and generation must still match.",
+  "summary": "Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.",
+  "description": "Inspect the run again. Retry-same requires held work before its deadline, and any confirmed step, generation and code must still match. A command that may have arrived and is held with caller-changed, database-changed, repeat-too-late or send-record-missing goes again only when expected.code names that code: look at the receiver first. With send-record-unreadable it does not go again. Under a restore hold or a restore review nothing goes again: use reconcile, or look at the receiver and end the run.",
   "category": null,
   "http_statuses": [
     409
@@ -37,8 +37,8 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+    "commit": "13dd50e72caef6ffed6323535225337fb6241627",
     "path": "crates/registry-coordinator/src/problem.rs",
-    "sha256": "75ede1ac3cb76538a65c6b2efbc791fffcdc7dbcdb26144d9d168afb49f1ffa7"
+    "sha256": "b276d92ad3b0e1c0f385b8b2afc674a682e34969d00c5d4d89b62f12aca2d541"
   }
 }

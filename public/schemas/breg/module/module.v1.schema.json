@@ -760,7 +760,7 @@
         },
         "when": {
           "$ref": "#/$defs/Predicate",
-          "description": "Predicate over the referenced target record's fields (#3522)."
+          "description": "Predicate over the referenced target record's fields."
         }
       },
       "required": [
@@ -892,9 +892,31 @@
       ],
       "type": "object"
     },
+    "AttachmentDocumentTypeSource": {
+      "additionalProperties": false,
+      "description": "One document an attachment slot accepts.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "minLength": 1,
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "label"
+      ],
+      "type": "object"
+    },
     "AttachmentSlotSource": {
       "additionalProperties": false,
       "properties": {
+        "allowedWhen": {
+          "$ref": "#/$defs/Predicate",
+          "description": "Predicate over the Action's inputs and the Proposal's other slots that\nrestricts when Submit accepts a file in this slot."
+        },
         "classification": {
           "$ref": "#/$defs/Classification"
         },
@@ -904,8 +926,27 @@
           },
           "type": "array"
         },
+        "description": {
+          "description": "Help text shown beside the file.",
+          "minLength": 1,
+          "type": "string"
+        },
+        "documentTypes": {
+          "description": "The documents this slot accepts. An upload states one of them. It is the\napplicant's statement, which a reviewer confirms.",
+          "items": {
+            "$ref": "#/$defs/AttachmentDocumentTypeSource"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array"
+        },
         "id": {
           "$ref": "#/$defs/LocalId"
+        },
+        "label": {
+          "description": "The name an applicant sees for this file.",
+          "minLength": 1,
+          "type": "string"
         },
         "maximumBytes": {
           "format": "uint32",
@@ -914,12 +955,17 @@
           "type": "integer"
         },
         "required": {
+          "default": false,
+          "description": "Submit always needs this file.",
           "type": "boolean"
+        },
+        "requiredWhen": {
+          "$ref": "#/$defs/Predicate",
+          "description": "Predicate over the Action's inputs and the Proposal's other slots that\nmakes this file required at Submit when true."
         }
       },
       "required": [
         "id",
-        "required",
         "maximumBytes",
         "contentTypes",
         "classification"
