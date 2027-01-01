@@ -1,0 +1,30 @@
+{
+  "uri": "https://id.registrystack.org/vocab/who-brings/either",
+  "title": "The office looks it up, or else the person brings it",
+  "description": "The office looks the evidence up itself where it can. Where it cannot, the person brings it.",
+  "kind": "vocabulary-term",
+  "status": "active",
+  "compatibility_line": "v1",
+  "owner": "platform",
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "path": "products/identifiers/vocabularies/who-brings.jsonld",
+    "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+  },
+  "id": "https://id.registrystack.org/vocab/who-brings/either",
+  "documented_by": [
+    {
+      "title": "Contracts and machine identifiers",
+      "href": "https://docs.registrystack.org/reference/contracts/"
+    },
+    {
+      "title": "Registry Stack documentation",
+      "href": "https://docs.registrystack.org/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+  }
+}

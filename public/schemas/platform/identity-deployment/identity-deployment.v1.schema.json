@@ -118,13 +118,6 @@
     "Client": {
       "additionalProperties": false,
       "description": "A machine client: authenticates with `private_key_jwt` against its own\npublic key set.",
-      "if": {
-        "not": {
-          "required": [
-            "coordinatorProject"
-          ]
-        }
-      },
       "properties": {
         "claims": {
           "additionalProperties": {
@@ -141,17 +134,6 @@
           },
           "type": "object"
         },
-        "coordinatorProject": {
-          "anyOf": [
-            {
-              "$ref": "#/$defs/LocalId"
-            },
-            {
-              "type": "null"
-            }
-          ],
-          "description": "Coordinator project whose machine-door calls use this client."
-        },
         "id": {
           "$ref": "#/$defs/LocalId",
           "description": "The OAuth client id."
@@ -166,7 +148,7 @@
             "$ref": "#/$defs/LocalId"
           },
           "maxItems": 16,
-          "minItems": 0,
+          "minItems": 1,
           "type": "array",
           "uniqueItems": true
         },
@@ -184,18 +166,9 @@
       },
       "required": [
         "id",
-        "publicJwksFile"
+        "publicJwksFile",
+        "roles"
       ],
-      "then": {
-        "properties": {
-          "roles": {
-            "minItems": 1
-          }
-        },
-        "required": [
-          "roles"
-        ]
-      },
       "type": "object"
     },
     "ExternalId": {
@@ -303,12 +276,11 @@
           "uniqueItems": true
         },
         "roles": {
-          "description": "Job IDs defined under `roles` in the sibling `service.yaml`.",
+          "description": "Roles defined in `service.yaml`. Write `roles: []` for no permissions.",
           "items": {
             "$ref": "#/$defs/LocalId"
           },
           "maxItems": 16,
-          "minItems": 1,
           "type": "array",
           "uniqueItems": true
         },
@@ -402,7 +374,7 @@
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
       "format": "uri",
       "maxLength": 2048,
-      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#@:\\[\\]\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+)(?::(?:0*(?:[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?)?([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
       "type": "string"
     },
     "User": {
@@ -439,12 +411,11 @@
           ]
         },
         "roles": {
-          "description": "Job IDs defined under `roles` in the sibling `service.yaml`.",
+          "description": "Roles defined in `service.yaml`. Write `roles: []` for no permissions.",
           "items": {
             "$ref": "#/$defs/LocalId"
           },
           "maxItems": 16,
-          "minItems": 1,
           "type": "array",
           "uniqueItems": true
         },

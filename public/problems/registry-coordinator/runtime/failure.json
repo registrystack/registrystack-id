@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-coordinator/runtime/failure",
   "type": "https://id.registrystack.org/problems/registry-coordinator/runtime/failure",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-coordinator",
   "code": "runtime.failure",

@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-coordinator/request/limit-out-of-range",
   "type": "https://id.registrystack.org/problems/registry-coordinator/request/limit-out-of-range",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-coordinator",
   "code": "request.limit-out-of-range",

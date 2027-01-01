@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-documents/idempotency/closing-limit-exceeded",
+  "type": "https://id.registrystack.org/problems/registry-documents/idempotency/closing-limit-exceeded",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-documents",
+  "code": "idempotency.closing-limit-exceeded",
+  "title": "Too many keys closed",
+  "summary": "The caller closed too many keys within a minute, and this one stays open. Send the same request again after the interval in Retry-After.",
+  "description": "The caller closed too many keys within a minute, and this one stays open. Send the same request again after the interval in Retry-After.",
+  "category": null,
+  "http_statuses": [
+    429
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "path": "crates/registry-documents-core/src/problem.rs",
+    "sha256": "ed4a3b11d0a8bdc44e8e7f7fdfadb491ff814f0a4fabd701583051872a877003"
+  }
+}

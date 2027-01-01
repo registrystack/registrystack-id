@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-coordinator/request/method-not-allowed",
   "type": "https://id.registrystack.org/problems/registry-coordinator/request/method-not-allowed",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-coordinator",
   "code": "request.method-not-allowed",

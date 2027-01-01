@@ -1,0 +1,30 @@
+{
+  "uri": "https://id.registrystack.org/schemas/flow/",
+  "title": "Registry Flow schemas",
+  "description": "Namespace for Registry Flow JSON Schemas.",
+  "kind": "namespace",
+  "status": "active",
+  "compatibility_line": "v1alpha1",
+  "owner": "flow",
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "path": "crates/registry-flow-core/src/schema.rs",
+    "sha256": "9fd66fc38b1370f85e3127fd897242b3093f3321986177efd32c2c324be4100e"
+  },
+  "id": "https://id.registrystack.org/schemas/flow/",
+  "documented_by": [
+    {
+      "title": "Contracts and machine identifiers",
+      "href": "https://docs.registrystack.org/reference/contracts/"
+    },
+    {
+      "title": "Registry Stack documentation",
+      "href": "https://docs.registrystack.org/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+  }
+}

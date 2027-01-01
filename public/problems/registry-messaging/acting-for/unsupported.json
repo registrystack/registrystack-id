@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-messaging/acting-for/unsupported",
   "type": "https://id.registrystack.org/problems/registry-messaging/acting-for/unsupported",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-messaging",
   "code": "acting-for.unsupported",

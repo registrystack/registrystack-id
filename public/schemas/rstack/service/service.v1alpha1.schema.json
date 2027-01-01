@@ -19,13 +19,9 @@
       },
       "minProperties": 1,
       "properties": {
-        "coordinator": {
-          "$ref": "#/$defs/CoordinatorCallersDeclaration",
-          "description": "Every Coordinator project of this service. Write `{}`."
-        },
         "machine": {
           "$ref": "#/$defs/MachineCallersDeclaration",
-          "description": "Machine clients of this service. With no roles, only the service's generated caller client may call. With roles, only clients holding one of those roles may call. Use callers.coordinator for Coordinator."
+          "description": "Machine clients of this service. With no roles, only the service's generated caller client may call. With roles, only clients holding one of those roles may call."
         },
         "page": {
           "$ref": "#/$defs/PageCallersDeclaration",
@@ -33,7 +29,7 @@
         },
         "public": {
           "$ref": "#/$defs/PublicCallersDeclaration",
-          "description": "Anyone, without sign-in. Write `{}` for search-only BReg lists or Scheduling availability, or `{browse: owner-approved}` when the registry owner approves copying reached BReg lists in full. Use a dedicated service role."
+          "description": "Anyone, without sign-in. Write `{}` for search-only BReg lists or Booking availability, or `{browse: owner-approved}` when the registry owner approves copying reached BReg lists in full. Use a dedicated service role."
         },
         "webhook": {
           "$ref": "#/$defs/WebhookDeclaration",
@@ -44,6 +40,17 @@
         "maxProperties": 1
       },
       "type": "object"
+    },
+    "CaseworkProjects": {
+      "description": "One project by path, or several by project ID. With several, each role names the project ID in accessProfiles.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ProjectReference"
+        },
+        {
+          "$ref": "#/$defs/NamedProjects"
+        }
+      ]
     },
     "ConcurrencyDeclaration": {
       "additionalProperties": false,
@@ -103,10 +110,6 @@
         "tcp"
       ],
       "type": "string"
-    },
-    "CoordinatorCallersDeclaration": {
-      "additionalProperties": false,
-      "type": "object"
     },
     "FunctionDeclaration": {
       "additionalProperties": false,
@@ -199,7 +202,7 @@
         },
         "stream": {
           "$ref": "#/$defs/StreamDeclaration",
-          "description": "Declare `stream: {}` for a streamed answer with default limits. Omit to apply `timeoutSeconds` to the whole answer. A Coordinator caller requires a whole answer."
+          "description": "Declare `stream: {}` for a streamed answer with default limits. Omit to apply `timeoutSeconds` to the whole answer."
         },
         "timeoutSeconds": {
           "default": 10,
@@ -292,16 +295,19 @@
         "adapter": {
           "$ref": "#/$defs/ProjectReference"
         },
+        "booking": {
+          "$ref": "#/$defs/ProjectReference"
+        },
         "breg": {
           "$ref": "#/$defs/NamedProjects"
         },
         "casework": {
-          "$ref": "#/$defs/ProjectReference"
-        },
-        "coordinator": {
-          "$ref": "#/$defs/NamedProjects"
+          "$ref": "#/$defs/CaseworkProjects"
         },
         "discovery": {
+          "$ref": "#/$defs/ProjectReference"
+        },
+        "documentGeneration": {
           "$ref": "#/$defs/ProjectReference"
         },
         "documents": {
@@ -310,13 +316,11 @@
         "evidence": {
           "$ref": "#/$defs/NamedProjects"
         },
-        "messaging": {
-          "$ref": "#/$defs/ProjectReference"
+        "flow": {
+          "$ref": "#/$defs/NamedProjects",
+          "description": "Named Flow project directories. Each contains its own flow.yaml."
         },
-        "render": {
-          "$ref": "#/$defs/ProjectReference"
-        },
-        "scheduling": {
+        "notifications": {
           "$ref": "#/$defs/ProjectReference"
         }
       },
@@ -377,6 +381,18 @@
     },
     "ServiceRole": {
       "additionalProperties": false,
+      "else": {
+        "required": [
+          "accessProfiles"
+        ]
+      },
+      "if": {
+        "properties": {
+          "actorKind": {
+            "const": "human"
+          }
+        }
+      },
       "properties": {
         "accessProfiles": {
           "additionalProperties": {
@@ -404,8 +420,7 @@
         }
       },
       "required": [
-        "actorKind",
-        "accessProfiles"
+        "actorKind"
       ],
       "type": "object"
     },
@@ -512,7 +527,7 @@
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
       "format": "uri",
       "maxLength": 2048,
-      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#@:\\[\\]\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+)(?::(?:0*(?:[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?)?([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
       "type": "string"
     },
     "WebhookDeclaration": {

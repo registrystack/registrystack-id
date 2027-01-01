@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-scheduling/horizon/outside",
   "type": "https://id.registrystack.org/problems/registry-scheduling/horizon/outside",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-scheduling",
   "code": "horizon.outside",

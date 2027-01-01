@@ -136,7 +136,7 @@
     "ClaimName": {
       "maxLength": 64,
       "minLength": 1,
-      "pattern": "^(?!(?:iss|aud|exp|nbf|iat|jti|nonce|at_hash|c_hash|s_hash|azp|cnf|sid)$)[A-Za-z0-9_.:-]+$",
+      "pattern": "^(?!(?:iss|aud|exp|nbf|iat|jti|azp|client_id|scope|scp|cnf|act|may_act|nonce|at_hash|c_hash|sid|sub_jwk|authorization_details|registry_assertion_issuer|registry_posture|registry_approver|identity|s_hash)$|registry_grant_)[A-Za-z0-9_.:-]+$",
       "type": "string"
     },
     "ClusterName": {
@@ -144,19 +144,6 @@
       "minLength": 1,
       "pattern": "^[A-Za-z0-9._:-]+$",
       "type": "string"
-    },
-    "CoordinatorCallerConfig": {
-      "additionalProperties": false,
-      "description": "A listed Coordinator project client, with no machine role.",
-      "properties": {
-        "clientId": {
-          "$ref": "#/$defs/ExternalId"
-        }
-      },
-      "required": [
-        "clientId"
-      ],
-      "type": "object"
     },
     "DatabaseConfig": {
       "additionalProperties": false,
@@ -257,12 +244,6 @@
       "additionalProperties": false,
       "description": "The callers a function admits. Each kind of caller is named once.",
       "properties": {
-        "coordinator": {
-          "items": {
-            "$ref": "#/$defs/CoordinatorCallerConfig"
-          },
-          "type": "array"
-        },
         "machine": {
           "items": {
             "$ref": "#/$defs/MachineCallerConfig"
@@ -394,9 +375,6 @@
                         ]
                       },
                       "properties": {
-                        "coordinator": {
-                          "maxItems": 0
-                        },
                         "machine": {
                           "maxItems": 0
                         }
@@ -466,7 +444,7 @@
         },
         "machineAudience": {
           "$ref": "#/$defs/ResourceUri",
-          "description": "Dedicated audience for machine and Coordinator callers."
+          "description": "Dedicated audience for machine callers."
         },
         "passes": {
           "$ref": "#/$defs/PassesConfig",
@@ -707,6 +685,7 @@
       "description": "Socket address the runtime listens on, written host:port with an IP address host ([addr]:port for IPv6).",
       "maxLength": 128,
       "minLength": 1,
+      "pattern": "^(?:(?:(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])\\.){3}(?:25[0-5]|2[0-4][0-9]|1[0-9]{2}|[1-9]?[0-9])|\\[[0-9A-Fa-f:.]+(?:%[0-9]+)?\\]):0*(?:[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$",
       "type": "string"
     },
     "ListenerNetworkExposure": {
@@ -761,6 +740,52 @@
     "ModuleConfig": {
       "additionalProperties": false,
       "allOf": [
+        {
+          "else": {
+            "if": {
+              "properties": {
+                "product": {
+                  "const": "flow"
+                }
+              },
+              "required": [
+                "product"
+              ]
+            },
+            "then": {
+              "properties": {
+                "signIns": {
+                  "maxItems": 0
+                }
+              },
+              "required": [
+                "signIns"
+              ]
+            }
+          },
+          "if": {
+            "required": [
+              "pageCalls"
+            ]
+          },
+          "then": {
+            "properties": {
+              "directBrowserAccess": {
+                "const": true
+              },
+              "product": {
+                "const": "flow"
+              },
+              "signIns": {
+                "minItems": 1
+              }
+            },
+            "required": [
+              "product",
+              "signIns"
+            ]
+          }
+        },
         {
           "if": {
             "properties": {
@@ -835,6 +860,10 @@
           "$ref": "#/$defs/LocalId",
           "description": "The module's name in this file, unique among its modules."
         },
+        "pageCalls": {
+          "$ref": "#/$defs/PageCalls",
+          "description": "Required for direct page calls to Flow. No person token leaves Session."
+        },
         "prefix": {
           "description": "The path prefix the module owns: it starts with `/`. Ending with `/`,\nit holds the paths below it; without, also that exact path.",
           "maxLength": 256,
@@ -847,7 +876,7 @@
           "description": "The maintained product this route reaches. Required for person-audience\nmembers."
         },
         "signIns": {
-          "description": "The kinds that may call the module. Omitted, every kind may.\nAn empty list excludes browser sessions. A public function can use\nsuch a module through its service authority. Generated development\npreviews also use it for other service-only modules.",
+          "description": "The kinds that may call the module. Omitted, every kind may.\nAn empty list excludes every signed-in person. Only functions that name\nthe module in asService reach it then.",
           "items": {
             "$ref": "#/$defs/LocalId"
           },
@@ -887,13 +916,13 @@
         "adapter",
         "breg",
         "casework",
-        "coordinator",
         "documents",
         "evidence",
         "evidence-oid4vp",
-        "messaging",
-        "render",
-        "scheduling"
+        "notifications",
+        "document-generation",
+        "booking",
+        "flow"
       ],
       "type": "string"
     },
@@ -901,6 +930,14 @@
       "additionalProperties": false,
       "description": "A page caller: the sign-in kinds that may call the function.",
       "properties": {
+        "roles": {
+          "description": "At least one of these roles must be proved. [] admits all listed sign-ins.",
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
         "signIns": {
           "items": {
             "$ref": "#/$defs/LocalId"
@@ -911,7 +948,30 @@
         }
       },
       "required": [
-        "signIns"
+        "signIns",
+        "roles"
+      ],
+      "type": "object"
+    },
+    "PageCalls": {
+      "additionalProperties": false,
+      "description": "Session's own credential for signed page calls to Flow.",
+      "properties": {
+        "clientId": {
+          "$ref": "#/$defs/ExternalId"
+        },
+        "scopes": {
+          "$ref": "#/$defs/ScopeList"
+        },
+        "signingKeyRef": {
+          "$ref": "#/$defs/SecretReference",
+          "pattern": "^secret:file/"
+        }
+      },
+      "required": [
+        "clientId",
+        "signingKeyRef",
+        "scopes"
       ],
       "type": "object"
     },
@@ -1085,6 +1145,23 @@
       },
       "type": "object"
     },
+    "PersonRole": {
+      "additionalProperties": false,
+      "description": "The resource and permission that prove one human role.",
+      "properties": {
+        "audience": {
+          "$ref": "#/$defs/ResourceUri"
+        },
+        "scope": {
+          "$ref": "#/$defs/ScopeToken"
+        }
+      },
+      "required": [
+        "audience",
+        "scope"
+      ],
+      "type": "object"
+    },
     "PrivateListenerConfig": {
       "additionalProperties": false,
       "description": "The listener of a runtime that declares its TLS termination and network\nexposure.",
@@ -1245,7 +1322,7 @@
             "burst": 30,
             "requestsPerMinute": 120
           },
-          "description": "One limit for each signed-in person, shared by all their sessions. It\ncovers the sign-in that names the person (once, when the first hop\nreturns) and `GET /session/me`. It does not cover sign-out, which\nalways ends the session, or the gateway check, which leaves limits on\nmodule calls to the modules and the gateway. Default: 120 a minute,\nburst 30."
+          "description": "One limit for each signed-in person, shared by all their sessions. It\ncovers the sign-in that names the person (once, when the first hop\nreturns), `GET /session/me` and direct calls to Flow. Other module\nlimits belong to the module and gateway. Default: 120 a minute,\nburst 30."
         }
       },
       "type": "object"
@@ -1261,6 +1338,14 @@
       "minLength": 1,
       "pattern": "^/(?!.*[%\\\\?#])[!-~]*$",
       "type": "string"
+    },
+    "ScopeList": {
+      "items": {
+        "$ref": "#/$defs/ScopeToken"
+      },
+      "maxItems": 16,
+      "type": "array",
+      "uniqueItems": true
     },
     "ScopeToken": {
       "maxLength": 512,
@@ -1597,7 +1682,7 @@
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
       "format": "uri",
       "maxLength": 2048,
-      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#@:\\[\\]\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+)(?::(?:0*(?:[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?)?([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
       "type": "string"
     },
     "WebhookCallerConfig": {
@@ -1660,6 +1745,27 @@
   "allOf": [
     {
       "if": {
+        "properties": {
+          "modules": {
+            "contains": {
+              "required": [
+                "pageCalls"
+              ]
+            }
+          }
+        },
+        "required": [
+          "modules"
+        ]
+      },
+      "then": {
+        "required": [
+          "callContext"
+        ]
+      }
+    },
+    {
+      "if": {
         "not": {
           "properties": {
             "listener": {
@@ -1709,14 +1815,10 @@
               "properties": {
                 "entries": {
                   "additionalProperties": {
-                    "properties": {
-                      "callers": {
-                        "not": {
-                          "required": [
-                            "public"
-                          ]
-                        }
-                      }
+                    "not": {
+                      "required": [
+                        "asService"
+                      ]
                     }
                   }
                 }
@@ -1995,9 +2097,6 @@
                           ]
                         },
                         "properties": {
-                          "coordinator": {
-                            "maxItems": 0
-                          },
                           "machine": {
                             "maxItems": 0
                           }
@@ -2196,6 +2295,20 @@
       "$ref": "#/$defs/ResourceUri",
       "description": "The audience several modules share, written once. A module takes it by\nwriting `audience: person`."
     },
+    "personRoles": {
+      "additionalProperties": false,
+      "default": {},
+      "description": "One verified permission per human role used by pages.",
+      "patternProperties": {
+        "^[a-z][a-z0-9_-]{0,63}$": {
+          "$ref": "#/$defs/PersonRole"
+        }
+      },
+      "propertyNames": {
+        "$ref": "#/$defs/LocalId"
+      },
+      "type": "object"
+    },
     "publicOrigin": {
       "$ref": "#/$defs/Url",
       "description": "The browser-facing origin of the gateway, such as\n`https://app.example`: an https URL with no path, query, or fragment;\nplain http is accepted only on a loopback host under\n`development-loopback`."
@@ -2262,6 +2375,14 @@
           "productTokens": {
             "$ref": "#/$defs/ProductTokensConfig",
             "description": "The client at the product issuer for external sign-ins."
+          },
+          "roles": {
+            "description": "Human roles assigned to everyone using this external sign-in by the operator.",
+            "items": {
+              "$ref": "#/$defs/LocalId"
+            },
+            "type": "array",
+            "uniqueItems": true
           },
           "scopes": {
             "description": "Scopes requested beside `openid`, which the service always requests.",

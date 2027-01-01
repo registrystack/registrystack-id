@@ -5,7 +5,7 @@
       "title": "Registry Coordinator procedure v1 namespace",
       "description": "XML namespace for Registry Coordinator extensions in BPMN 2.0 procedures.",
       "kind": "namespace",
-      "status": "active",
+      "status": "deprecated",
       "compatibility_line": "v1",
       "owner": "coordinator",
       "source_reference": {
@@ -25,9 +25,9 @@
       "owner": "registry-manifest",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
         "path": "crates/registry-manifest-core/src/lib.rs",
-        "sha256": "9cacd8698a0a03f1d4da45d1b3f189cc94a53c99217268ecf3f7754ee0cc672a"
+        "sha256": "ffb37c3c6eda46d6c297fb316e5ef0a8d6c532eca2f423fbeed34ac122862914"
       }
     },
     {
@@ -73,6 +73,36 @@
         "commit": "41f0c7a300e54e047e83964bf1f05e43fb463882",
         "path": "src/catalogs/namespaces.json",
         "sha256": "bde12ac7cf13d432fcc61a428d03788d12ad2fef72f7f8e6aeafea1f8419caeb"
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/problems/flow/",
+      "title": "Registry Flow problem types",
+      "description": "Namespace for Registry Flow HTTP problem types. Each URI ends with the dotted error code.",
+      "kind": "namespace",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "flow",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "crates/registry-flow/src/http.rs",
+        "sha256": "0e114b29f8ace381b133742b4b4f39b01f46d8f8e7a374df0929015d99e1c145"
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/schemas/flow/",
+      "title": "Registry Flow schemas",
+      "description": "Namespace for Registry Flow JSON Schemas.",
+      "kind": "namespace",
+      "status": "active",
+      "compatibility_line": "v1alpha1",
+      "owner": "flow",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "crates/registry-flow-core/src/schema.rs",
+        "sha256": "9fd66fc38b1370f85e3127fd897242b3093f3321986177efd32c2c324be4100e"
       }
     }
   ]

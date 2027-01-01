@@ -59,6 +59,51 @@
         "path": "crates/registry-relay-v2/src/semantics.rs",
         "sha256": "563740f4b7d7582a8c1f80756d52137915b85cd349e19ce5ab272d1d791234ca"
       }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/either",
+      "title": "The office looks it up, or else the person brings it",
+      "description": "The office looks the evidence up itself where it can. Where it cannot, the person brings it.",
+      "kind": "vocabulary-term",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/office",
+      "title": "The office looks it up",
+      "description": "The office that provides the service looks the evidence up itself. The person does not bring it.",
+      "kind": "vocabulary-term",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/person",
+      "title": "The person brings it",
+      "description": "The person who asks for the service brings the evidence.",
+      "kind": "vocabulary-term",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      }
     }
   ]
 }

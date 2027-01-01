@@ -1,0 +1,30 @@
+{
+  "uri": "https://id.registrystack.org/problems/flow/",
+  "title": "Registry Flow problem types",
+  "description": "Namespace for Registry Flow HTTP problem types. Each URI ends with the dotted error code.",
+  "kind": "namespace",
+  "status": "active",
+  "compatibility_line": "v1",
+  "owner": "flow",
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "path": "crates/registry-flow/src/http.rs",
+    "sha256": "0e114b29f8ace381b133742b4b4f39b01f46d8f8e7a374df0929015d99e1c145"
+  },
+  "id": "https://id.registrystack.org/problems/flow/",
+  "documented_by": [
+    {
+      "title": "Contracts and machine identifiers",
+      "href": "https://docs.registrystack.org/reference/contracts/"
+    },
+    {
+      "title": "Registry Stack documentation",
+      "href": "https://docs.registrystack.org/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+  }
+}
