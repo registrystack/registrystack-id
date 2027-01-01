@@ -545,9 +545,14 @@ function catalogKeyForUri(uri) {
   return routePrefixCatalogKeys.get(uriToPath(uri).split('/')[0]);
 }
 
+function identifierRecordPath(entry) {
+  const path = uriToPath(entry.uri);
+  return path.endsWith('/') ? `${path}index.json` : `${path}.json`;
+}
+
 function writeIdentifier(entry) {
   const path = uriToPath(entry.uri);
-  const recordPath = path.endsWith('/') ? `${path}index.json` : `${path}.json`;
+  const recordPath = identifierRecordPath(entry);
   const record = identifierRecord(entry);
   const body = `${hero({
       eyebrow: kindLabels[entry.kind] ?? entry.kind,
@@ -654,7 +659,14 @@ ${renderLinks(docs)}
   );
 }
 
-function writeStaticControls(artifactEntries) {
+function headerRuleMatches(pattern, path) {
+  const [prefix, suffix] = pattern.split('*');
+  return suffix === undefined
+    ? path === pattern
+    : path.startsWith(prefix) && path.endsWith(suffix);
+}
+
+function writeStaticControls(artifactEntries, recordEntries) {
   const staticHeaders = [
     {
       path: 'index.json',
@@ -741,10 +753,11 @@ function writeStaticControls(artifactEntries) {
   );
 
   // Group canonical file-shaped identifiers only when their product prefix,
-  // extension, content type, and cache policy agree. A mixed group such as
-  // Evidence's JSON and YAML schemas stays exact so neither type shadows the
-  // other, while the grouped rules keep `_headers` comfortably bounded.
+  // extension, content type, and cache policy agree, and no generated record
+  // shares the pattern. Mixed groups stay exact so artifact types do not
+  // shadow each other or the records beside them.
   const canonicalCache = 'public, max-age=86400';
+  const recordPaths = recordEntries.map(identifierRecordPath);
   const canonicalGroups = new Map();
   for (const entry of artifactEntries) {
     const path = uriToPath(entry.uri);
@@ -759,7 +772,8 @@ function writeStaticControls(artifactEntries) {
   }
   for (const [groupPath, entries] of canonicalGroups) {
     const contentTypes = new Set(entries.map((entry) => entry.contentType));
-    if (contentTypes.size === 1 && groupPath.includes('*')) {
+    if (contentTypes.size === 1 && groupPath.includes('*')
+        && !recordPaths.some((path) => headerRuleMatches(groupPath, path))) {
       machineHeaders.push({
         path: groupPath,
         contentType: entries[0].contentType,
@@ -774,6 +788,16 @@ function writeStaticControls(artifactEntries) {
         cache: canonicalCache,
       });
     }
+  }
+  for (const path of recordPaths) {
+    if (staticHeaders.some((entry) => headerRuleMatches(entry.path, path))) {
+      continue;
+    }
+    machineHeaders.push({
+      path,
+      contentType: 'application/json; charset=utf-8',
+      cache: canonicalCache,
+    });
   }
 
   const exactHeaders = machineHeaders
@@ -996,6 +1020,6 @@ Public documentation:
 - ${docsBaseUrl}/llms-full.txt
 `);
 writeSiteAssets();
-writeStaticControls(artifactIdentifiers);
+writeStaticControls(artifactIdentifiers, [...namespaces, ...vocabularies, ...vocabularyTerms]);
 
 console.log(`built ${relative(process.cwd(), outputDir)}`);
