@@ -90,6 +90,43 @@ function contentTypeFor(rules, path) {
   return values[0];
 }
 
+test('every generated identifier record has exactly one JSON content-type rule', () => {
+  const rules = parseRules(buildHeaders());
+  const catalogs = ['problems', 'namespaces', 'schemas', 'contexts', 'profiles', 'vocabularies', 'vocabulary-terms'];
+  const failures = [];
+  let checked = 0;
+  for (const catalog of catalogs) {
+    const { entries } = JSON.parse(readFileSync(join(repoRoot, 'src', 'catalogs', `${catalog}.json`), 'utf8'));
+    for (const entry of entries.filter((candidate) => !candidate.artifact_sha256)) {
+      const path = entry.kind === 'problem'
+        ? `/problems/${entry.product}/${entry.path}`
+        : new URL(entry.uri).pathname;
+      const recordPath = entry.kind === 'problem'
+        ? `${path}.json`
+        : path.endsWith('/')
+          ? `${path}index.json`
+          : `${path}.json`;
+      const contentTypes = rules
+        .filter((rule) => patternToRegExp(rule.path).test(recordPath))
+        .map((rule) => rule.headers.get('Content-Type'))
+        .filter((value) => value !== undefined);
+      if (contentTypes.length !== 1 || contentTypes[0] !== 'application/json; charset=utf-8') {
+        failures.push({ path: recordPath, contentTypes });
+      }
+      checked += 1;
+    }
+  }
+  assert.ok(checked > 0, 'expected generated identifier records');
+  assert.deepEqual(failures, []);
+});
+
+// Cloudflare Workers Static Assets allows at most 100 `_headers` rules.
+// https://developers.cloudflare.com/workers/platform/limits/#static-assets
+test('_headers stays within the host limit of 100 rules', () => {
+  const rules = parseRules(buildHeaders());
+  assert.ok(rules.length <= 100, `generated ${rules.length} header rules, limit is 100`);
+});
+
 test('an immutable artifact copy serves the same content type as its canonical URI', () => {
   const rules = parseRules(buildHeaders());
   const catalogs = ['schemas', 'contexts', 'profiles'];
