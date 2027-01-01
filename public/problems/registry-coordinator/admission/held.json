@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-coordinator/admission/held",
   "type": "https://id.registrystack.org/problems/registry-coordinator/admission/held",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-coordinator",
   "code": "admission.held",

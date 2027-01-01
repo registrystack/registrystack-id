@@ -3,7 +3,7 @@
   "title": "Registry Coordinator procedure v1 namespace",
   "description": "XML namespace for Registry Coordinator extensions in BPMN 2.0 procedures.",
   "kind": "namespace",
-  "status": "active",
+  "status": "deprecated",
   "compatibility_line": "v1",
   "owner": "coordinator",
   "source_reference": {

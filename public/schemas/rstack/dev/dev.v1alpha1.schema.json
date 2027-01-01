@@ -10,7 +10,7 @@
         "casework": {
           "$ref": "#/$defs/Routes"
         },
-        "coordinator": {
+        "documents": {
           "$ref": "#/$defs/Routes"
         }
       },
@@ -128,6 +128,14 @@
               "type": "object",
               "x-registry-passthrough": "Claim values are written into the development token as given."
             },
+            "booking": {
+              "additionalProperties": true,
+              "propertyNames": {
+                "$ref": "#/$defs/ExternalId"
+              },
+              "type": "object",
+              "x-registry-passthrough": "Claim values are written into the development token as given."
+            },
             "breg": {
               "additionalProperties": true,
               "propertyNames": {
@@ -144,7 +152,7 @@
               "type": "object",
               "x-registry-passthrough": "Claim values are written into the development token as given."
             },
-            "coordinator": {
+            "discovery": {
               "additionalProperties": true,
               "propertyNames": {
                 "$ref": "#/$defs/ExternalId"
@@ -152,7 +160,7 @@
               "type": "object",
               "x-registry-passthrough": "Claim values are written into the development token as given."
             },
-            "discovery": {
+            "documentGeneration": {
               "additionalProperties": true,
               "propertyNames": {
                 "$ref": "#/$defs/ExternalId"
@@ -176,23 +184,7 @@
               "type": "object",
               "x-registry-passthrough": "Claim values are written into the development token as given."
             },
-            "messaging": {
-              "additionalProperties": true,
-              "propertyNames": {
-                "$ref": "#/$defs/ExternalId"
-              },
-              "type": "object",
-              "x-registry-passthrough": "Claim values are written into the development token as given."
-            },
-            "render": {
-              "additionalProperties": true,
-              "propertyNames": {
-                "$ref": "#/$defs/ExternalId"
-              },
-              "type": "object",
-              "x-registry-passthrough": "Claim values are written into the development token as given."
-            },
-            "scheduling": {
+            "notifications": {
               "additionalProperties": true,
               "propertyNames": {
                 "$ref": "#/$defs/ExternalId"
@@ -233,16 +225,19 @@
             "adapter": {
               "type": "string"
             },
+            "booking": {
+              "type": "string"
+            },
             "breg": {
               "type": "string"
             },
             "casework": {
               "type": "string"
             },
-            "coordinator": {
+            "discovery": {
               "type": "string"
             },
-            "discovery": {
+            "documentGeneration": {
               "type": "string"
             },
             "documents": {
@@ -251,13 +246,7 @@
             "evidence": {
               "type": "string"
             },
-            "messaging": {
-              "type": "string"
-            },
-            "render": {
-              "type": "string"
-            },
-            "scheduling": {
+            "notifications": {
               "type": "string"
             }
           },
@@ -282,16 +271,19 @@
             "adapter": {
               "$ref": "#/$defs/TokenFixture"
             },
+            "booking": {
+              "$ref": "#/$defs/TokenFixture"
+            },
             "breg": {
               "$ref": "#/$defs/TokenFixture"
             },
             "casework": {
               "$ref": "#/$defs/TokenFixture"
             },
-            "coordinator": {
+            "discovery": {
               "$ref": "#/$defs/TokenFixture"
             },
-            "discovery": {
+            "documentGeneration": {
               "$ref": "#/$defs/TokenFixture"
             },
             "documents": {
@@ -300,13 +292,7 @@
             "evidence": {
               "$ref": "#/$defs/TokenFixture"
             },
-            "messaging": {
-              "$ref": "#/$defs/TokenFixture"
-            },
-            "render": {
-              "$ref": "#/$defs/TokenFixture"
-            },
-            "scheduling": {
+            "notifications": {
               "$ref": "#/$defs/TokenFixture"
             }
           },
@@ -322,8 +308,23 @@
     },
     "Bindings": {
       "additionalProperties": false,
-      "description": "Run-local connections between products. The BReg and Casework bindings require both products; the Coordinator review producer requires Coordinator and Casework.",
+      "description": "Run-local connections between products. BReg and Casework review bindings require both products.",
       "properties": {
+        "bregReviewAuthorities": {
+          "additionalProperties": {
+            "$ref": "#/$defs/BregReviewAuthority",
+            "not": {
+              "required": [
+                "id"
+              ]
+            }
+          },
+          "description": "Connects a service with several review pairs. Each key is a review authority of the BReg project, and each entry has its own machine identity.",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
         "bregReviewAuthority": {
           "$ref": "#/$defs/BregReviewAuthority",
           "description": "Connects BReg to Casework as a review authority. BReg authenticates to Casework as a machine identity."
@@ -332,13 +333,39 @@
           "$ref": "#/$defs/CaseworkContextProvider",
           "description": "Connects Casework to BReg as a context provider. Casework authenticates to BReg as a machine identity."
         },
-        "coordinatorBregClient": {
-          "$ref": "#/$defs/CoordinatorBregClient",
-          "description": "Gives one Coordinator BReg connection a machine identity on the run's token endpoint, with exactly one test person's BReg grant. BReg's own access profile and Action rules decide every call. Development runs only."
+        "caseworkContextProviders": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CaseworkContextProvider",
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "id"
+                  ]
+                },
+                {
+                  "required": [
+                    "action"
+                  ]
+                }
+              ]
+            }
+          },
+          "description": "Connects a service with several review pairs. Each key is a context provider of the Casework project, and each entry has its own machine identity.",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
         },
-        "coordinatorReviewProducer": {
-          "$ref": "#/$defs/CoordinatorReviewProducer",
-          "description": "Connects the Coordinator to Casework as one trusted review producer. The Coordinator authenticates to Casework as a machine identity, and Casework wakes its waiting run through a completion hook. Development runs only."
+        "caseworkHooks": {
+          "additionalProperties": {
+            "$ref": "#/$defs/CaseworkHook"
+          },
+          "description": "Sends task events to functions of this service, keyed by the destination ID that a hook in casework.yaml names. The run signs the events with the function's webhook secret. A destination left out goes to the run's signed test receiver.",
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
         },
         "evidenceSource": {
           "$ref": "#/$defs/EvidenceSource",
@@ -396,58 +423,30 @@
       ],
       "type": "object"
     },
-    "CoordinatorBregClient": {
+    "CaseworkHook": {
       "additionalProperties": false,
-      "description": "One Coordinator `breg` connection the run authenticates as one test\nperson. The person's BReg grant is the only source of the connection's\nprofile and scopes; nothing in dev.yaml adds to them.",
+      "description": "The function that receives the events of one Casework hook destination.",
       "properties": {
-        "connection": {
+        "function": {
           "$ref": "#/$defs/LocalId",
-          "description": "The Coordinator `runtime.yaml` connection of type `breg`, without task authority."
-        },
-        "identity": {
-          "$ref": "#/$defs/LocalId",
-          "description": "Name of the test person, in `people`, whose BReg grant the Coordinator uses."
+          "description": "A function in service.yaml with a standard-webhooks caller. One function receives one destination."
         }
       },
       "required": [
-        "connection",
-        "identity"
+        "function"
       ],
       "type": "object"
     },
-    "CoordinatorReviewProducer": {
-      "additionalProperties": false,
-      "description": "The Coordinator's Casework review producer connection that the run binds\nto Casework. Casework trusts exactly the producer the connection names, for\nthe run issuer, only when its pinned issuer, profile and subject match the\nguards; nothing here widens what Casework trusts.",
-      "properties": {
-        "completionDestination": {
-          "$ref": "#/$defs/LocalId",
-          "description": "The completion `destinationId` the producer names in `casework.yaml`. The run binds it to the Coordinator's completion endpoint with a per-run key."
+    "CaseworkProjects": {
+      "description": "One project by path, or several by project ID. With several, each role names the project ID in accessProfiles.",
+      "oneOf": [
+        {
+          "$ref": "#/$defs/ProjectReference"
         },
-        "connection": {
-          "$ref": "#/$defs/LocalId",
-          "description": "The Coordinator `runtime.yaml` connection of type `casework-review-producer`. Its `producer` names the Casework trusted producer."
-        },
-        "identity": {
-          "$ref": "#/$defs/LocalId",
-          "description": "Name of the test person, in `people`, whose Casework grant the Coordinator uses to authenticate. Its profile and subject are the producer's."
-        },
-        "producer": {
-          "$ref": "#/$defs/LocalId",
-          "description": "The Casework trusted producer in `casework.yaml`. It must be the producer the connection names."
-        },
-        "runIssuerBinding": {
-          "$ref": "#/$defs/ProducerIssuerBinding",
-          "description": "The exact source guards for binding this producer to the synthetic run issuer. It has no initiator guard."
+        {
+          "$ref": "#/$defs/NamedProjects"
         }
-      },
-      "required": [
-        "connection",
-        "producer",
-        "identity",
-        "completionDestination",
-        "runIssuerBinding"
-      ],
-      "type": "object"
+      ]
     },
     "DerivedId": {
       "description": "A dotted development journey step identifier whose segments are local identifiers.",
@@ -478,6 +477,18 @@
       "required": [
         "connection",
         "identity"
+      ],
+      "type": "object"
+    },
+    "ExternalBooking": {
+      "additionalProperties": false,
+      "properties": {
+        "taskGrant": {
+          "$ref": "#/$defs/TaskGrant"
+        }
+      },
+      "required": [
+        "taskGrant"
       ],
       "type": "object"
     },
@@ -518,18 +529,6 @@
       "minLength": 1,
       "pattern": "^[^\\u0000-\\u001F\\u007F-\\u009F]+$",
       "type": "string"
-    },
-    "ExternalScheduling": {
-      "additionalProperties": false,
-      "properties": {
-        "taskGrant": {
-          "$ref": "#/$defs/TaskGrant"
-        }
-      },
-      "required": [
-        "taskGrant"
-      ],
-      "type": "object"
     },
     "Hook": {
       "additionalProperties": false,
@@ -618,31 +617,17 @@
       ],
       "type": "object"
     },
-    "ProducerIssuerBinding": {
-      "additionalProperties": false,
-      "description": "The run issuer guards of a binding that rebinds a producer only, never an\ninitiator.",
-      "properties": {
-        "producer": {
-          "$ref": "#/$defs/RunProducer"
-        }
-      },
-      "required": [
-        "producer"
-      ],
-      "type": "object"
-    },
     "Product": {
       "description": "A product the development run can start.",
       "enum": [
         "breg",
         "casework",
         "evidence",
-        "messaging",
-        "scheduling",
+        "notifications",
+        "booking",
         "documents",
-        "coordinator",
         "adapter",
-        "render",
+        "document-generation",
         "discovery"
       ],
       "type": "string"
@@ -654,16 +639,19 @@
         "adapter": {
           "$ref": "#/$defs/ProjectReference"
         },
+        "booking": {
+          "$ref": "#/$defs/ProjectReference"
+        },
         "breg": {
           "$ref": "#/$defs/NamedProjects"
         },
         "casework": {
-          "$ref": "#/$defs/ProjectReference"
-        },
-        "coordinator": {
-          "$ref": "#/$defs/NamedProjects"
+          "$ref": "#/$defs/CaseworkProjects"
         },
         "discovery": {
+          "$ref": "#/$defs/ProjectReference"
+        },
+        "documentGeneration": {
           "$ref": "#/$defs/ProjectReference"
         },
         "documents": {
@@ -672,13 +660,11 @@
         "evidence": {
           "$ref": "#/$defs/NamedProjects"
         },
-        "messaging": {
-          "$ref": "#/$defs/ProjectReference"
+        "flow": {
+          "$ref": "#/$defs/NamedProjects",
+          "description": "Named Flow project directories. Each contains its own flow.yaml."
         },
-        "render": {
-          "$ref": "#/$defs/ProjectReference"
-        },
-        "scheduling": {
+        "notifications": {
           "$ref": "#/$defs/ProjectReference"
         }
       },
@@ -953,7 +939,7 @@
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
       "format": "uri",
       "maxLength": 2048,
-      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#@:\\[\\]\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+)(?::(?:0*(?:[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?)?([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
       "type": "string"
     }
   },
@@ -1032,6 +1018,10 @@
       },
       "type": "object"
     },
+    "externalBooking": {
+      "$ref": "#/$defs/ExternalBooking",
+      "description": "One external task grant and its live status provider for a Booking fixture."
+    },
     "externalBreg": {
       "$ref": "#/$defs/ExternalBreg",
       "description": "Explicit connections from a development BReg to external fixture services."
@@ -1039,10 +1029,6 @@
     "externalJwksUri": {
       "$ref": "#/$defs/Url",
       "description": "JWKS endpoint for an externally managed issuer. When set, the runner\ndelegates authentication to that issuer and does not mint person tokens."
-    },
-    "externalScheduling": {
-      "$ref": "#/$defs/ExternalScheduling",
-      "description": "One external task grant and its live status provider for a Scheduling fixture."
     },
     "issuer": {
       "anyOf": [
@@ -1075,7 +1061,7 @@
       "type": "object"
     },
     "personAudience": {
-      "description": "The audience that products a person calls from a page will share: an absolute URI of at most 256 characters, with no fragment or user information. Only BReg can be a member, by setting its `audience` to the same value, whether or not it checks task grants. Casework keeps its own audience, Messaging takes no person token, and Evidence cannot join yet. Declaring `personAudience` alone changes nothing at run time.",
+      "description": "The audience that products a person calls from a page will share: an absolute URI of at most 256 characters, with no fragment or user information. Only BReg can be a member, by setting its `audience` to the same value, whether or not it checks task grants. Casework keeps its own audience, Notifications takes no person token, and Evidence cannot join yet. Declaring `personAudience` alone changes nothing at run time.",
       "format": "uri",
       "maxLength": 256,
       "minLength": 1,

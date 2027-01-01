@@ -3,9 +3,6 @@
     "Callers": {
       "additionalProperties": false,
       "properties": {
-        "coordinator": {
-          "type": "boolean"
-        },
         "machine": {
           "$ref": "#/$defs/RoleCallers"
         },
@@ -24,9 +21,6 @@
           "type": "boolean"
         }
       },
-      "required": [
-        "coordinator"
-      ],
       "type": "object"
     },
     "Change": {
@@ -177,6 +171,14 @@
           "type": "boolean"
         },
         "secrets": {
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "array",
+          "uniqueItems": true
+        },
+        "store": {
+          "description": "Store collections that this function receives. Absent when it receives none.",
           "items": {
             "$ref": "#/$defs/LocalId"
           },

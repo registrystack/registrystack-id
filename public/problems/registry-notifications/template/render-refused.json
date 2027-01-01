@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/registry-notifications/template/render-refused",
+  "type": "https://id.registrystack.org/problems/registry-notifications/template/render-refused",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1alpha1",
+  "product": "registry-notifications",
+  "code": "template.render-refused",
+  "title": "Template render refused",
+  "summary": "The template could not be rendered with this data within the rendering limits.",
+  "description": "The template could not be rendered with this data within the rendering limits.",
+  "category": null,
+  "http_statuses": [
+    422
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "path": "crates/registry-notifications-core/src/problem.rs",
+    "sha256": "70122318067a1f8d1961ab7ae950d93abcfc413c5c5814d371e2b8f65430f66b"
+  }
+}

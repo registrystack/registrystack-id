@@ -1,0 +1,44 @@
+{
+  "id": "https://id.registrystack.org/problems/flow/flow.token.unavailable",
+  "type": "https://id.registrystack.org/problems/flow/flow.token.unavailable",
+  "kind": "problem",
+  "lifecycle_status": "active",
+  "compatibility_line": "v1",
+  "product": "flow",
+  "code": "flow.token.unavailable",
+  "title": "Service Unavailable",
+  "summary": "Check the sign-in service and the client of the host. Work that waits goes on by itself.",
+  "description": "Check the sign-in service and the client of the host. Work that waits goes on by itself.",
+  "category": null,
+  "http_statuses": [
+    503
+  ],
+  "guidance": {
+    "status": "not_published",
+    "retryable": null,
+    "caller_action": null,
+    "operator_action": null,
+    "note": "No per-identifier remediation guidance is published in this resolver record."
+  },
+  "documented_by": [
+    {
+      "title": "Error and status code reference",
+      "href": "https://docs.registrystack.org/reference/errors/"
+    }
+  ],
+  "authority": {
+    "scope": "identifier metadata",
+    "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior. For problem responses, use the stable code extension and the response status/detail fields. Do not parse URL paths for program logic."
+  },
+  "identifier_policy": {
+    "stability": "stable",
+    "programmatic_key": "code",
+    "parsing": "Do not parse semantics from the URL path."
+  },
+  "source_reference": {
+    "repository": "registry-stack",
+    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "path": "crates/registry-flow/src/model.rs",
+    "sha256": "dd2e38d04b659d9dc0877fc6375e609b19a7a25dc0221c003f7395ae7fdb68a9"
+  }
+}

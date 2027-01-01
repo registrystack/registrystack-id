@@ -342,6 +342,51 @@
       ],
       "type": "object"
     },
+    "AnswerSource": {
+      "additionalProperties": false,
+      "description": "With a source, the key is an independent role rather than the policy\nname. Only named source fields are disclosed, under their display names.",
+      "properties": {
+        "policy": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "procedure": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "question": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object"
+        },
+        "result": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object"
+        },
+        "step": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "untimed": {
+          "default": false,
+          "description": "Explicitly require an untimed answer, instead of an elapsed interval.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "policy",
+        "procedure",
+        "step",
+        "untimed"
+      ],
+      "type": "object"
+    },
     "BlockedCompletionDeliveries": {
       "additionalProperties": false,
       "description": "Blocked deliveries to one destination.",
@@ -422,6 +467,30 @@
         "reasons",
         "exit",
         "requestIds"
+      ],
+      "type": "object"
+    },
+    "BookingTaskPermission": {
+      "additionalProperties": false,
+      "description": "Exact Booking commitment authority copied into a task grant.\n\nThis duplicates the public wire shape deliberately: Casework is an\nauthority for governed templates, not a dependency on Booking's runtime\nor model crate.",
+      "properties": {
+        "actions": {
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "location": {
+          "type": "string"
+        },
+        "service": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "service",
+        "location",
+        "actions"
       ],
       "type": "object"
     },
@@ -657,6 +726,10 @@
             "string",
             "null"
           ]
+        },
+        "advisory": {
+          "description": "A correct project can keep this warning, so `--deny-warnings` does not\nfail on it. The check itself says so, never a project file.",
+          "type": "boolean"
         },
         "artifact": {
           "description": "The document's `kind`, or the expected kind when the document's own is\nabsent or wrong and the reader expected exactly one.",
@@ -897,6 +970,17 @@
     "ExplainPolicy": {
       "additionalProperties": false,
       "properties": {
+        "answerRoles": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ReviewAnswerRole"
+          },
+          "maxProperties": 16,
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
+        },
         "binding": {
           "$ref": "#/$defs/ReviewPolicyIdentity"
         },
@@ -959,6 +1043,17 @@
             "type": "string"
           },
           "type": "array"
+        },
+        "requiredAnswers": {
+          "additionalProperties": {
+            "$ref": "#/$defs/RequiredReviewAnswer"
+          },
+          "maxProperties": 16,
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "type": "object"
         },
         "resubmission": {
           "$ref": "#/$defs/ExplainResubmission"
@@ -1459,6 +1554,26 @@
       ],
       "type": "string"
     },
+    "PolicyBinding": {
+      "additionalProperties": false,
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "id": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "version",
+        "digest"
+      ],
+      "type": "object"
+    },
     "ProducerAgreement": {
       "additionalProperties": false,
       "properties": {
@@ -1533,7 +1648,7 @@
     },
     "ProjectIdentity": {
       "additionalProperties": false,
-      "description": "The members that name a project (CFG-ENV-6): a project's `project` block\nholds these, and may add project-wide members of the product's own.\n`id` and `version` are required. `label` and `description` are optional\ndisplay text for people. Neither changes a product's behavior or stable\nidentity. A product whose digest covers the whole authored document, such\nas Scheduling, still sees them, so a relabel changes that digest. An absent\nmember is omitted when the block is serialized, so a project that sets\nneither compiles to the same bytes.\nSchema name `ProjectIdentity`.",
+      "description": "What names a project. `id` and `version` are required. `label` and\n`description` are optional text for people, and neither changes what the\nproduct does. Where a digest covers the whole file, as in Booking,\nchanging either one still changes the digest.",
       "properties": {
         "description": {
           "anyOf": [
@@ -1623,6 +1738,31 @@
       ],
       "type": "object"
     },
+    "ProviderAddMovedRecord": {
+      "additionalProperties": false,
+      "description": "A field that the Action changes and that decides which Records the reviewer\nprofile sees.",
+      "properties": {
+        "explanation": {
+          "type": "string"
+        },
+        "field": {
+          "type": "string"
+        },
+        "profile": {
+          "type": "string"
+        },
+        "recordType": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "recordType",
+        "field",
+        "profile",
+        "explanation"
+      ],
+      "type": "object"
+    },
     "ProviderAddNotice": {
       "additionalProperties": false,
       "properties": {
@@ -1644,6 +1784,14 @@
         "changes-needed",
         "created",
         "in-agreement"
+      ],
+      "type": "string"
+    },
+    "ProviderRefreshState": {
+      "enum": [
+        "in-agreement",
+        "refresh-needed",
+        "refreshed"
       ],
       "type": "string"
     },
@@ -1683,6 +1831,44 @@
         "profile",
         "operation",
         "sourceWrites"
+      ],
+      "type": "object"
+    },
+    "RefreshedPolicy": {
+      "additionalProperties": false,
+      "description": "What one review policy shows its reviewers after the refresh.",
+      "properties": {
+        "fieldsChanged": {
+          "description": "Fields that stay but whose definition differs.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fieldsGained": {
+          "description": "Fields reviewers start to see. A nested field is written as a dotted\npath, and `[]` marks a list.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "fieldsLost": {
+          "description": "Fields reviewers no longer see.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "policy": {
+          "$ref": "#/$defs/PolicyBinding",
+          "description": "The policy binding that the refreshed files compile to."
+        }
+      },
+      "required": [
+        "policy",
+        "fieldsGained",
+        "fieldsLost",
+        "fieldsChanged"
       ],
       "type": "object"
     },
@@ -1731,6 +1917,140 @@
         "domain-refusal",
         "usage-error",
         "operational-failure"
+      ],
+      "type": "string"
+    },
+    "RequiredReviewAnswer": {
+      "additionalProperties": false,
+      "description": "Legacy keys name the answer policy. An explicit source allows multiple\nordered steps under the same policy. Both pin the complete closure.",
+      "properties": {
+        "digest": {
+          "$ref": "#/$defs/Digest"
+        },
+        "expiresAfterSeconds": {
+          "description": "Accepted elapsed intervals, measured by the answer owner.",
+          "items": {
+            "format": "uint32",
+            "maximum": 4294967295,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "from": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/AnswerSource"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "version",
+        "digest",
+        "outcome"
+      ],
+      "type": "object"
+    },
+    "ReviewAnswerRole": {
+      "additionalProperties": false,
+      "properties": {
+        "cardinality": {
+          "$ref": "#/$defs/ReviewCardinality"
+        },
+        "maximumItems": {
+          "format": "uint32",
+          "maximum": 64,
+          "minimum": 1,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "outcomes": {
+          "items": {
+            "$ref": "#/$defs/LocalId"
+          },
+          "maxItems": 16,
+          "minItems": 1,
+          "type": "array",
+          "uniqueItems": true
+        },
+        "policy": {
+          "$ref": "#/$defs/ReviewPolicyIdentity"
+        },
+        "procedure": {
+          "$ref": "#/$defs/LocalId"
+        },
+        "question": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "description": "Answer question fields that must match the decision display.",
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object"
+        },
+        "relationship": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/LocalId"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "result": {
+          "additionalProperties": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "description": "Required answer result fields disclosed in this role's findings.",
+          "propertyNames": {
+            "$ref": "#/$defs/ExternalId"
+          },
+          "type": "object"
+        },
+        "revisit": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ReviewRevisit"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "step": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "policy",
+        "procedure",
+        "step",
+        "cardinality",
+        "outcomes"
+      ],
+      "type": "object"
+    },
+    "ReviewCardinality": {
+      "enum": [
+        "one",
+        "each"
       ],
       "type": "string"
     },
@@ -1900,6 +2220,13 @@
         },
         "label": {
           "$ref": "#/$defs/DisplayText"
+        },
+        "maximumPublicReasonLength": {
+          "description": "Optional cap on the number of Unicode scalar values in a\npublic reason. The protocol byte limit also applies.",
+          "format": "uint32",
+          "maximum": 2000,
+          "minimum": 1,
+          "type": "integer"
         },
         "publicReason": {
           "$ref": "#/$defs/ReviewPublicReasonRule",
@@ -2163,6 +2490,26 @@
       ],
       "type": "object"
     },
+    "ReviewRevisit": {
+      "additionalProperties": false,
+      "properties": {
+        "maximumPasses": {
+          "description": "Includes the first answer. A producer never selects the pass number.",
+          "format": "uint32",
+          "maximum": 64,
+          "minimum": 2,
+          "type": "integer"
+        },
+        "outcome": {
+          "$ref": "#/$defs/LocalId"
+        }
+      },
+      "required": [
+        "outcome",
+        "maximumPasses"
+      ],
+      "type": "object"
+    },
     "RoleMode": {
       "description": "Whether the runtime credential can write the activation ledger.",
       "enum": [
@@ -2254,30 +2601,6 @@
         "because",
         "when",
         "queue"
-      ],
-      "type": "object"
-    },
-    "SchedulingTaskPermission": {
-      "additionalProperties": false,
-      "description": "Exact Scheduling commitment authority copied into a task grant.\n\nThis duplicates the public wire shape deliberately: Casework is an\nauthority for governed templates, not a dependency on Scheduling's runtime\nor model crate.",
-      "properties": {
-        "actions": {
-          "items": {
-            "type": "string"
-          },
-          "type": "array"
-        },
-        "location": {
-          "type": "string"
-        },
-        "service": {
-          "type": "string"
-        }
-      },
-      "required": [
-        "service",
-        "location",
-        "actions"
       ],
       "type": "object"
     },
@@ -2438,12 +2761,12 @@
           "properties": {
             "permissions": {
               "items": {
-                "$ref": "#/$defs/SchedulingTaskPermission"
+                "$ref": "#/$defs/BookingTaskPermission"
               },
               "type": "array"
             },
             "type": {
-              "const": "scheduling",
+              "const": "booking",
               "type": "string"
             }
           },
@@ -2756,7 +3079,7 @@
       "description": "An absolute http or https URL with a host preserved as written, no user information, and no backslash, whitespace or control character. DNS case and equivalent IPv6 literals are permitted.",
       "format": "uri",
       "maxLength": 2048,
-      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://[^/?#@\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
+      "pattern": "^[Hh][Tt][Tt][Pp][Ss]?://(?:\\[[0-9A-Fa-f:.]+\\]|[^/?#@:\\[\\]\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]+)(?::(?:0*(?:[0-9]{1,4}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5]))?)?([/?#][^\\u005C\\u0000-\\u0020\\u007F-\\u00A0\\u1680\\u2000-\\u200A\\u2028\\u2029\\u202F\\u205F\\u3000]*)?$",
       "type": "string"
     },
     "WorkingDays": {
@@ -3757,6 +4080,11 @@
               },
               {
                 "required": [
+                  "movedRecords"
+                ]
+              },
+              {
+                "required": [
                   "next"
                 ]
               },
@@ -3893,6 +4221,12 @@
         "kind": {
           "const": "CaseworkReport",
           "type": "string"
+        },
+        "movedRecords": {
+          "items": {
+            "$ref": "#/$defs/ProviderAddMovedRecord"
+          },
+          "type": "array"
         },
         "next": {
           "type": "string"
@@ -4127,6 +4461,182 @@
               "type": "null"
             }
           ]
+        },
+        "version": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "command",
+        "ok",
+        "status",
+        "apiVersion",
+        "kind",
+        "version",
+        "diagnostics"
+      ],
+      "type": "object"
+    },
+    {
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "anyOf": [
+              {
+                "properties": {
+                  "ok": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "ok"
+                ]
+              },
+              {
+                "required": [
+                  "actionId"
+                ]
+              },
+              {
+                "required": [
+                  "contract"
+                ]
+              },
+              {
+                "required": [
+                  "files"
+                ]
+              },
+              {
+                "required": [
+                  "next"
+                ]
+              },
+              {
+                "required": [
+                  "outcome"
+                ]
+              },
+              {
+                "required": [
+                  "policies"
+                ]
+              },
+              {
+                "required": [
+                  "project"
+                ]
+              },
+              {
+                "required": [
+                  "providerId"
+                ]
+              },
+              {
+                "required": [
+                  "sourceWrites"
+                ]
+              }
+            ]
+          },
+          "then": {
+            "required": [
+              "project",
+              "providerId",
+              "actionId",
+              "outcome",
+              "contract",
+              "policies",
+              "files",
+              "sourceWrites",
+              "next"
+            ]
+          }
+        }
+      ],
+      "properties": {
+        "actionId": {
+          "type": "string"
+        },
+        "apiVersion": {
+          "const": "id.registrystack.org/formats/casework/report/v1",
+          "type": "string"
+        },
+        "command": {
+          "const": "provider-refresh",
+          "type": "string"
+        },
+        "contract": {
+          "$ref": "#/$defs/ReviewContextContract"
+        },
+        "diagnostics": {
+          "items": {
+            "$ref": "#/$defs/Diagnostic"
+          },
+          "type": "array"
+        },
+        "files": {
+          "description": "Project files that differ, or that this run wrote.",
+          "items": {
+            "type": "string"
+          },
+          "type": "array"
+        },
+        "kind": {
+          "const": "CaseworkReport",
+          "type": "string"
+        },
+        "next": {
+          "type": "string"
+        },
+        "ok": {
+          "type": "boolean"
+        },
+        "outcome": {
+          "$ref": "#/$defs/ProviderRefreshState"
+        },
+        "policies": {
+          "items": {
+            "$ref": "#/$defs/RefreshedPolicy"
+          },
+          "type": "array"
+        },
+        "posture": {
+          "additionalProperties": false,
+          "properties": {
+            "source": {
+              "enum": [
+                "flag",
+                "environment",
+                "default"
+              ]
+            },
+            "value": {
+              "enum": [
+                "development",
+                "production"
+              ]
+            }
+          },
+          "required": [
+            "value",
+            "source"
+          ],
+          "type": "object"
+        },
+        "project": {
+          "type": "string"
+        },
+        "providerId": {
+          "type": "string"
+        },
+        "sourceWrites": {
+          "description": "The BReg project is never written.",
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/ReportStatus"
         },
         "version": {
           "type": "string"
@@ -4630,12 +5140,37 @@
               },
               {
                 "required": [
+                  "activatedAt"
+                ]
+              },
+              {
+                "required": [
                   "activation"
                 ]
               },
               {
                 "required": [
+                  "activeActivationId"
+                ]
+              },
+              {
+                "required": [
+                  "applied"
+                ]
+              },
+              {
+                "required": [
+                  "change"
+                ]
+              },
+              {
+                "required": [
                   "effects"
+                ]
+              },
+              {
+                "required": [
+                  "nextStep"
                 ]
               },
               {
@@ -4658,6 +5193,8 @@
           "then": {
             "required": [
               "runtimeConfig",
+              "change",
+              "applied",
               "activation",
               "schemaVersionsApplied",
               "effects",
@@ -4667,11 +5204,34 @@
         }
       ],
       "properties": {
+        "activatedAt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "activation": {
           "$ref": "#/$defs/Activation"
         },
+        "activeActivationId": {
+          "format": "uuid",
+          "type": [
+            "string",
+            "null"
+          ]
+        },
         "apiVersion": {
           "const": "id.registrystack.org/formats/casework/report/v1",
+          "type": "string"
+        },
+        "applied": {
+          "type": "boolean"
+        },
+        "change": {
+          "enum": [
+            "activate",
+            "none"
+          ],
           "type": "string"
         },
         "command": {
@@ -4690,6 +5250,12 @@
         "kind": {
           "const": "CaseworkReport",
           "type": "string"
+        },
+        "nextStep": {
+          "type": [
+            "string",
+            "null"
+          ]
         },
         "ok": {
           "type": "boolean"

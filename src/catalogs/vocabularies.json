@@ -10,7 +10,7 @@
       "owner": "breg",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
         "path": "products/breg/contracts/odrl-profile.jsonld",
         "sha256": "24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc"
       }
@@ -55,9 +55,24 @@
       "owner": "registry-record",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
         "path": "products/registry-record/context/registry-record-v1.jsonld",
         "sha256": "4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce"
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/",
+      "title": "Who brings the evidence",
+      "description": "States for one requirement of a public service who brings its evidence. Use it as the value of dct:type on a cv:Requirement in a CPSV-AP description.",
+      "kind": "vocabulary",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
       }
     }
   ]

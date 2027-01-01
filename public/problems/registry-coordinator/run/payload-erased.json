@@ -2,7 +2,7 @@
   "id": "https://id.registrystack.org/problems/registry-coordinator/run/payload-erased",
   "type": "https://id.registrystack.org/problems/registry-coordinator/run/payload-erased",
   "kind": "problem",
-  "lifecycle_status": "active",
+  "lifecycle_status": "deprecated",
   "compatibility_line": "v1alpha1",
   "product": "registry-coordinator",
   "code": "run.payload-erased",

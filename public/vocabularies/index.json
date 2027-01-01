@@ -10,7 +10,7 @@
       "owner": "breg",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
         "path": "products/breg/contracts/odrl-profile.jsonld",
         "sha256": "24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc"
       },
@@ -105,11 +105,41 @@
       "owner": "registry-record",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "6ef56c23c7d2ccc41d29461f15e84b60fe208093",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
         "path": "products/registry-record/context/registry-record-v1.jsonld",
         "sha256": "4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce"
       },
       "id": "https://id.registrystack.org/vocab/registry-record/",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/",
+      "title": "Who brings the evidence",
+      "description": "States for one requirement of a public service who brings its evidence. Use it as the value of dct:type on a cv:Requirement in a CPSV-AP description.",
+      "kind": "vocabulary",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      },
+      "id": "https://id.registrystack.org/vocab/who-brings/",
       "documented_by": [
         {
           "title": "Contracts and machine identifiers",
@@ -230,6 +260,96 @@
         "sha256": "563740f4b7d7582a8c1f80756d52137915b85cd349e19ce5ab272d1d791234ca"
       },
       "id": "https://id.registrystack.org/vocab/sourceRequired",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/either",
+      "title": "The office looks it up, or else the person brings it",
+      "description": "The office looks the evidence up itself where it can. Where it cannot, the person brings it.",
+      "kind": "vocabulary-term",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      },
+      "id": "https://id.registrystack.org/vocab/who-brings/either",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/office",
+      "title": "The office looks it up",
+      "description": "The office that provides the service looks the evidence up itself. The person does not bring it.",
+      "kind": "vocabulary-term",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      },
+      "id": "https://id.registrystack.org/vocab/who-brings/office",
+      "documented_by": [
+        {
+          "title": "Contracts and machine identifiers",
+          "href": "https://docs.registrystack.org/reference/contracts/"
+        },
+        {
+          "title": "Registry Stack documentation",
+          "href": "https://docs.registrystack.org/"
+        }
+      ],
+      "authority": {
+        "scope": "identifier metadata",
+        "statement": "This site publishes the current Registry Stack identifiers from a digest-bound source catalog. Product source and the actual service response remain authoritative for runtime behavior."
+      }
+    },
+    {
+      "uri": "https://id.registrystack.org/vocab/who-brings/person",
+      "title": "The person brings it",
+      "description": "The person who asks for the service brings the evidence.",
+      "kind": "vocabulary-term",
+      "status": "active",
+      "compatibility_line": "v1",
+      "owner": "platform",
+      "source_reference": {
+        "repository": "registry-stack",
+        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "path": "products/identifiers/vocabularies/who-brings.jsonld",
+        "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
+      },
+      "id": "https://id.registrystack.org/vocab/who-brings/person",
       "documented_by": [
         {
           "title": "Contracts and machine identifiers",
