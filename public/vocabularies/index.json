@@ -10,7 +10,7 @@
       "owner": "breg",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "products/breg/contracts/odrl-profile.jsonld",
         "sha256": "24d0950eb2c1a76d5005850e1145f675ad65df5231867907b41d11fdd2979cdc"
       },
@@ -105,7 +105,7 @@
       "owner": "registry-record",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "products/registry-record/context/registry-record-v1.jsonld",
         "sha256": "4cdefb5bebb9660fa90ac9410c1729525ce12164a4a32e5845e48c0d460bdbce"
       },
@@ -135,7 +135,7 @@
       "owner": "platform",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "products/identifiers/vocabularies/who-brings.jsonld",
         "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
       },
@@ -285,7 +285,7 @@
       "owner": "platform",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "products/identifiers/vocabularies/who-brings.jsonld",
         "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
       },
@@ -315,7 +315,7 @@
       "owner": "platform",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "products/identifiers/vocabularies/who-brings.jsonld",
         "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
       },
@@ -345,7 +345,7 @@
       "owner": "platform",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "products/identifiers/vocabularies/who-brings.jsonld",
         "sha256": "8898d84896bb2b6ffd9e5d7b52c5568b3c4d3d1e2f522c0fe1fdb080f3aef47c"
       },

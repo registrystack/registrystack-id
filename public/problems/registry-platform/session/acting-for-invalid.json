@@ -37,7 +37,7 @@
   },
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
     "path": "crates/registry-session/src/wire.rs",
     "sha256": "8599e62dd1b4b608079c9056a4b4ce81b7451a50b904c44c137870055d9f9517"
   }

@@ -8,7 +8,7 @@
   "owner": "flow",
   "source_reference": {
     "repository": "registry-stack",
-    "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+    "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
     "path": "crates/registry-flow/src/http.rs",
     "sha256": "0e114b29f8ace381b133742b4b4f39b01f46d8f8e7a374df0929015d99e1c145"
   },

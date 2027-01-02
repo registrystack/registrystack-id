@@ -40,7 +40,7 @@
       "owner": "registry-manifest",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "crates/registry-manifest-core/src/lib.rs",
         "sha256": "ffb37c3c6eda46d6c297fb316e5ef0a8d6c532eca2f423fbeed34ac122862914"
       },
@@ -180,7 +180,7 @@
       "owner": "flow",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "crates/registry-flow/src/http.rs",
         "sha256": "0e114b29f8ace381b133742b4b4f39b01f46d8f8e7a374df0929015d99e1c145"
       },
@@ -210,7 +210,7 @@
       "owner": "flow",
       "source_reference": {
         "repository": "registry-stack",
-        "commit": "f85891d8d5ee9f435121d2732967457799ef04eb",
+        "commit": "011686e7b4a92d1f3f634d1dff1a92950a3e2b2a",
         "path": "crates/registry-flow-core/src/schema.rs",
         "sha256": "9fd66fc38b1370f85e3127fd897242b3093f3321986177efd32c2c324be4100e"
       },
